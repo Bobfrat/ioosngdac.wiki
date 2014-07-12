@@ -6,8 +6,8 @@ The [National Data Buoy Center]() accesses the individual profiles from the __ER
 
 The following pages describe the required file format, __NGDAC__ architecture and process for submitting files to the __NGDAC__.
 
-+ [NetCDF file format description]()
 + [Glider Background and Sampling Terminology]()
++ [NetCDF file format description]()
 + [NGDAC Architecture]()
 + [NGDAC NetCDF File Submission Process]()
 
