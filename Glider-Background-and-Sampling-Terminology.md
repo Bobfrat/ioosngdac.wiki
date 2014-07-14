@@ -15,7 +15,7 @@ As of this writing, there are 3 major buoyancy driven glider types that are curr
 
 ##Sampling Pattern Terminology##
 
-The schematic and definitions below define the sampling nomenclature of a profiling glider.  While all of the terms defined below are commonly used in the glider community, the 2 fundamental terms used by the __NGDAC__ to organize data are the __profile__ and __trajectory__.  The __NGDAC__ receives glider data as individual __profiles__ [NetCDF files]() and aggregates files from the same __trajectory__, also known as a deployment, into individual datasets.
+The schematic and definitions below define the sampling nomenclature of a profiling glider.  While all of the terms defined below are commonly used in the glider community, the 2 fundamental terms used by the __NGDAC__ to organize data are the __profile__ and __trajectory__.  The __NGDAC__ receives glider data as individual, sequentially numbered __profiles__ and aggregates files from the same __trajectory__ into a single data set representing the deployment.
 
 ![Glider Sampling Patterns and Terms](https://raw.githubusercontent.com/kerfoot/ioosngdac/master/doco/glider-sampling-terminology.png)
 
