@@ -9,7 +9,7 @@ The following pages describe the required file format, __NGDAC__ architecture an
 + [Glider Background and Sampling Terminology](https://github.com/kerfoot/ioosngdac/wiki/Glider-Background-and-Sampling-Terminology)
 + [NetCDF file format description](https://github.com/kerfoot/ioosngdac/wiki/NetCDF-File-Format-Description)
 + [NGDAC Architecture](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-Architecture)
-+ [NGDAC NetCDF File Submission Process]()
++ [NGDAC NetCDF File Submission Process](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process)
 
 We recommend a thorough reading of the above documentation before beginning the data submission process.  Additional questions and information requests should be directed to:
 
