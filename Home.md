@@ -4,7 +4,7 @@ The goal of the __NGDAC__ is to provide individual glider operators with a mecha
 
 The [National Data Buoy Center]() accesses the individual profiles from the __ERDDAP__ and __THREDDS__ servers, performs some quality checking of the data, encodes the profiles into [BUFR](http://en.wikipedia.org/wiki/BUFR) format and distributes the __BUFR__ messages to the [Global Telecommunication System](), making them available for assimilation by regional and global scale ocean forecasting models.
 
-The following pages describe the required file format, __NGDAC__ architecture and process for submitting files to the __NGDAC__.
+The following pages describe glider terminology, required file format, __NGDAC__ architecture and process for submitting files to the __NGDAC__.
 
 + [Glider Background and Sampling Terminology](https://github.com/kerfoot/ioosngdac/wiki/Glider-Background-and-Sampling-Terminology)
 + [NetCDF file format description](https://github.com/kerfoot/ioosngdac/wiki/NetCDF-File-Format-Description)
