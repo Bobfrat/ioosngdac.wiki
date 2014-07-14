@@ -21,7 +21,7 @@
 <td><b>Conventions</b></td>
 <td>Yes</td>
 <td>NetCDF attributes for data discovery (CF)</td>
-<td>"CF-1.6, Unidata Dataset Discovery v1.0"</td>
+<td>CF-1.6, Unidata Dataset Discovery v1.0</td>
 </tr>
 <tr>
 <td><b>Metadata_Conventions</b></td>
