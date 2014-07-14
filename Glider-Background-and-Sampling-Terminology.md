@@ -1,6 +1,6 @@
 > [Wiki](https://github.com/kerfoot/ioosngdac/wiki) ▸ **Glider Background and Sampling Terminology**
 
-This page describes the main glider types as well as the terminology used throughout the rest of the wiki.
+This page defines glider and sampling terminology used throughout the rest of the wiki.
 
 ##Contents##
 
