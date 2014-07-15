@@ -7,24 +7,24 @@
 
 ##Global Attributes##
 
-The Global Attributes that are included in the real time glider files are listed and defined below.  These attributes derive from several sources as indicated in the square brackets next to the terms.  More information on these sources can be found at the following locations.
-
-* <strong>CF1.6</strong> Section 2.6 of the current (v1.6) Climate and Forecast [conventions](http://cf-pcmdi.llnl.gov/documents/cf-conventions/1.6/cf-conventions.html#description-of-file-contents)
-* <strong>ACDD</strong> Attribute Conventions for Dataset Discovery [Home page](http://wiki.esipfed.org/index.php?title=Category:Attribute_Conventions_Dataset_Discovery) and [Current Standard](http://wiki.esipfed.org/index.php/Attribute_Convention_for_Data_Discovery_%28ACDD%29) 
-* <strong>NODC</strong> Guidance from NOAA's National Oceanographic Data Center on netCDF templates to promote good stewardship and archiving.  [NODC Templates](http://www.nodc.noaa.gov/data/formats/netcdf/) and [global attribute suggestions](http://www.nodc.noaa.gov/data/formats/netcdf/#guidancetable).  In addition to listing useful attributes NODC provides a style guide to help in populating the global attributes with useful and clear information.
-* <strong>IMOS/ANFOG</strong> IMOS Data Management manual version [3.1](http://imos.org.au/fileadmin/user_upload/shared/ANFOG/ANFOG_data_management3_1.pdf)
-* <strong>IOOS</strong> Internal discussion within the IOOS Glider Data Team.
-
 <dl>
-<dt><b>Conventions [CF]</b>:</dt>
-<dd>Conventions followed by the file format specification.
+<dt><b><a href="#profile_id">Conventions</a></b>:</dt>
+<dd>
+Version of the Climate and Forecast metadata conventions followed by the file format specification.
 <br />
-    The value for this attribute must be "CF-1.6"</dd>
+<br />
+The recommended version is "CF-1.6", although previous versions are accepted.
+</dd>
+
+<dt><b>Metadata_Conventions</b>:</dt>
+<dd>
+Unidata NetCDF group's Attribute Conventions for Dataset Discovery.  These conventions identify and define a list of NetCDF global attributes recommended for describing a NetCDF dataset to discovery systems such as Digital Libraries. Software tools will use these attributes for extracting metadata from datasets, and exporting to Dublin Core, DIF, ADN, FGDC, ISO 19115 etc. metadata formats.
+<br />
+<br />
+The value for this attribute must be "CF-1.6, Unidata Dataset Discovery v1.0"
+</dd>
+
 </dl>
-
-+ __Metadata_Conventions__ __[ACDD]__: Unidata NetCDF group's Attribute Conventions for Dataset Discovery.
-
-    The value for this attribute must be "CF-1.6, Unidata Dataset Discovery v1.0"
 
 <table>
 <thead>
@@ -125,7 +125,7 @@ The Global Attributes that are included in the real time glider files are listed
 </thead>
 <tbody>
 <tr>
-<td><b>profile_id</b></td>
+<td id="profile_id"><b>profile_id</b></td>
 <td>None</td>
 <td>Integer</td>
 <td>Scalar</td>
