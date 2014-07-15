@@ -37,10 +37,22 @@ The following is the list of required global attributes that must be included in
 * <strong>IMOS/ANFOG</strong> IMOS Data Management manual version [3.1](http://imos.org.au/fileadmin/user_upload/shared/ANFOG/ANFOG_data_management3_1.pdf)
 * <strong>IOOS</strong> Internal discussion within the IOOS Glider Data Team.
 
+###Caveats###
+
+There are a few __important__ points to mention with regards to global attributes:
+
+1. All attributes listed below are __REQUIRED__.
+2. All attributes listed below should have meaningful values assigned to them, with the possible exception of: __date_modified__, __metdata_link__, __references__, which may be left blank if a meaningful value cannot be assigned.
+3. Values for all of the global attributes are strings and should be enclosed in double quotes.  
+4. You may or may not notice the absence of a number global attributes, particularly related to temporal and spatial extent (i.e.: __geospatial_lat_min__, __geospatial_vertical_min__, __time_coverage_start__, etc.), from this list.  The __NGDAC__ will add these global attributes and assign appropriate values to them prior to making the aggregated data sets available to the public.
+5. The name and a description of each attribute are listed below.  An example is given where the selection of an appropriate value may be unclear.  Please use the specified __Value__ listed under the attribute name for the following attributes: __Conventions__, __Metadata_Conventions__, __format_version__, __standard_name_vocabulary__.
+
+###Global Attributes Description & Examples###
+
 <dl>
 <dt><b>Conventions</b>:</dt>
 <dd>
-Version of the Climate and Forecast metadata conventions followed by the file format specification.
+Version of the <a href="http://cfconventions.org/">Climate and Forecast metadata conventions</a> followed by the file format specification.
 </dd>
 <dd>
 <b>Value</b>: "CF-1.6"
@@ -48,7 +60,7 @@ Version of the Climate and Forecast metadata conventions followed by the file fo
 
 <dt><b>Metadata_Conventions</b>:</dt>
 <dd>
-Unidata NetCDF group's Attribute Conventions for Dataset Discovery.  These conventions identify and define a list of NetCDF global attributes recommended for describing a NetCDF dataset to discovery systems such as Digital Libraries. Software tools will use these attributes for extracting metadata from datasets, and exporting to Dublin Core, DIF, ADN, FGDC, ISO 19115 etc. metadata formats.
+Unidata NetCDF group's <a href="https://geo-ide.noaa.gov/wiki/index.php?title=NetCDF_Attribute_Convention_for_Dataset_Discovery">Attribute Conventions for Dataset Discovery</a>.  These conventions identify and define a list of NetCDF global attributes recommended for describing a NetCDF dataset to discovery systems such as Digital Libraries. Software tools will use these attributes for extracting metadata from datasets, and exporting to Dublin Core, DIF, ADN, FGDC, ISO 19115 etc. metadata formats.
 </dd>
 <dd>
 <b>Value</b>: "CF-1.6, Unidata Dataset Discovery v1.0"
@@ -100,7 +112,7 @@ URL for person who collected the data.
 
 <dt><b>date_created</b>:</dt>
 <dd>
-Creation date of the file.  Use ISO8601 for date and time
+Creation date of the file.  Use an <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> format for date and time.
 </dd>
 <dd>
 <b>Example</b>: "1977-05-08T20:00:00Z"
@@ -108,7 +120,7 @@ Creation date of the file.  Use ISO8601 for date and time
 
 <dt><b>date_issued</b>:</dt>
 <dd>
-The date on which this data was formally issued.  Use ISO8601 for date and time.
+The date on which this data was formally issued.  Use an <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> format for date and time.
 </dd>
 <dd>
 <b>Example</b>: "1977-05-09T00:00:00Z"
@@ -116,12 +128,12 @@ The date on which this data was formally issued.  Use ISO8601 for date and time.
 
 <dt><b>date_modified</b>:</dt>
 <dd>
-Modification date of the file, if any.  Use ISO8601 for date and time.
+Modification date of the file, if any.  Use an <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> format for date and time.
 </dd>
 
 <dt><b>format_version</b>:</dt>
 <dd>
-NetCDF file format version
+NetCDF file format version.
 </dd>
 <dd>
 <b>Value</b>: "IOOS_Glider_NetCDF_Flat_v1.0.nc"
