@@ -307,7 +307,7 @@ String specifying the <a href="http://www.wmo.int/pages/prog/amp/mmop/wmo-number
 </dl>
 ##Variables##
 
-The following is a list of all __REQUIRED__ variables that must be included in each NetCDF file in order for the file to be accepted by the __NGDAC__.
+The following is a list and description of all __REQUIRED__ variables that must be included in each NetCDF file in order for the file to be accepted by the __NGDAC__.
 
 <dl>
 <dt><b>profile_id</b></dt>
