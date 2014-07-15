@@ -307,7 +307,63 @@ String specifying the <a href="http://www.wmo.int/pages/prog/amp/mmop/wmo-number
 </dl>
 ##Variables##
 
+The NetCDF file specification contains 3 core variable types which relate to how the individual NetCDF files are aggregated by the __NGDAC__:
+
++ __time-series__: dimensioned along the time axis to provide access to the data as time-series
++ __profile__: dimensionless variables that provide access to data on a profile-by-profile basis
++ __container__: dimensionless variables used to capture meta data regarding the platform and instrumentation on board the glider.
+
+The __NGDAC__ is responsible for creating the aggregated trajectory data sets (via [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html) and distributing them to end-users.  This allows the data provider to focus on creating the simple profile NetCDF file format.  While this understanding is not required to create and submit files to the __NGDAC__, it may be of use to understand this  underlying file organization from a more technical perspective.
+
 The following is a list and description of all __REQUIRED__ variables that must be included in each NetCDF file in order for the file to be accepted by the __NGDAC__.  [CDL](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.cdl) and [ncml](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.ncml) examples can be found [here](https://github.com/kerfoot/ioosngdac/tree/master/nc-template).
+
+###Dimensions###
+
+NetCDF files submitted by the individual glider operators contain 2 dimension variables:
+
++ time: time when the individual sensor record was recorded.
++ traj_strlen: string specifying the trajectory name.
+
+According to [CF Conventions](http://cfconventions.org/Data/cf-convetions/cf-conventions-1.7/build/cf-conventions.html#idm43169986560), dimension variables are not allowed to have missing values (i.e.: _FillValue).
+
+The aggregated data sets created by the __NGDAC__ contain the following additional dimensions to increase the data access methods and are __NOT__ included in the individual profile NetCDF files submitted by the glider operators:
+
++ __trajectory__
++ __profile__
++ __obs__
++ __wmo_id_strlen__
+
+###Time Dimension Variables###
+
+The following variables are dimensioned along the time axis.
+
+<dl>
+<dt><b>time</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>An array containing the time stamp corresponding to the acquisition of the sensor data for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double time(time) ;
+        time:ancillary_variables = " " ;
+        time:calendar = "gregorian" ;
+        time:long_name = "Time" ;
+        time:observation_type = "measured" ;
+        time:standard_name = "time" ;
+        time:units = "seconds since 1970-01-01T00:00:00Z" ;
+</pre></dd>
+</dl>
+
+###Dimensionless Variables###
+
+The following variables are dimensionless and are used by the NGDAC to provide access to individual profiles from within the aggregated data sets.  The __NGDAC__ uses these variables to create a __profile__ dimension in the aggregated data sets to provide access to the data on a profile-by-profile basis.
 
 <dl>
 <dt><b>profile_id</b></dt>
@@ -316,7 +372,17 @@ The following is a list and description of all __REQUIRED__ variables that must 
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>Integer</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
 <tr><th><b>Description</b></th><td>Unique identifier for the profile.  The numbering must begin at 1 and is incremented for each successive profile contained in the trajectory.  The ordering of the numbering does not necessarily correspond to the profile's temporal position in the trajectory.</td></tr>
 </table>
 </dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    int profile_id ;
+        profile_id:comment = "Sequential profile number within the trajectory" ;
+        profile_id:long_name = "Profile ID" ;
+        profile_id:valid_max = -2147483647 ;
+		profile_id:valid_min = 1 ;
+</pre></dd>
 </dl>
