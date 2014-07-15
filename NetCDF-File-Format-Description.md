@@ -8,7 +8,6 @@ This page provides and in-depth description of the [NetCDF](http://en.wikipedia.
 + [File Naming Conventions](#file-naming-conventions)
 + [Global Attributes](#global-attributes)
 + [Variables](#variables)
-+ [Variable Attributes](#variable-attributes)
 
 ##File Naming Conventions##
 
@@ -321,5 +320,3 @@ The following is a list of all __REQUIRED__ variables that must be included in e
 </table>
 </dd>
 </dl>
-
-##Variable Attributes##
