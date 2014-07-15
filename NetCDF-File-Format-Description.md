@@ -308,6 +308,30 @@ String specifying the WMO ID used to identify this platform.  Must be specified 
 </dl>
 ##Variables##
 
+<dl>
+<dt><b>profile_id</b></dt>
+<dd><b>Dimension</b>: None
+<br />
+<b>Data Type</b>: Integer
+<br />
+<b>Value Type</b>: Scalar
+<br />
+<b>Description</b>: Unique identifier for the profile.  The numbering must begin at 1 and is incremented for each successive profile contained in the trajectory.  The ordering of the numbering does not necessarily correspond to the profile's temporal position in the trajectory.
+</dd>
+</dl>
+
+<dl>
+<dt><b>profile_id</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>Integer</td></tr>
+<tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>Description</b></th><td>Unique identifier for the profile.  The numbering must begin at 1 and is incremented for each successive profile contained in the trajectory.  The ordering of the numbering does not necessarily correspond to the profile's temporal position in the trajectory.</td></tr>
+</table>
+</dd>
+</dl>
+
 <table>
 <thead>
 <tr>
