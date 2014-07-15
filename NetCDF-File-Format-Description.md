@@ -1,5 +1,9 @@
 > [Wiki](https://github.com/kerfoot/ioosngdac/wiki) ▸ **NetCDF File Format Description**
 
+#Introduction#
+
+This page provides and in-depth description of the [NetCDF](http://en.wikipedia.org/wiki/NetCDF) file format specification used by the U.S. IOOS National Glider Data Assembly Center to archive and distribute real-time and delayed-mode glider data sets.  A thorough reading is __strongly__ recommended prior to beginning the [submission](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process) process.
+
 #Contents#
 + [File Naming Conventions](#file-naming-conventions)
 + [Global Attributes](#global-attributes)
