@@ -7,6 +7,13 @@
 
 ##Global Attributes##
 
+The following is the list of required global attributes that must be included in each NetCDF file submitted to the __NGDAC__.  This list was created from a variety of sources with the goal of providing a complete metadata record of the data set.  More information on these sources can be found at the following locations:
+* <strong>CF1.6</strong> Section 2.6 of the current (v1.6) Climate and Forecast [conventions](http://cf-pcmdi.llnl.gov/documents/cf-conventions/1.6/cf-conventions.html#description-of-file-contents)
+* <strong>ACDD</strong> Attribute Conventions for Dataset Discovery [Home page](http://wiki.esipfed.org/index.php?title=Category:Attribute_Conventions_Dataset_Discovery) and [Current Standard](http://wiki.esipfed.org/index.php/Attribute_Convention_for_Data_Discovery_%28ACDD%29) 
+* <strong>NODC</strong> Guidance from NOAA's National Oceanographic Data Center on netCDF templates to promote good stewardship and archiving.  [NODC Templates](http://www.nodc.noaa.gov/data/formats/netcdf/) and [global attribute suggestions](http://www.nodc.noaa.gov/data/formats/netcdf/#guidancetable).  In addition to listing useful attributes NODC provides a style guide to help in populating the global attributes with useful and clear information.
+* <strong>IMOS/ANFOG</strong> IMOS Data Management manual version [3.1](http://imos.org.au/fileadmin/user_upload/shared/ANFOG/ANFOG_data_management3_1.pdf)
+* <strong>IOOS</strong> Internal discussion within the IOOS Glider Data Team.
+
 <dl>
 <dt><b>Conventions</b>:</dt>
 <dd>
@@ -57,16 +64,15 @@ A comma separated list of the roles of those specified using the <b>contributor_
 <dd>
 Email address for person who collected the data.
 </dd>
+
+<dt><b>creator_name</b>:</dt>
 <dd>
-<b>Example</b>: "jgarcia@syf.edu"
+Name of the person who collected the data.
 </dd>
 
 <dt><b>creator_url</b>:</dt>
 <dd>
-URL for person who collected the data
-</dd>
-<dd>
-<b>Example</b>: "http://department.institution.edu/~jgarcia"
+URL for person who collected the data.
 </dd>
 
 <dt><b>date_created</b>:</dt>
@@ -147,12 +153,117 @@ Identifies the controlled keyword vocabulary used to specify the values within t
 Describe the restrictions to data access and distribution.
 </dd>
 <dd>
-<b>Example</b>: "This data may be redistributed and used without restriction.  Data provided as is with no expressed or implied assurance of quality assurance or quality control."
+<b>Example</b>: "This data may be redistributed and used without restriction."
 </dd>
 
 <dt><b>metadata_link</b>:</dt>
 <dd>
 This attribute provides a link to a complete metadata record for this data set or the collection that contains this data set.
+</dd>
+
+<dt><b>naming_authority</b>:</dt>
+<dd>
+Backward URL of institution.
+</dd>
+<dd>
+<b>Example</b>: "edu.rutgers.marine.rucool"
+</dd>
+
+<dt><b>platform_type</b>:</dt>
+<dd>
+Glider type.
+</dd>
+<dd>
+<b>Example</b>: "Seaglider"
+<br />
+<b>Example</b>: "Spray Glider"
+<br />
+<b>Example</b>: "Slocum Glider"
+</dd>
+
+<dt><b>processing_level</b>:</dt>
+<dd>
+Provide a description of the processing or quality control level of the data.
+</dd>
+<dd>
+<b>Example</b>: "Data provided as is with no expressed or implied assurance of quality assurance or quality control."
+</dd>
+
+<dt><b>project</b>:</dt>
+<dd>
+Project the data was collected under.
+</dd>
+<dd>
+<b>Example</b>: "TEMPESTS"
+</dd>
+
+<dt><b>publisher_email</b>:</dt>
+<dd>
+Email address of the publisher of the data.
+</dd>
+
+<dt><b>publisher_name</b>:</dt>
+<dd>
+Name of the publisher of the data.
+</dd>
+
+<dt><b>publisher_url</b>:</dt>
+<dd>
+A URL for the publisher of the data.
+</dd>
+
+<dt><b>references</b>:</dt>
+<dd>
+Published or web-based references that describe the data or methods used to produce it.
+</dd>
+
+<dt><b>sea_name</b>:</dt>
+<dd>
+The names of the sea in which the data were collected. Use NODC sea names table.  Currently located at: http://www.nodc.noaa.gov/General/NODC-Archive/seanamelist.txt
+</dd>
+
+<dt><b>source</b>:</dt>
+<dd>
+The input data sources regardless of the method of production method used.
+</dd>
+<dd>
+<b>Example</b>: "Observational data from a profiling glider."
+</dd>
+
+<dt><b>standard_name_vocabulary</b>:</dt>
+<dd>
+Version of CF standard names used for variables.
+</dd>
+<dd>
+<b>Example</b>: "CF-v25" or "CF-1.6"
+</dd>
+
+<dt><b>summary</b>:</dt>
+<dd>
+Provide a useful summary or abstract for the data in the file.
+</dd>
+<dd>
+<b>Example</b>: "Slocum glider dataset gathered as part of the TEMPESTS (The Experiment to Measure and Predict East coast STorm Strength), funded by NOAA through CINAR (Cooperative Institute for the North Atlantic Region)."
+</dd>
+
+<dt><b>title</b>:</dt>
+<dd>
+We recommend using the <b>trajectory</b> variable string name, which must have the following format:
+<br />
+<b>glider-YYYYmmddTHHMM</b>.
+<br />
+Where <b>glider</b> is the name of the glider and <b>YYYYmmddTHHMM</b> is the deployment date/time.
+</dd>
+<dd>
+<b>Example</b>: "ru30-20140101T0000"
+</dd>
+
+<dt><b>wmo_id</b>:</dt>
+<dd>
+String specifying the WMO ID used to identify this platform.  Must be specified as a string by enclosing in double quotes
+</dd>
+<dd>
+<b>Example</b>: "4801518"
 </dd>
 
 </dl>
