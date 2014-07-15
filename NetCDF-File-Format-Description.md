@@ -299,7 +299,7 @@ Where <b>glider</b> is the name of the glider and <b>YYYYmmddTHHMM</b> is the de
 
 <dt><b>wmo_id</b>:</dt>
 <dd>
-String specifying the WMO ID used to identify this platform.  Must be specified as a string by enclosing in double quotes.  Each WMO ID is unique to an individual glider deployed in a specific location and must be requested from the __NGDAC__ administrator.
+String specifying the <a href="http://www.wmo.int/pages/prog/amp/mmop/wmo-number-rules.html">WMO ID</a> used to identify this platform.  Must be specified as a string by enclosing in double quotes.  Each <a href="http://www.wmo.int/pages/prog/amp/mmop/wmo-number-rules.html">WMO ID</a> is unique to an individual glider deployed in a specific location and must be requested from the <b>NGDAC</b> administrator.
 </dd>
 <dd>
 <b>Example</b>: "4801518"
