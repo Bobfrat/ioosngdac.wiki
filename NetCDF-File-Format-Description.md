@@ -15,7 +15,7 @@ This page provides and in-depth description of the [NetCDF](http://en.wikipedia.
 The following list specifies the 2 file types which will be accepted by the IOOS National Glider Data Acquisition Center and the proposed naming conventions for each:
 <ul>
 <li><strong>glider_yyyymmddTHHMMSS_rt.nc</strong>: Data gathered in real-time or near real-time.  These files typically contain a subset of the full-resolution data provided in the delayed mode NetCDF files./li>
-<li><strong>glider-SN_yyyymmddTHHMMSS_delayed.nc</strong>: Delayed-mode data set typically submitted after the glider is recovered.</li>
+<li><strong>glider-SN_yyyymmddTHHMMSS_delayed.nc</strong>: Delayed-mode data set typically submitted after the glider is recovered. **Delayed mode data may include a quality assessment but this is not required currently**</li>
 </ul>
 
 where
