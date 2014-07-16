@@ -309,9 +309,9 @@ String specifying the <a href="http://www.wmo.int/pages/prog/amp/mmop/wmo-number
 
 The NetCDF file specification contains 3 core variable types which relate to how the individual NetCDF files are aggregated by the __NGDAC__:
 
-+ __time-series__: dimensioned along the time axis to provide access to the data as time-series
-+ __profile__: dimensionless variables that provide access to data on a profile-by-profile basis
-+ __container__: dimensionless variables used to capture meta data regarding the platform and instrumentation on board the glider.
++ [time_series](#time-series-variables): dimensioned along the time axis to provide access to the data as time-series
++ [profile](#dimensionless-profile-variables): dimensionless variables that provide access to data on a profile-by-profile basis
++ [container](#dimensionless-container-variables): dimensionless variables used to capture meta data regarding the platform and instrumentation on board the glider.
 
 The __NGDAC__ is responsible for creating the aggregated trajectory data sets (via [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html) and distributing them to end-users.  This allows the data provider to focus on creating the simple profile NetCDF file format.  While this understanding is not required to create and submit files to the __NGDAC__, it may be of use to understand this  underlying file organization from a more technical perspective.
 
@@ -598,7 +598,7 @@ The following variables are dimensioned along the time axis.
 
 </dl>
 
-###Profile Variables###
+###Dimensionless Profile Variables###
 
 The following variables are dimensionless and are used by the NGDAC to provide access to individual profiles from within the aggregated data sets.  The __NGDAC__ uses these variables to create a __profile__ dimension in the aggregated data sets to provide access to the data on a profile-by-profile basis.
 
@@ -817,6 +817,59 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		v:units = "m s-1" ;
 		v:valid_max = 10. ;
 		v:valid_min = -10. ;
+</pre></dd>
+
+###Dimensionless Container Variables###
+
+The following variables are dimensionless container variables used to store meta data about the glider and instrumentation.
+
+<dt><b>v</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>Variable to store meta data about the glider platform that measured the profile.  All of the attributes of this variable, with the exception of <b>comment</b> are <b>REQUIRED</b>.  This variable contains a <b>wmo_id</b> attribute to store the <b>WMO ID</b> assigned to this glider by NDBC.  The <b>WMO ID</b> is also stored as a global file attribute to allow for aggregations of all deployments from the platform with that <b>WMO ID</b>.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    int platform ;
+		platform:_FillValue = -999 ;
+		platform:comment = " " ;
+		platform:id = "ru30" ;
+		platform:instrument = "instrument_ctd" ;
+		platform:long_name = "Slocum Glider RU30" ;
+		platform:type = "platform" ;
+		platform:wmo_id = "4801518" ;
+</pre></dd>
+
+<dt><b>v</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>Variable to store meta data about the CTD.  The data provider should make an effort to include values for as many attributes as possible to create a complete meta data record, but are not required.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    int instrument_ctd ;
+		instrument_ctd:_FillValue = -999 ;
+		instrument_ctd:calibration_date = " " ;
+		instrument_ctd:calibration_report = " " ;
+		instrument_ctd:comment = "pumped CTD" ;
+		instrument_ctd:factory_calibrated = " " ;
+		instrument_ctd:long_name = "Seabird Glider Payload CTD" ;
+		instrument_ctd:make_model = "Seabird GPCTD" ;
+		instrument_ctd:platform = "instrument_ctd" ;
+		instrument_ctd:serial_number = " " ;
+		instrument_ctd:type = "platform" ;
 </pre></dd>
 
 </dl>
