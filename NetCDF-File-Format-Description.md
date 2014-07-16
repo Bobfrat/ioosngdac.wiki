@@ -600,7 +600,7 @@ The following variables are dimensioned along the time axis.
 
 ###Profile Variables###
 
-The following variables are dimensionless and are used by the NGDAC to provide access to individual profiles from within the aggregated data sets.  The __NGDAC__ uses these variables to create a __profile__ dimension in the aggregated data sets to provide access to the data on a profile-by-profile basis.  Missing values (_FillValue) are __NOT ALLOWED_.
+The following variables are dimensionless and are used by the NGDAC to provide access to individual profiles from within the aggregated data sets.  The __NGDAC__ uses these variables to create a __profile__ dimension in the aggregated data sets to provide access to the data on a profile-by-profile basis.
 
 <dl>
 <dt><b>profile_id</b></dt>
@@ -712,7 +712,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
     double time_uv ;
 		time_uv:_FillValue = -999. ;
 		time_uv:calendar = "gregorian" ;
-		time_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater over all profiles contained in the segment.  Values are interpolated to provide the center timestamp of the profile" ;
+		time_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater." ;
 		time_uv:long_name = "Time" ;
 		time_uv:observation_type = "calculated" ;
 		time_uv:standard_name = "time" ;
@@ -734,7 +734,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double lat_uv ;
 		lat_uv:_FillValue = -999. ;
-		lat_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater over all profiles contained in the segment.  Values are interpolated to provide the center latitude of the profile." ;
+		lat_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater." ;
 		lat_uv:long_name = "Latitude" ;
 		lat_uv:observation_type = "calculated" ;
 		lat_uv:platform = "platform" ;
@@ -759,7 +759,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double lon_uv ;
 		lon_uv:_FillValue = -999. ;
-		lon_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater over all profiles contained in the segment.  Values are interpolated to provide the center longitude of the profile." ;
+		lon_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater." ;
 		lon_uv:long_name = "Longitude" ;
 		lon_uv:observation_type = "calculated" ;
 		lon_uv:platform = "platform" ;
@@ -784,7 +784,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double u ;
 		u:_FillValue = -999. ;
-		u:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater over all profiles contained in the segment.  The value is reported for each profile in the underwater segment." ;
+		u:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater." ;
 		u:long_name = "Depth-Averaged Eastward Sea Water Velocity" ;
 		u:observation_type = "calculated" ;
 		u:platform = "platform" ;
@@ -809,7 +809,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double v ;
 		v:_FillValue = -999. ;
-		v:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater over all profiles contained in the segment.  The value is reported for each profile in the underwater segment." ;
+		v:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater." ;
 		v:long_name = "Depth-Averaged Northward Sea Water Velocity" ;
 		v:observation_type = "calculated" ;
 		v:platform = "platform" ;
