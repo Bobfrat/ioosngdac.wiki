@@ -392,6 +392,29 @@ The following variables are dimensioned along the time axis.
 		lat:valid_min = -90. ;
 </pre></dd>
 
+<dt><b>latitude_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>latitude</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte latitude_qc(time) ;
+		lat_qc:_FillValue = -127b ;
+		lat_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		lat_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		lat_qc:long_name = "lat Quality Flag" ;
+		lat_qc:standard_name = "latitude status_flag" ;
+		lat_qc:valid_max = 9b ;
+		lat_qc:valid_min = 0b ;
+</pre></dd>
+
 <dt><b>longitude</b></dt>
 <dd>
 <table>
@@ -420,6 +443,28 @@ The following variables are dimensioned along the time axis.
 		lon:valid_min = -180. ;
 </pre></dd>
 
+<dt><b>longitude_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>longitude</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte lon_qc(time) ;
+		lon_qc:_FillValue = -127b ;
+		lon_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		lon_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		lon_qc:long_name = "lon Quality Flag" ;
+		lon_qc:standard_name = "longitude status_flag" ;
+		lon_qc:valid_max = 9b ;
+		lon_qc:valid_min = 0b ;
+</pre></dd>
 <dt><b>pressure</b></dt>
 <dd>
 <table>
