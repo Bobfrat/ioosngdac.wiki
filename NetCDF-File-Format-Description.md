@@ -818,12 +818,14 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		v:valid_max = 10. ;
 		v:valid_min = -10. ;
 </pre></dd>
+</dl>
 
 ###Dimensionless Container Variables###
 
 The following variables are dimensionless container variables used to store meta data about the glider and instrumentation.
 
-<dt><b>v</b></dt>
+<dl>
+<dt><b>platform</b></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -846,7 +848,7 @@ The following variables are dimensionless container variables used to store meta
 		platform:wmo_id = "4801518" ;
 </pre></dd>
 
-<dt><b>v</b></dt>
+<dt><b>instrument_ctd</b></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
