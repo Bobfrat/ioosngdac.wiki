@@ -333,7 +333,7 @@ The aggregated data sets created by the __NGDAC__ contain the following addition
 + __obs__
 + __wmo_id_strlen__
 
-###Time Dimension Variables###
+###Time-Series Variables###
 
 The following variables are dimensioned along the time axis.
 
