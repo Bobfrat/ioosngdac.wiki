@@ -465,6 +465,7 @@ The following variables are dimensioned along the time axis.
 		longitude_qc:valid_max = 9b ;
 		longitude_qc:valid_min = 0b ;
 </pre></dd>
+
 <dt><b>pressure</b></dt>
 <dd>
 <table>
@@ -495,6 +496,29 @@ The following variables are dimensioned along the time axis.
 		pressure:units = "dbar" ;
 		pressure:valid_max = 2000 ;
 		pressure:valid_min = 0 ;
+</pre></dd>
+
+<dt><b>pressure_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>pressure</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte pressure_qc(time) ;
+		pressure_qc:_FillValue = -127b ;
+		pressure_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		pressure_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		pressure_qc:long_name = "pressure Quality Flag" ;
+		pressure_qc:standard_name = "sea_water_pressure status_flag" ;
+		pressure_qc:valid_max = 9b ;
+		pressure_qc:valid_min = 0b ;
 </pre></dd>
 
 <dt><b>depth</b></dt>
@@ -529,6 +553,29 @@ The following variables are dimensioned along the time axis.
 		depth:valid_min = 0 ;
 </pre></dd>
 
+<dt><b>depth_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>depth</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte depth_qc(time) ;
+		depth_qc:_FillValue = -127b ;
+		depth_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		depth_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		depth_qc:long_name = "depth Quality Flag" ;
+		depth_qc:standard_name = "depth status_flag" ;
+		depth_qc:valid_max = 9b ;
+		depth_qc:valid_min = 0b ;
+</pre></dd>
+
 <dt><b>temperature</b></dt>
 <dd>
 <table>
@@ -556,6 +603,29 @@ The following variables are dimensioned along the time axis.
 		temperature:units = "Celsius" ;
 		temperature:valid_max = 40. ;
 		temperature:valid_min = -5. ;
+</pre></dd>
+
+<dt><b>temperature_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>temperature</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte temperature_qc(time) ;
+		temperature_qc:_FillValue = -127b ;
+		temperature_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		temperature_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		temperature_qc:long_name = "temperature Quality Flag" ;
+		temperature_qc:standard_name = "sea_water_temperature status_flag" ;
+		temperature_qc:valid_max = 9b ;
+		temperature_qc:valid_min = 0b ;
 </pre></dd>
 
 <dt><b>conductivity</b></dt>
@@ -587,6 +657,29 @@ The following variables are dimensioned along the time axis.
 		conductivity:valid_min = 0. ;
 </pre></dd>
 
+<dt><b>conductivity_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>conductivity</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte conductivity_qc(time) ;
+		conductivity_qc:_FillValue = -127b ;
+		conductivity_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		conductivity_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		conductivity_qc:long_name = "conductivity Quality Flag" ;
+		conductivity_qc:standard_name = "sea_water_electrical_conductivity status_flag" ;
+		conductivity_qc:valid_max = 9b ;
+		conductivity_qc:valid_min = 0b ;
+</pre></dd>
+
 <dt><b>salinity</b></dt>
 <dd>
 <table>
@@ -616,6 +709,29 @@ The following variables are dimensioned along the time axis.
 		salinity:valid_min = 0. ;
 </pre></dd>
 
+<dt><b>salinity_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>salinity</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte salinity_qc(time) ;
+		salinity_qc:_FillValue = -127b ;
+		salinity_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		salinity_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		salinity_qc:long_name = "salinity Quality Flag" ;
+		salinity_qc:standard_name = "sea_water_salinity status_flag" ;
+		salinity_qc:valid_max = 9b ;
+		salinity_qc:valid_min = 0b ;
+</pre></dd>
+
 <dt><b>density</b></dt>
 <dd>
 <table>
@@ -643,6 +759,29 @@ The following variables are dimensioned along the time axis.
 		density:units = "kg m-3" ;
 		density:valid_max = 1040. ;
 		density:valid_min = 1015. ;
+</pre></dd>
+
+<dt><b>density_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>density</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte density_qc(time) ;
+		density_qc:_FillValue = -127b ;
+		density_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		density_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		density_qc:long_name = "density Quality Flag" ;
+		density_qc:standard_name = "sea_water_density status_flag" ;
+		density_qc:valid_max = 9b ;
+		density_qc:valid_min = 0b ;
 </pre></dd>
 
 </dl>
