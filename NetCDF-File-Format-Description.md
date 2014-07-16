@@ -834,6 +834,29 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		profile_time:units = "seconds since 1970-01-01T00:00:00Z" ;
 </pre></dd>
 
+<dt><b>profile_time_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the value in the <b>profile_time</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte profile_time_qc ;
+		profile_time_qc:_FillValue = -127b ;
+		profile_time_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		profile_time_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		profile_time_qc:long_name = "profile_time Quality Flag" ;
+		profile_time_qc:standard_name = "time status_flag" ;
+		profile_time_qc:valid_max = 9b ;
+		profile_time_qc:valid_min = 0b ;
+</pre></dd>
+
 <dt><b>profile_lat</b></dt>
 <dd>
 <table>
@@ -857,6 +880,29 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		profile_lat:units = "degrees_north" ;
 		profile_lat:valid_max = 90. ;
 		profile_lat:valid_min = -90. ;
+</pre></dd>
+
+<dt><b>profile_lat_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the value in the <b>profile_lat</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte profile_lat_qc ;
+		profile_lat_qc:_FillValue = -127b ;
+		profile_lat_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		profile_lat_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		profile_lat_qc:long_name = "profile_lat Quality Flag" ;
+		profile_lat_qc:standard_name = "latitude status_flag" ;
+		profile_lat_qc:valid_max = 9b ;
+		profile_lat_qc:valid_min = 0b ;
 </pre></dd>
 
 <dt><b>profile_lon</b></dt>
@@ -884,6 +930,29 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		profile_lon:valid_min = -180. ;
 </pre></dd>
 
+<dt><b>profile_lon_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the value in the <b>profile_lon</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte profile_lon_qc ;
+		profile_lon_qc:_FillValue = -127b ;
+		profile_lon_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		profile_lon_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		profile_lon_qc:long_name = "profile_lon Quality Flag" ;
+		profile_lon_qc:standard_name = "longitude status_flag" ;
+		profile_lon_qc:valid_max = 9b ;
+		profile_lon_qc:valid_min = 0b ;
+</pre></dd>
+
 <dt><b>time_uv</b></dt>
 <dd>
 <table>
@@ -905,6 +974,29 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		time_uv:observation_type = "calculated" ;
 		time_uv:standard_name = "time" ;
 		time_uv:units = "seconds since 1970-01-01T00:00:00Z" ;
+</pre></dd>
+
+<dt><b>time_uv_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the value in the <b>time_uv</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte time_uv_qc ;
+		time_uv_qc:_FillValue = -127b ;
+		time_uv_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		time_uv_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		time_uv_qc:long_name = "time_uv Quality Flag" ;
+		time_uv_qc:standard_name = "time status_flag" ;
+		time_uv_qc:valid_max = 9b ;
+		time_uv_qc:valid_min = 0b ;
 </pre></dd>
 
 <dt><b>lat_uv</b></dt>
@@ -932,6 +1024,29 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		lat_uv:valid_min = -90. ;
 </pre></dd>
 
+<dt><b>lat_uv_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the value in the <b>lat_uv</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte lat_uv_qc ;
+		lat_uv_qc:_FillValue = -127b ;
+		lat_uv_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		lat_uv_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		lat_uv_qc:long_name = "lat_uv Quality Flag" ;
+		lat_uv_qc:standard_name = "latitude status_flag" ;
+		lat_uv_qc:valid_max = 9b ;
+		lat_uv_qc:valid_min = 0b ;
+</pre></dd>
+
 <dt><b>lon_uv</b></dt>
 <dd>
 <table>
@@ -955,6 +1070,29 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		lon_uv:units = "degrees_east" ;
 		lon_uv:valid_max = 180. ;
 		lon_uv:valid_min = -180. ;
+</pre></dd>
+
+<dt><b>lon_uv_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the value in the <b>lon_uv</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte lon_uv_qc ;
+		lon_uv_qc:_FillValue = -127b ;
+		lon_uv_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		lon_uv_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		lon_uv_qc:long_name = "lon_uv Quality Flag" ;
+		lon_uv_qc:standard_name = "longitude status_flag" ;
+		lon_uv_qc:valid_max = 9b ;
+		lon_uv_qc:valid_min = 0b ;
 </pre></dd>
 
 <dt><b>u</b></dt>
@@ -982,6 +1120,29 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		u:valid_min = -10. ;
 </pre></dd>
 
+<dt><b>u_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the value in the <b>u</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte u_qc ;
+		u_qc:_FillValue = -127b ;
+		u_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		u_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		u_qc:long_name = "u Quality Flag" ;
+		u_qc:standard_name = "eastward_sea_water_velocity status_flag" ;
+		u_qc:valid_max = 9b ;
+		u_qc:valid_min = 0b ;
+</pre></dd>
+
 <dt><b>v</b></dt>
 <dd>
 <table>
@@ -1006,6 +1167,30 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		v:valid_max = 10. ;
 		v:valid_min = -10. ;
 </pre></dd>
+
+<dt><bv_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the value in the <b>v</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    byte v_qc ;
+		v_qc:_FillValue = -127b ;
+		v_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		v_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		v_qc:long_name = "v Quality Flag" ;
+		v_qc:standard_name = "northward_sea_water_velocity status_flag" ;
+		v_qc:valid_max = 9b ;
+		v_qc:valid_min = 0b ;
+</pre></dd>
+
 </dl>
 
 ###Dimensionless Container Variables###
