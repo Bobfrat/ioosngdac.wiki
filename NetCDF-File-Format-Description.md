@@ -703,7 +703,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
 <tr><th><b>_FillValue</b></th><td>Not Allowed</td>
-<tr><th><b>Description</b></th><td>The time stamp of the depth-averaged current measurement for the profile.</td></tr>
+<tr><th><b>Description</b></th><td>The time stamp of the calculated depth-averaged current for the profile.</td></tr>
 </table>
 </dd>
 <dd>
@@ -717,6 +717,106 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		time_uv:observation_type = "calculated" ;
 		time_uv:standard_name = "time" ;
 		time_uv:units = "seconds since 1970-01-01T00:00:00Z" ;
+</pre></dd>
+
+<dt><b>lat_uv</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>The latitude of the calculated depth-averaged current for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double lat_uv ;
+		lat_uv:_FillValue = -999. ;
+		lat_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater over all profiles contained in the segment.  Values are interpolated to provide the center latitude of the profile." ;
+		lat_uv:long_name = "Latitude" ;
+		lat_uv:observation_type = "calculated" ;
+		lat_uv:platform = "platform" ;
+		lat_uv:standard_name = "latitude" ;
+		lat_uv:units = "degrees_north" ;
+		lat_uv:valid_max = 90. ;
+		lat_uv:valid_min = -90. ;
+</pre></dd>
+
+<dt><b>lon_uv</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>The longitude of the calculated depth-averaged current for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double lon_uv ;
+		lon_uv:_FillValue = -999. ;
+		lon_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater over all profiles contained in the segment.  Values are interpolated to provide the center longitude of the profile." ;
+		lon_uv:long_name = "Longitude" ;
+		lon_uv:observation_type = "calculated" ;
+		lon_uv:platform = "platform" ;
+		lon_uv:standard_name = "longitude" ;
+		lon_uv:units = "degrees_east" ;
+		lon_uv:valid_max = 180. ;
+		lon_uv:valid_min = -180. ;
+</pre></dd>
+
+<dt><b>u</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>The eastward velocity component of the calculated depth-averaged current for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double u ;
+		u:_FillValue = -999. ;
+		u:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater over all profiles contained in the segment.  The value is reported for each profile in the underwater segment." ;
+		u:long_name = "Depth-Averaged Eastward Sea Water Velocity" ;
+		u:observation_type = "calculated" ;
+		u:platform = "platform" ;
+		u:standard_name = "eastward_sea_water_velocity" ;
+		u:units = "m s-1" ;
+		u:valid_max = 10. ;
+		u:valid_min = -10. ;
+</pre></dd>
+
+<dt><b>v</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>The northward velocity component of the calculated depth-averaged current for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double v ;
+		v:_FillValue = -999. ;
+		v:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater over all profiles contained in the segment.  The value is reported for each profile in the underwater segment." ;
+		v:long_name = "Depth-Averaged Northward Sea Water Velocity" ;
+		v:observation_type = "calculated" ;
+		v:platform = "platform" ;
+		v:standard_name = "northward_sea_water_velocity" ;
+		v:units = "m s-1" ;
+		v:valid_max = 10. ;
+		v:valid_min = -10. ;
 </pre></dd>
 
 </dl>
