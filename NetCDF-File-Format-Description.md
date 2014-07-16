@@ -359,6 +359,243 @@ The following variables are dimensioned along the time axis.
         time:standard_name = "time" ;
         time:units = "seconds since 1970-01-01T00:00:00Z" ;
 </pre></dd>
+
+<dt><b>latitude</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
+<tr><th><b>Description</b></th><td>An array containing the time-series of measured and/or interpolated latitudes for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double lat(time) ;
+		lat:_FillValue = -999. ;
+		lat:ancillary_variables = "lat_qc" ;
+		lat:comment = "Values are interpolated between measured GPS fixes" ;
+		lat:coordinate_reference_frame = "urn:ogc:crs:EPSG::4326" ;
+		lat:long_name = "Latitude" ;
+		lat:observation_type = "measured" ;
+		lat:platform = "platform" ;
+		lat:reference = "WGS84" ;
+		lat:standard_name = "latitude" ;
+		lat:units = "degrees_north" ;
+		lat:valid_max = 90. ;
+		lat:valid_min = -90. ;
+</pre></dd>
+
+<dt><b>longitude</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
+<tr><th><b>Description</b></th><td>An array containing the time-series of measured and/or interpolated longitudes for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double lon(time) ;
+		lon:_FillValue = -999. ;
+		lon:ancillary_variables = "lon_qc" ;
+		lon:comment = "Values are interpolated between measured GPS fixes" ;
+		lon:coordinate_reference_frame = "urn:ogc:crs:EPSG::4326" ;
+		lon:long_name = "Longitude" ;
+		lon:observation_type = "measured" ;
+		lon:platform = "platform" ;
+		lon:reference = "WGS84" ;
+		lon:standard_name = "longitude" ;
+		lon:units = "degrees_east" ;
+		lon:valid_max = 180. ;
+		lon:valid_min = -180. ;
+</pre></dd>
+
+<dt><b>pressure</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
+<tr><th><b>Description</b></th><td>An array containing the time-series of measured and/or interpolated pressures for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double pressure(time) ;
+		pressure:_FillValue = -999. ;
+		pressure:accuracy = " " ;
+		pressure:ancillary_variables = "pressure_qc" ;
+		pressure:comment = " " ;
+		pressure:instrument = "instrument_ctd" ;
+		pressure:long_name = "Pressure" ;
+		pressure:observation_type = "measured" ;
+		pressure:platform = "platform" ;
+		pressure:positive = "down" ;
+		pressure:precision = " " ;
+		pressure:reference_datum = "sea-surface" ;
+		pressure:resolution = " " ;
+		pressure:standard_name = "sea_water_pressure" ;
+		pressure:units = "dbar" ;
+		pressure:valid_max = 2000 ;
+		pressure:valid_min = 0 ;
+</pre></dd>
+
+<dt><b>depth</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
+<tr><th><b>Description</b></th><td>An array containing the time-series of measured and/or interpolated depths for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double depth(time) ;
+		depth:_FillValue = -999. ;
+		depth:accuracy = " " ;
+		depth:ancillary_variables = "depth_qc" ;
+		depth:comment = " " ;
+		depth:instrument = "instrument_ctd" ;
+		depth:long_name = "Depth" ;
+		depth:observation_type = "calculated" ;
+		depth:platform = "platform" ;
+		depth:positive = "down" ;
+		depth:precision = " " ;
+		depth:reference_datum = "sea-surface" ;
+		depth:resolution = " " ;
+		depth:standard_name = "depth" ;
+		depth:units = "m" ;
+		depth:valid_max = 2000 ;
+		depth:valid_min = 0 ;
+</pre></dd>
+
+<dt><b>temperature</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
+<tr><th><b>Description</b></th><td>An array containing the temperature time-series for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double temperature(time) ;
+		temperature:_FillValue = -999. ;
+		temperature:accuracy = " " ;
+		temperature:ancillary_variables = "temperature_qc" ;
+		temperature:instrument = "instrument_ctd" ;
+		temperature:long_name = "Temperature" ;
+		temperature:observation_type = "measured" ;
+		temperature:platform = "platform" ;
+		temperature:precision = " " ;
+		temperature:resolution = " " ;
+		temperature:standard_name = "sea_water_temperature" ;
+		temperature:units = "Celsius" ;
+		temperature:valid_max = 40. ;
+		temperature:valid_min = -5. ;
+</pre></dd>
+
+<dt><b>conductivity</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
+<tr><th><b>Description</b></th><td>An array containing the conductivity time-series for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double conductivity(time) ;
+		conductivity:_FillValue = -999. ;
+		conductivity:accuracy = " " ;
+		conductivity:ancillary_variables = "conductivity_qc" ;
+		conductivity:instrument = "instrument_ctd" ;
+		conductivity:long_name = "Conductivity" ;
+		conductivity:observation_type = "measured" ;
+		conductivity:platform = "platform" ;
+		conductivity:precision = " " ;
+		conductivity:resolution = " " ;
+		conductivity:standard_name = "sea_water_electrical_conductivity" ;
+		conductivity:units = "S m-1" ;
+		conductivity:valid_max = 10. ;
+		conductivity:valid_min = 0. ;
+</pre></dd>
+
+<dt><b>salinity</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
+<tr><th><b>Description</b></th><td>An array containing the conductivity time-series for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double salinity(time) ;
+		salinity:_FillValue = -999. ;
+		salinity:accuracy = " " ;
+		salinity:ancillary_variables = "salinity_qc" ;
+		salinity:instrument = "instrument_ctd" ;
+		salinity:long_name = "Salinity" ;
+		salinity:observation_type = "calculated" ;
+		salinity:platform = "platform" ;
+		salinity:precision = " " ;
+		salinity:resolution = " " ;
+		salinity:standard_name = "sea_water_salinity" ;
+		salinity:units = "1e-3" ;
+		salinity:valid_max = 40. ;
+		salinity:valid_min = 0. ;
+</pre></dd>
+
+<dt><b>density</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
+<tr><th><b>Description</b></th><td>An array containing the conductivity time-series for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double density(time) ;
+		density:_FillValue = -999. ;
+		density:accuracy = " " ;
+		density:ancillary_variables = "density_qc" ;
+		density:instrument = "instrument_ctd" ;
+		density:long_name = "Density" ;
+		density:observation_type = "calculated" ;
+		density:platform = "platform" ;
+		density:precision = " " ;
+		density:resolution = " " ;
+		density:standard_name = "sea_water_density" ;
+		density:units = "kg m-3" ;
+		density:valid_max = 1040. ;
+		density:valid_min = 1015. ;
+</pre></dd>
+
 </dl>
 
 ###Dimensionless Variables###
