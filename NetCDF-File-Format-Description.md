@@ -702,7 +702,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999.0</td>
 <tr><th><b>Description</b></th><td>The time stamp of the calculated depth-averaged current for the profile.</td></tr>
 </table>
 </dd>
@@ -725,7 +725,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999.0</td>
 <tr><th><b>Description</b></th><td>The latitude of the calculated depth-averaged current for the profile.</td></tr>
 </table>
 </dd>
@@ -750,7 +750,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999.0</td>
 <tr><th><b>Description</b></th><td>The longitude of the calculated depth-averaged current for the profile.</td></tr>
 </table>
 </dd>
@@ -775,7 +775,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999.0</td>
 <tr><th><b>Description</b></th><td>The eastward velocity component of the calculated depth-averaged current for the profile.</td></tr>
 </table>
 </dd>
@@ -800,7 +800,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999.0</td>
 <tr><th><b>Description</b></th><td>The northward velocity component of the calculated depth-averaged current for the profile.</td></tr>
 </table>
 </dd>
