@@ -353,7 +353,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double time(time) ;
         time:ancillary_variables = " " ;
@@ -375,7 +375,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double lat(time) ;
 		lat:_FillValue = -999. ;
@@ -403,7 +403,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte latitude_qc(time) ;
 		latitude_qc:_FillValue = -127b ;
@@ -426,7 +426,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double lon(time) ;
 		lon:_FillValue = -999. ;
@@ -454,7 +454,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte longitude_qc(time) ;
 		longitude_qc:_FillValue = -127b ;
@@ -477,7 +477,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double pressure(time) ;
 		pressure:_FillValue = -999. ;
@@ -509,7 +509,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte pressure_qc(time) ;
 		pressure_qc:_FillValue = -127b ;
@@ -532,7 +532,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double depth(time) ;
 		depth:_FillValue = -999. ;
@@ -564,7 +564,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte depth_qc(time) ;
 		depth_qc:_FillValue = -127b ;
@@ -587,7 +587,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double temperature(time) ;
 		temperature:_FillValue = -999. ;
@@ -616,7 +616,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte temperature_qc(time) ;
 		temperature_qc:_FillValue = -127b ;
@@ -639,7 +639,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double conductivity(time) ;
 		conductivity:_FillValue = -999. ;
@@ -668,7 +668,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte conductivity_qc(time) ;
 		conductivity_qc:_FillValue = -127b ;
@@ -691,7 +691,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double salinity(time) ;
 		salinity:_FillValue = -999. ;
@@ -720,7 +720,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte salinity_qc(time) ;
 		salinity_qc:_FillValue = -127b ;
@@ -743,7 +743,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double density(time) ;
 		density:_FillValue = -999. ;
@@ -772,7 +772,7 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte density_qc(time) ;
 		density_qc:_FillValue = -127b ;
@@ -802,7 +802,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     int profile_id ;
         profile_id:comment = "Sequential profile number within the trajectory" ;
@@ -822,7 +822,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double profile_time ;
 		profile_time:_FillValue = -999. ;
@@ -845,7 +845,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte profile_time_qc ;
 		profile_time_qc:_FillValue = -127b ;
@@ -868,7 +868,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double profile_lat ;
 		profile_lat:_FillValue = -999. ;
@@ -893,7 +893,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte profile_lat_qc ;
 		profile_lat_qc:_FillValue = -127b ;
@@ -916,7 +916,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double profile_lon ;
 		profile_lon:_FillValue = -999. ;
@@ -941,7 +941,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte profile_lon_qc ;
 		profile_lon_qc:_FillValue = -127b ;
@@ -964,7 +964,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double time_uv ;
 		time_uv:_FillValue = -999. ;
@@ -987,7 +987,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte time_uv_qc ;
 		time_uv_qc:_FillValue = -127b ;
@@ -1010,7 +1010,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double lat_uv ;
 		lat_uv:_FillValue = -999. ;
@@ -1035,7 +1035,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte lat_uv_qc ;
 		lat_uv_qc:_FillValue = -127b ;
@@ -1058,7 +1058,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double lon_uv ;
 		lon_uv:_FillValue = -999. ;
@@ -1083,7 +1083,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte lon_uv_qc ;
 		lon_uv_qc:_FillValue = -127b ;
@@ -1106,7 +1106,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double u ;
 		u:_FillValue = -999. ;
@@ -1131,7 +1131,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte u_qc ;
 		u_qc:_FillValue = -127b ;
@@ -1154,7 +1154,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double v ;
 		v:_FillValue = -999. ;
@@ -1179,7 +1179,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     byte v_qc ;
 		v_qc:_FillValue = -127b ;
@@ -1209,7 +1209,7 @@ The following variables are dimensionless container variables used to store meta
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     int platform ;
 		platform:_FillValue = -999 ;
@@ -1232,7 +1232,7 @@ The following variables are dimensionless container variables used to store meta
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     int instrument_ctd ;
 		instrument_ctd:_FillValue = -999 ;
