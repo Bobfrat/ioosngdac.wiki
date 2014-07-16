@@ -598,16 +598,16 @@ The following variables are dimensioned along the time axis.
 
 </dl>
 
-###Dimensionless Variables###
+###Profile Variables###
 
-The following variables are dimensionless and are used by the NGDAC to provide access to individual profiles from within the aggregated data sets.  The __NGDAC__ uses these variables to create a __profile__ dimension in the aggregated data sets to provide access to the data on a profile-by-profile basis.
+The following variables are dimensionless and are used by the NGDAC to provide access to individual profiles from within the aggregated data sets.  The __NGDAC__ uses these variables to create a __profile__ dimension in the aggregated data sets to provide access to the data on a profile-by-profile basis.  Missing values (_FillValue) are __NOT ALLOWED_.
 
 <dl>
 <dt><b>profile_id</b></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
-<tr><th><b>Data Type</b></th><td>Integer</td></tr>
+<tr><th><b>Data Type</b></th><td>integer</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
 <tr><th><b>_FillValue</b></th><td>Not Allowed</td>
 <tr><th><b>Description</b></th><td>Unique identifier for the profile.  The numbering must begin at 1 and is incremented for each successive profile contained in the trajectory.  The ordering of the numbering does not necessarily correspond to the profile's temporal position in the trajectory.</td></tr>
@@ -622,4 +622,101 @@ The following variables are dimensionless and are used by the NGDAC to provide a
         profile_id:valid_max = -2147483647 ;
 		profile_id:valid_min = 1 ;
 </pre></dd>
+
+<dt><b>profile_time</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>The time stamp at the mid-point of the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double profile_time ;
+		profile_time:_FillValue = -999. ;
+		profile_time:comment = "Value is the mean timestamp of the profile" ;
+		profile_time:long_name = "Profile Center Time" ;
+		profile_time:observation_type = "calculated" ;
+		profile_time:platform = "platform" ;
+		profile_time:standard_name = "time" ;
+		profile_time:units = "seconds since 1970-01-01T00:00:00Z" ;
+</pre></dd>
+
+<dt><b>profile_lat</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>The latitude at the mid-point of the profile.  Since the glider is underwater at this point, this value is interpolated with the interpolation method left up to the data provider.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double profile_lat ;
+		profile_lat:_FillValue = -999. ;
+		profile_lat:comment = "Value is interpolated to provide the center latitude of the profile" ;
+		profile_lat:long_name = "Profile Center Latitude" ;
+		profile_lat:observation_type = "calculated" ;
+		profile_lat:platform = "platform" ;
+		profile_lat:standard_name = "latitude" ;
+		profile_lat:units = "degrees_north" ;
+		profile_lat:valid_max = 90. ;
+		profile_lat:valid_min = -90. ;
+</pre></dd>
+
+<dt><b>profile_lon</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>The longitude at the mid-point of the profile.  Since the glider is underwater at this point, this value is interpolated with the interpolation method left up to the data provider.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double profile_lon ;
+		profile_lon:_FillValue = -999. ;
+		profile_lon:comment = "Values are interpolated to provide the center longitude of the profile" ;
+		profile_lon:long_name = "Profile Center Longitude" ;
+		profile_lon:observation_type = "calculated" ;
+		profile_lon:platform = "platform" ;
+		profile_lon:standard_name = "longitude" ;
+		profile_lon:units = "degrees_east" ;
+		profile_lon:valid_max = 180. ;
+		profile_lon:valid_min = -180. ;
+</pre></dd>
+
+<dt><b>time_uv</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>None</td></tr>
+<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Value Type</b></th><td>Scalar</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>The time stamp of the depth-averaged current measurement for the profile.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL example</a> with <b>REQUIRED</b> attributes:
+<pre>
+    double time_uv ;
+		time_uv:_FillValue = -999. ;
+		time_uv:calendar = "gregorian" ;
+		time_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater over all profiles contained in the segment.  Values are interpolated to provide the center timestamp of the profile" ;
+		time_uv:long_name = "Time" ;
+		time_uv:observation_type = "calculated" ;
+		time_uv:standard_name = "time" ;
+		time_uv:units = "seconds since 1970-01-01T00:00:00Z" ;
+</pre></dd>
+
 </dl>
