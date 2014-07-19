@@ -24,7 +24,7 @@ where
 <dt><strong>SN</strong></dt>
 <dd> vehicle serial number as provided by the manufacturer</dd>
 <dt><strong>yyyymmddTHHMMSS</strong></dt>
-<dd> [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) formatted date representing the start time of the data acquisition</dd>
+<dd> <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> formatted date representing the start time of the data acquisition</dd>
 <dt><strong>'rt' or 'delayed'</strong></dt>
 <dd> string specifying real-time (during deployment) or delayed mode (post-recovery) data acquisition</dd>
 </dl>
