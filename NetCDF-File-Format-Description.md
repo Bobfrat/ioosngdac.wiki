@@ -4,6 +4,12 @@
 
 This page provides and in-depth description of the [NetCDF](http://en.wikipedia.org/wiki/NetCDF) file format specification used by the U.S. IOOS National Glider Data Assembly Center to archive and distribute real-time and delayed-mode glider data sets.  A thorough reading is __strongly__ recommended prior to beginning the [submission](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process) process.
 
+The NetCDF file specification detailed below serves 2 primary purposes:
++ Provide a complete metadata record for all glider data submitted to the __NGDAC__ that can be harvested and stored by existing catalogs and registries. 
++ Provide a simple file format that is easily created by glider operators and data managers.  Although the file specification is relatively simple, it provides the basis for the creation of higher-level data products that result in easier, more intuitive methods of access by a wide range of end-users, in a variety of formats (i.e.: [csv](http://en.wikipedia.org/wiki/Comma-separated_values), [tsv](http://en.wikipedia.org/wiki/Tab-separated_values), [json](http://en.wikipedia.org/wiki/JSON), [geoJson](http://en.wikipedia.org/wiki/GeoJSON), etc.). 
+ 
+The __NGDAC__ is responsible for taking the simple NetCDF files submitted by individual glider operators, creating the aggregated trajectory/deployment data sets (via [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html) and distributing them to end-users via [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html) and [THREDDS](http://www.unidata.ucar.edu/software/thredds/current/tds/TDS.html).  This allows the data providers (i.e.: you) to focus on creating the simple NetCDF profile files.
+
 #Contents#
 + [File Naming Conventions](#file-naming-conventions)
 + [Global Attributes](#global-attributes)
@@ -317,16 +323,14 @@ Most of the __time-series__ variables and many of the __profile__ variables have
 
 While no CF standard names exist for these flags, CF conventions allow the use of a [standard_name modifier](http://cfconventions.org/Data/cf-convetions/cf-conventions-1.7/build/cf-conventions.html#standard-name-modifiers) to be appended to the corresponding variable's standard name to create the standard name for the quality control flag.  For example, the __temperature__ variable has a corresponding data quality variable (__temperature_qc__).  The __standard_name__ attribute contains the CF standard name of the variable it references with __status_flag__ appeneded, i.e.: __temperature__ __status_flag__
 
-The __NGDAC__ is responsible for creating the aggregated trajectory data sets (via [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html) and distributing them to end-users.  This allows the data provider to focus on creating the simple profile NetCDF file format.  While this understanding is not required to create and submit files to the __NGDAC__, it may be of use to understand this  underlying file organization from a more technical perspective.
-
 The following is a list and description of all __REQUIRED__ variables that must be included in each NetCDF file in order for the file to be accepted by the __NGDAC__.  [CDL](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.cdl) and [ncml](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.ncml) examples can be found [here](https://github.com/kerfoot/ioosngdac/tree/master/nc-template).
 
 ###Dimensions###
 
 NetCDF files submitted by the individual glider operators contain 2 dimension variables:
 
-+ time: time when the individual sensor record was recorded.
-+ traj_strlen: string specifying the trajectory name.
++ __time__: time when the individual sensor record was recorded.
++ __traj_strlen__: string specifying the trajectory name.
 
 According to [CF Conventions](http://cfconventions.org/Data/cf-convetions/cf-conventions-1.7/build/cf-conventions.html#idm43169986560), dimension variables are not allowed to have missing values (i.e.: _FillValue).
 
