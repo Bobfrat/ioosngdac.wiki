@@ -322,7 +322,16 @@ Most of the __time-series__ variables and many of the __profile__ variables have
 
 While no CF standard names exist for these flags, CF conventions allow the use of a [standard_name modifier](http://cfconventions.org/Data/cf-convetions/cf-conventions-1.7/build/cf-conventions.html#standard-name-modifiers) to be appended to the corresponding variable's standard name to create the standard name for the quality control flag.  For example, the __temperature__ variable has a corresponding data quality variable (__temperature_qc__).  The __standard_name__ attribute contains the CF standard name of the variable it references with __status_flag__ appeneded, i.e.: __temperature__ __status_flag__
 
-The following is a list and description of all variables and corresponding variable attributes that are __REQUIRED__ for the file to be accepted by the __NGDAC__.  An CDL representation of each variable is located below the formal description.  While examples have been provided, individual data providers should feel free to change many of the attribute values (<b>i.e.: comment</b>) in order to provide a more custom description of the data set.
+The following is a list and description of all variables and corresponding variable attributes that are __REQUIRED__ for the file to be accepted by the __NGDAC__.  An CDL description of each variable is located below the formal description.  Examples of the various attributes have been provided for reference, but each data provider is encouraged to modify these values if they feel it is necessary, particularly for the following attributes:
+
++ __comment__
++ __valid_min__
++ __valid_max__
++ __platform:wmo_id__
++ __platform:id__
++ __platform:long_name__
++ All __instrument_ctd__ attributes except __instrument_ctd:platform__
+
 
 [CDL](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.cdl) and [ncml](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.ncml) examples can be found [here](https://github.com/kerfoot/ioosngdac/tree/master/nc-template).
 
@@ -361,7 +370,7 @@ The following variables are dimensioned along the time axis.
 <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double time(time) ;
-        time:ancillary_variables = " " ;
+        time:ancillary_variables = "time_qc" ;
         time:calendar = "gregorian" ;
         time:long_name = "Time" ;
         time:observation_type = "measured" ;
@@ -385,7 +394,7 @@ The following variables are dimensioned along the time axis.
     double lat(time) ;
 		lat:_FillValue = -999. ;
 		lat:ancillary_variables = "lat_qc" ;
-		lat:comment = "Values are interpolated between measured GPS fixes" ;
+		lat:comment = "Values may be interpolated between measured GPS fixes" ;
 		lat:coordinate_reference_frame = "urn:ogc:crs:EPSG::4326" ;
 		lat:long_name = "Latitude" ;
 		lat:observation_type = "measured" ;
