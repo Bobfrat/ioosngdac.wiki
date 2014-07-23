@@ -17,25 +17,23 @@ Once the files have been uploaded by the individual glider operators, they are a
 
 ##File Naming Conventions##
 
-The following list specifies the 2 file types which will be accepted by the IOOS National Glider Data Acquisition Center and the proposed naming conventions for each:
+The following list specifies the 2 file types which will be accepted by the <b>U.S> IOOS National Glider Data Assembly Center</b> and the required naming conventions for each:
 <ul>
 <li><strong>glider_yyyymmddTHHMMSS_rt.nc</strong>: Data gathered in real-time or near real-time.  These files typically contain a subset of the full-resolution data provided in the delayed mode NetCDF files.</li>
-<li><strong>glider-SN_yyyymmddTHHMMSS_delayed.nc</strong>: Delayed-mode data set typically submitted after the glider is recovered. **Delayed mode data may include a quality assessment but this is not required currently**</li>
+<li><strong>glider_yyyymmddTHHMMSS_delayed.nc</strong>: Delayed-mode data set typically submitted after the glider is recovered. <b>**Delayed mode data may include a quality assessment but this is not required currently**</b></li>
 </ul>
 
 where
 <dl>
 <dt><strong>glider</strong></dt>
 <dd> Identifying name or type abbreviation for the glider</dd>
-<dt><strong>SN</strong></dt>
-<dd> vehicle serial number as provided by the manufacturer</dd>
 <dt><strong>yyyymmddTHHMMSS</strong></dt>
 <dd> <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> formatted date representing the start time of the data acquisition</dd>
 <dt><strong>'rt' or 'delayed'</strong></dt>
 <dd> string specifying real-time (during deployment) or delayed mode (post-recovery) data acquisition</dd>
 </dl>
 
-Ideally, the <strong>glider-SN_yyyymmddTHHMMSS_rt.nc</strong> files will be provided by the individual operators during the deployment and the <strong>glider-SN_yyyymmddTHHMMSS_delayed.nc</strong> files will be provided after the glider has been recovered and the full data set processed.  It is expected that all files will provide the appropriate <strong>VARIABLE_qc</strong> variables with corresponding attributes from the <strong>[CF](http://cf-pcmdi.llnl.gov/documents/cf-conventions/1.6/cf-conventions.html)</strong> specification.  A discussion of these variables and their relationship to the sensor variables is found [below](#variables).
+Ideally, the <strong>glider_yyyymmddTHHMMSS_rt.nc</strong> files will be provided by the individual operators during the deployment and the <strong>glider_yyyymmddTHHMMSS_delayed.nc</strong> files will be provided after the glider has been recovered and the full data set processed.  It is expected, where applicable, that all files will contain the appropriate <strong>VARIABLE_qc</strong> variables to convey some level of quality assurance for the data.  A discussion of these variables and their relationship to the sensor variables is found [below](#variables).
 
 ##Global Attributes##
 
