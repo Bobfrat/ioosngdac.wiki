@@ -1,6 +1,12 @@
 > [Wiki](https://github.com/kerfoot/ioosngdac/wiki) ▸ **NetCDF File Format Description**
 
-#Introduction#
+#Contents#
++ [Introduction](#introduction)
++ [File Naming Conventions](#file-naming-conventions)
++ [Global Attributes](#global-attributes)
++ [Variables](#variables)
+
+##Introduction##
 
 This page provides and in-depth description of the [NetCDF](http://en.wikipedia.org/wiki/NetCDF) file format specification used by the __U.S. IOOS National Glider Data Assembly Center__ to archive and distribute real-time and delayed-mode glider data sets.  A thorough reading is __strongly__ recommended prior to beginning the [submission](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process) process.
 
@@ -9,11 +15,6 @@ The NetCDF file specification detailed below serves 2 primary purposes:
 + Provide a simple file format that is easily created by glider operators and data managers.  Although the file specification is relatively simple, it provides the basis for the creation of higher-level data products that result in easier, more intuitive methods of access by a wide range of end-users, in a variety of formats (i.e.: [csv](http://en.wikipedia.org/wiki/Comma-separated_values), [tsv](http://en.wikipedia.org/wiki/Tab-separated_values), [json](http://en.wikipedia.org/wiki/JSON), [geoJson](http://en.wikipedia.org/wiki/GeoJSON), etc.). 
  
 Once the files have been uploaded by the individual glider operators, they are aggregated into a single data set (via [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html)) representing the entire __deployment/trajectory__.  These __deployment/trajectory__ datasets are publicly accessible via [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html) and [THREDDS](http://www.unidata.ucar.edu/software/thredds/current/tds/TDS.html) end-points.
-
-#Contents#
-+ [File Naming Conventions](#file-naming-conventions)
-+ [Global Attributes](#global-attributes)
-+ [Variables](#variables)
 
 ##File Naming Conventions##
 
