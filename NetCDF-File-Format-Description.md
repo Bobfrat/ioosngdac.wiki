@@ -144,7 +144,7 @@ Modification date of the file, if any.  Use an <a href="http://en.wikipedia.org/
 NetCDF file format version.
 </dd>
 <dd>
-<b>Value</b>: "IOOS_Glider_NetCDF_Flat_v1.0.nc"
+<b>Value</b>: "IOOS_Glider_NetCDF_v2.0.nc"
 </dd>
 
 <dt><b>history</b>:</dt>
@@ -152,7 +152,7 @@ NetCDF file format version.
 Specify program(s) used to create the file as well as changes made to the file.
 </dd>
 <dd>
-<b>Example</b>: "/bin/writeIoosNc.py"
+<b>Example</b>: "2014-07-21T00:00:00Z: /bin/writeIoosNc.py"
 </dd>
 
 <dt><b>id</b>:</dt>
@@ -322,7 +322,9 @@ Most of the __time-series__ variables and many of the __profile__ variables have
 
 While no CF standard names exist for these flags, CF conventions allow the use of a [standard_name modifier](http://cfconventions.org/Data/cf-convetions/cf-conventions-1.7/build/cf-conventions.html#standard-name-modifiers) to be appended to the corresponding variable's standard name to create the standard name for the quality control flag.  For example, the __temperature__ variable has a corresponding data quality variable (__temperature_qc__).  The __standard_name__ attribute contains the CF standard name of the variable it references with __status_flag__ appeneded, i.e.: __temperature__ __status_flag__
 
-The following is a list and description of all __REQUIRED__ variables that must be included in each NetCDF file in order for the file to be accepted by the __NGDAC__.  [CDL](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.cdl) and [ncml](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.ncml) examples can be found [here](https://github.com/kerfoot/ioosngdac/tree/master/nc-template).
+The following is a list and description of all variables and corresponding variable attributes that are __REQUIRED__ for the file to be accepted by the __NGDAC__.  An CDL representation of each variable is located below the formal description.  While examples have been provided, individual data providers should feel free to change many of the attribute values (<b>i.e.: comment</b>) in order to provide a more custom description of the data set.
+
+[CDL](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.cdl) and [ncml](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.ncml) examples can be found [here](https://github.com/kerfoot/ioosngdac/tree/master/nc-template).
 
 ###Dimensions###
 
