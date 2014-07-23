@@ -8,7 +8,7 @@
 
 ##Introduction##
 
-This page provides and in-depth description of the [NetCDF](http://en.wikipedia.org/wiki/NetCDF) file format specification used by the __U.S. IOOS National Glider Data Assembly Center__ to archive and distribute real-time and delayed-mode glider data sets.  A thorough reading is __strongly__ recommended prior to beginning the [submission](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process) process.
+This page provides and in-depth description of the [NetCDF file format specification](https://github.com/kerfoot/ioosngdac/tree/master/nc/template) used by the __U.S. IOOS National Glider Data Assembly Center__ to archive and distribute real-time and delayed-mode glider data sets.  A thorough reading is __strongly__ recommended prior to beginning the [submission](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process) process.
 
 The NetCDF file specification detailed below serves 2 primary purposes:
 + Provide a complete metadata record for all glider data submitted to the __NGDAC__ that can be harvested and stored by existing catalogs and registries. 
