@@ -55,7 +55,7 @@ There are a few __important__ points to mention with regards to global attribute
 4. You may or may not notice the absence of a number global attributes, particularly related to temporal and spatial extent (i.e.: __geospatial_lat_min__, __geospatial_vertical_min__, __time_coverage_start__, etc.), from this list.  The __NGDAC__ will add these global attributes and assign appropriate values to them prior to making the aggregated data sets available to the public.
 5. The name and a description of each attribute are listed below.  An example is given where the selection of an appropriate value may be unclear.  Please use the specified __Value__ listed under the attribute name for the following attributes: __Conventions__, __Metadata_Conventions__, __format_version__, __standard_name_vocabulary__.
 
-###Global Attributes Description & Examples###
+###Description & Examples of Required Global Attributes###
 
 <dl>
 <dt><b>Conventions</b>:</dt>
