@@ -8,7 +8,7 @@
 
 ##Introduction##
 
-This page provides and in-depth description of the NetCDF file format specification used by the __U.S. IOOS National Glider Data Assembly Center__ to archive and distribute real-time and delayed-mode glider data sets.  A thorough reading is __strongly__ recommended prior to beginning the [submission](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process) process.  <b>Examples<b> of the file specification are available as <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/kerfoot/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
+This page provides and in-depth description of the NetCDF file format specification used by the __U.S. IOOS National Glider Data Assembly Center__ to archive and distribute real-time and delayed-mode glider data sets.  A thorough reading is __strongly__ recommended prior to beginning the [submission](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process) process.  <b>Examples</b> of the file specification are available as <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/kerfoot/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
 
 The NetCDF file specification detailed below serves 2 primary purposes:
 + Provide a complete metadata record for all glider data submitted to the __NGDAC__ that can be harvested and stored by existing catalogs and registries. 
@@ -336,7 +336,7 @@ The following is a list and description of all variables and corresponding varia
 + All __instrument_ctd__ attributes except __instrument_ctd:platform__
 
 
-<b>Examples<b> of the file specification are available as <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/kerfoot/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
+<b>Examples</b> of the file specification are available as <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/kerfoot/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
 
 ###Dimensions###
 
