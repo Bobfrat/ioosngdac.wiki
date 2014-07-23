@@ -262,7 +262,7 @@ Published or web-based references that describe the data or methods used to prod
 
 <dt><b>sea_name</b>:</dt>
 <dd>
-The names of the sea in which the data were collected. Use NODC sea names table.  Currently located at: [http://www.nodc.noaa.gov/General/NODC-Archive/seanamelist.txt](http://www.nodc.noaa.gov/General/NODC-Archive/seanamelist.txt).
+The names of the sea in which the data were collected. Use NODC sea names table.  Currently located at: <a href="http://www.nodc.noaa.gov/General/NODC-Archive/seanamelist.txt">http://www.nodc.noaa.gov/General/NODC-Archive/seanamelist.txt</a>.
 </dd>
 
 <dt><b>source</b>:</dt>
