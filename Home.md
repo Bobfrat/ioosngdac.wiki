@@ -1,3 +1,13 @@
+#Contents#
+
++ [Introduction](#introduction)
++ [Glider Background and Sampling Terminology](https://github.com/kerfoot/ioosngdac/wiki/Glider-Background-and-Sampling-Terminology)
++ [NetCDF file format description](https://github.com/kerfoot/ioosngdac/wiki/NetCDF-File-Format-Description)
++ [NGDAC Architecture](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-Architecture)
++ [NGDAC NetCDF File Submission Process](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process)
+
+##Introduction##
+
 This wiki is a collection of documents and resources describing the [NetCDF](http://en.wikipedia.org/wiki/NetCDF) file specification, data provider registration process and file submission process for contributing real-time and delayed-mode glider data sets to the U.S. IOOS <b>N</b>ational <b>G</b>lider <b>D</b>ata <b>A</b>ssembly <b>C</b>enter (__NGDAC__).
 
 The goals of the __NGDAC__ are:
@@ -11,13 +21,6 @@ The goals of the __NGDAC__ are:
 The __NGDAC__ accepts a [simple NetCDF file specification]() representing a single profile of water column measurements logged by a glider.  Groups of these NetCDF files gathered during a deployment (also known as a __trajectory__) are uploaded to the __NGDAC__ via [ftp]() by individual glider operators.  Once they arrive at the __NGDAC__, the files are validated for compliance, aggregated into a single dataset representing the __deployment/trajectory__ and distributed via [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html) and [THREDDS](http://www.unidata.ucar.edu/software/thredds/current/tds/TDS.html) end-points.  The data sets served by the __NGDAC__ provide access to the __trajectory/deployment__ data either as time-series or on a profile-by-profile basis.
 
 The [National Data Buoy Center](http://www.ndbc.noaa.gov/) accesses these data sets from the __ERDDAP__ and/or __THREDDS__ end-points, performs some quality checking of the data, encodes the profiles into [BUFR](http://en.wikipedia.org/wiki/BUFR) format and releases the __BUFR__ messages on the [Global Telecommunication System](), making them available for assimilation by regional and global scale ocean forecasting models.
-
-The following pages describe glider terminology, required file format, __NGDAC__ architecture and submission process for data providers to submit files to the __NGDAC__.
-
-+ [Glider Background and Sampling Terminology](https://github.com/kerfoot/ioosngdac/wiki/Glider-Background-and-Sampling-Terminology)
-+ [NetCDF file format description](https://github.com/kerfoot/ioosngdac/wiki/NetCDF-File-Format-Description)
-+ [NGDAC Architecture](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-Architecture)
-+ [NGDAC NetCDF File Submission Process](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process)
 
 We recommend a thorough reading of the above documentation before beginning the data submission process.  Additional questions and information requests should be directed to:
 
