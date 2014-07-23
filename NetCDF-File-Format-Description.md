@@ -327,6 +327,9 @@ The following is a list and description of all variables and corresponding varia
 + __comment__
 + __valid_min__
 + __valid_max__
++ __accuracy__
++ __precision__
++ __resolution__
 + __platform:wmo_id__
 + __platform:id__
 + __platform:long_name__
