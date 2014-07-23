@@ -354,6 +354,31 @@ The aggregated data sets created by the __NGDAC__ contain the following addition
 + __obs__
 + __wmo_id_strlen__
 
+###Trajectory Variables###
+
+The file specification defines the __traj_strlen__ variable to hold the string representation of the trajectory.
+
+<dl>
+<dt><b>traj_strlen</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>traj_strlen</td></tr>
+<tr><th><b>Data Type</b></th><td>string</td></tr>
+<tr><th><b>Value Type</b></th><td>string</td></tr>
+<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>Description</b></th><td>String representation of the trajectory specified using the format: <b>GLIDER-YYYYmmddTHHMM</b>.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+<pre>
+    char trajectory(traj_strlen) ;
+		trajectory:cf_role = "trajectory_id" ;
+		trajectory:comment = "A trajectory is a single deployment of a glider and may span multiple data files." ;
+		trajectory:long_name = "Trajectory/Deployment Name" ;
+</pre></dd>
+</dl>
+
 ###Time-Series Variables###
 
 The following variables are dimensioned along the time axis.
@@ -373,12 +398,13 @@ The following variables are dimensioned along the time axis.
 <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double time(time) ;
-        time:ancillary_variables = "time_qc" ;
-        time:calendar = "gregorian" ;
-        time:long_name = "Time" ;
-        time:observation_type = "measured" ;
-        time:standard_name = "time" ;
-        time:units = "seconds since 1970-01-01T00:00:00Z" ;
+		time:_FillValue = -999. ;
+		time:ancillary_variables = "time_qc" ;
+		time:calendar = "gregorian" ;
+		time:long_name = "Time" ;
+		time:observation_type = "measured" ;
+		time:standard_name = "time" ;
+		time:units = "seconds since 1970-01-01T00:00:00Z" ;
 </pre></dd>
 
 <dt><b>latitude</b></dt>
@@ -448,7 +474,7 @@ The following variables are dimensioned along the time axis.
     double lon(time) ;
 		lon:_FillValue = -999. ;
 		lon:ancillary_variables = "lon_qc" ;
-		lon:comment = "Values are interpolated between measured GPS fixes" ;
+		lon:comment = "Values may be interpolated between measured GPS fixes" ;
 		lon:coordinate_reference_frame = "urn:ogc:crs:EPSG::4326" ;
 		lon:long_name = "Longitude" ;
 		lon:observation_type = "measured" ;
@@ -822,9 +848,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     int profile_id ;
-        profile_id:comment = "Sequential profile number within the trajectory" ;
-        profile_id:long_name = "Profile ID" ;
-        profile_id:valid_max = -2147483647 ;
+		profile_id:_FillValue = -1 ;
+		profile_id:comment = "Sequential profile number within the trajectory.  This value is unique in each file that is part of a single trajectory/deployment." ;
+		profile_id:long_name = "Profile ID" ;
+		profile_id:valid_max = 2147483647 ;
 		profile_id:valid_min = 1 ;
 </pre></dd>
 
@@ -843,7 +870,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double profile_time ;
 		profile_time:_FillValue = -999. ;
-		profile_time:comment = "Value is the mean timestamp of the profile" ;
+		profile_time:comment = "Timestamp corresponding to the mid-point of the profile" ;
 		profile_time:long_name = "Profile Center Time" ;
 		profile_time:observation_type = "calculated" ;
 		profile_time:platform = "platform" ;
@@ -889,7 +916,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double profile_lat ;
 		profile_lat:_FillValue = -999. ;
-		profile_lat:comment = "Value is interpolated to provide the center latitude of the profile" ;
+		profile_lat:comment = "Value is interpolated to provide an estimate of the latitude at the mid-point of the profile" ;
 		profile_lat:long_name = "Profile Center Latitude" ;
 		profile_lat:observation_type = "calculated" ;
 		profile_lat:platform = "platform" ;
@@ -937,7 +964,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double profile_lon ;
 		profile_lon:_FillValue = -999. ;
-		profile_lon:comment = "Values are interpolated to provide the center longitude of the profile" ;
+		profile_lon:comment = "Value is interpolated to provide an estimate of the longitude at the mid-point of the profile" ;
 		profile_lon:long_name = "Profile Center Longitude" ;
 		profile_lon:observation_type = "calculated" ;
 		profile_lon:platform = "platform" ;
@@ -986,7 +1013,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
     double time_uv ;
 		time_uv:_FillValue = -999. ;
 		time_uv:calendar = "gregorian" ;
-		time_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater." ;
+		time_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
 		time_uv:long_name = "Time" ;
 		time_uv:observation_type = "calculated" ;
 		time_uv:standard_name = "time" ;
@@ -1031,7 +1058,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double lat_uv ;
 		lat_uv:_FillValue = -999. ;
-		lat_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater." ;
+		lat_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
 		lat_uv:long_name = "Latitude" ;
 		lat_uv:observation_type = "calculated" ;
 		lat_uv:platform = "platform" ;
@@ -1079,7 +1106,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double lon_uv ;
 		lon_uv:_FillValue = -999. ;
-		lon_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater." ;
+		lon_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
 		lon_uv:long_name = "Longitude" ;
 		lon_uv:observation_type = "calculated" ;
 		lon_uv:platform = "platform" ;
@@ -1127,7 +1154,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double u ;
 		u:_FillValue = -999. ;
-		u:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater." ;
+		u:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
 		u:long_name = "Depth-Averaged Eastward Sea Water Velocity" ;
 		u:observation_type = "calculated" ;
 		u:platform = "platform" ;
@@ -1175,7 +1202,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double v ;
 		v:_FillValue = -999. ;
-		v:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater." ;
+		v:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
 		v:long_name = "Depth-Averaged Northward Sea Water Velocity" ;
 		v:observation_type = "calculated" ;
 		v:platform = "platform" ;
@@ -1185,7 +1212,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		v:valid_min = -10. ;
 </pre></dd>
 
-<dt><bv_qc</b></dt>
+<dt><b>v_qc</b></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1231,11 +1258,11 @@ The following variables are dimensionless container variables used to store meta
     int platform ;
 		platform:_FillValue = -999 ;
 		platform:comment = " " ;
-		platform:id = "ru30" ;
+		platform:id = " " ;
 		platform:instrument = "instrument_ctd" ;
-		platform:long_name = "Slocum Glider RU30" ;
+		platform:long_name = " " ;
 		platform:type = "platform" ;
-		platform:wmo_id = "4801518" ;
+		platform:wmo_id = " " ;
 </pre></dd>
 
 <dt><b>instrument_ctd</b></dt>
@@ -1259,7 +1286,7 @@ The following variables are dimensionless container variables used to store meta
 		instrument_ctd:factory_calibrated = " " ;
 		instrument_ctd:long_name = "Seabird Glider Payload CTD" ;
 		instrument_ctd:make_model = "Seabird GPCTD" ;
-		instrument_ctd:platform = "instrument_ctd" ;
+		instrument_ctd:platform = "platform" ;
 		instrument_ctd:serial_number = " " ;
 		instrument_ctd:type = "platform" ;
 </pre></dd>
