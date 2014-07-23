@@ -336,7 +336,7 @@ The following is a list and description of all variables and corresponding varia
 + All __instrument_ctd__ attributes except __instrument_ctd:platform__
 
 
-[CDL](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.cdl) and [ncml](https://github.com/kerfoot/ioosngdac/blob/master/nc-template/IOOS_Glider_NetCDF_Flat_v2.0.ncml) examples can be found [here](https://github.com/kerfoot/ioosngdac/tree/master/nc-template).
+<b>Examples<b> of the file specification are available as <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/kerfoot/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
 
 ###Dimensions###
 
