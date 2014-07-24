@@ -16,7 +16,7 @@ The following diagram illustrates the architecture of the <b>U.S. IOOS National 
 
 ##Data Provider Responsibilities##
 
-The primary role of the individual glider operators is to write and submit [compliant]() NetCDF data files to the <b>U.S. IOOS National Glider Data Assembly Center's</b> ftp site.  All subsequent archiving and data product generation is done by the <b>NGDAC</b>.  Specifically, the steps involved are:
+The primary role of the individual glider operators is to write and submit [compliant]() NetCDF data files to the <b>U.S. IOOS National Glider Data Assembly Center's</b> ftp site.  All subsequent archiving and data product generation is done by the <b>NGDAC</b>.  Specifically, individual glider operators/data providers are responsible for the following:
 
 1. Register as a data provider by providing a point of contact for the institution submitting data files.
 2. Request a WMO ID from the <b>NGDAC</b>.
