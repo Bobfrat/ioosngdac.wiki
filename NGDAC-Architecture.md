@@ -1,6 +1,6 @@
 > [Wiki](https://github.com/kerfoot/ioosngdac/wiki) ▸ **NGDAC Architecture**
 
-This page presents an in-depth description and discussion of the U.S. IOOS National Data Assembly Center architecture.
+This page presents an in-depth description and discussion of the <b>U.S. IOOS National Data Assembly Center</b> architecture.
 
 #Contents#
 
