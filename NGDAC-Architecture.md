@@ -12,7 +12,7 @@ This page presents an in-depth description and discussion of the U.S. IOOS Natio
 
 The following diagram illustrates the architecture of the <b>U.S. IOOS National Glider Data Assembly Center</b> and end-to-end data flow pathway. 
 
-![NGDAC Architecture](https://raw.githubusercontent.com/kerfoot/ioosngdac/master/doco/IOOS_DAC-architecture.png)
+![NGDAC Architecture](https://raw.githubusercontent.com/kerfoot/ioosngdac/master/doco/IOOS-DAC-architecture.png)
 
 ##Data Provider Responsibilities##
 
