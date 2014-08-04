@@ -442,7 +442,7 @@ The following variables are dimensioned along the time axis.
 <tr><th><b>Data Type</b></th><td>byte</td></tr>
 <tr><th><b>Value Type</b></th><td>array</td></tr>
 <tr><th><b>_FillValue</b></th><td>-127b</td>
-<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>latitude</b> variable.</td></tr>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>lat</b> variable.</td></tr>
 </table>
 </dd>
 <dd>
@@ -493,7 +493,7 @@ The following variables are dimensioned along the time axis.
 <tr><th><b>Data Type</b></th><td>byte</td></tr>
 <tr><th><b>Value Type</b></th><td>array</td></tr>
 <tr><th><b>_FillValue</b></th><td>-127b</td>
-<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>longitude</b> variable.</td></tr>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>lon</b> variable.</td></tr>
 </table>
 </dd>
 <dd>
