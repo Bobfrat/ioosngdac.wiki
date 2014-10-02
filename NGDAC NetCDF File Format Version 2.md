@@ -52,7 +52,7 @@ There are a few __important__ points to mention with regards to global attribute
 1. All attributes listed below are __REQUIRED__.
 2. All attributes listed below should have meaningful values assigned to them, with the possible exception of: __date_modified__, __metdata_link__, __references__, which may be left blank if a meaningful value cannot be assigned.
 3. For attributes with timestamp values (i.e.: __date_created__, __date_modified__, __date_issued__), use the <a href="http://en.wikipedia.org/wiki/ISO_8601#General_principles">ISO 8601:2004 'extended' format</a>.  This format has the general form: __YYYY-MM-DDThh:mm:ssZ__.
-4. Values for all of the global attributes are strings and should be enclosed in double quotes.  
+4. All global attributes must be string attributes.  
 5. You may or may not notice the absence of a number of global attributes, particularly related to temporal and spatial extent (i.e.: __geospatial_lat_min__, __geospatial_vertical_min__, __time_coverage_start__, etc.), from this list.  The __NGDAC__ will add these global attributes and assign appropriate values to them prior to making the aggregated data sets available to the public.
 6. The name and a description of each attribute are listed below.  An example is given where the selection of an appropriate value may be unclear.  Please use the specified __Value__ listed under the attribute name for the following attributes: __Conventions__, __Metadata_Conventions__, __format_version__, __standard_name_vocabulary__.
 
