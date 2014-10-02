@@ -363,8 +363,8 @@ The file specification defines the __trajectory__ variable to hold the string re
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>traj_strlen</td></tr>
-<tr><th><b>Data Type</b></th><td>string</td></tr>
-<tr><th><b>Value Type</b></th><td>string</td></tr>
+<tr><th><b>Data Type</b></th><td>string stored as char array</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
 <tr><th><b>_FillValue</b></th><td>""</td>
 <tr><th><b>Description</b></th><td>String representation of the trajectory specified using the format: <b>GLIDER-YYYYmmddTHHMM</b>.</td></tr>
 </table>
@@ -1041,7 +1041,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		time_uv:_FillValue = -999. ;
 		time_uv:calendar = "gregorian" ;
 		time_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
-		time_uv:long_name = "Time" ;
+		time_uv:long_name = "Depth-Averaged Time" ;
 		time_uv:observation_type = "calculated" ;
 		time_uv:standard_name = "time" ;
 		time_uv:units = "seconds since 1970-01-01T00:00:00Z" ;
@@ -1086,7 +1086,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
     double lat_uv ;
 		lat_uv:_FillValue = -999. ;
 		lat_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
-		lat_uv:long_name = "Latitude" ;
+		lat_uv:long_name = "Depth-Averaged Latitude" ;
 		lat_uv:observation_type = "calculated" ;
 		lat_uv:platform = "platform" ;
 		lat_uv:standard_name = "latitude" ;
@@ -1134,7 +1134,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
     double lon_uv ;
 		lon_uv:_FillValue = -999. ;
 		lon_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
-		lon_uv:long_name = "Longitude" ;
+		lon_uv:long_name = "Depth-Averaged Longitude" ;
 		lon_uv:observation_type = "calculated" ;
 		lon_uv:platform = "platform" ;
 		lon_uv:standard_name = "longitude" ;
