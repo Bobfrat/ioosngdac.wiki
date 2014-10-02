@@ -356,16 +356,16 @@ The aggregated data sets created by the __NGDAC__ contain the following addition
 
 ###Trajectory Variables###
 
-The file specification defines the __traj_strlen__ variable to hold the string representation of the trajectory.
+The file specification defines the __trajectory__ variable to hold the string representation of the trajectory.  While this variable should never be empty as it defines the name of the trajectory/deployment, set the _FillValue to __""__.
 
 <dl>
-<dt><b>traj_strlen</b></dt>
+<dt><b>trajectory</b></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>traj_strlen</td></tr>
 <tr><th><b>Data Type</b></th><td>string</td></tr>
 <tr><th><b>Value Type</b></th><td>string</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>""</td>
 <tr><th><b>Description</b></th><td>String representation of the trajectory specified using the format: <b>GLIDER-YYYYmmddTHHMM</b>.</td></tr>
 </table>
 </dd>
@@ -390,7 +390,7 @@ The following variables are dimensioned along the time axis.
 <tr><th><b>Dimension</b></th><td>time</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>array</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
 <tr><th><b>Description</b></th><td>An array containing the time stamp corresponding to the acquisition of the sensor data for the profile.</td></tr>
 </table>
 </dd>
@@ -405,6 +405,32 @@ The following variables are dimensioned along the time axis.
 		time:observation_type = "measured" ;
 		time:standard_name = "time" ;
 		time:units = "seconds since 1970-01-01T00:00:00Z" ;
+</pre></dd>
+
+<b>IMPORTANT: The CF specification does not allow coordinate variables to contain missing/_FillValue values.</b> 
+
+<dt><b>time_qc</b></dt>
+<dd>
+<table>
+<tr><th><b>Dimension</b></th><td>time</td></tr>
+<tr><th><b>Data Type</b></th><td>byte</td></tr>
+<tr><th><b>Value Type</b></th><td>array</td></tr>
+<tr><th><b>_FillValue</b></th><td>-127b</td>
+<tr><th><b>Description</b></th><td>An array that contains values conveying information on the data quality status of the values in the <b>time</b> variable.</td></tr>
+</table>
+</dd>
+<dd>
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+<pre>
+    byte time_qc(time) ;
+		time_qc:_FillValue = -127b ;
+		time_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+		time_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+		time_qc:long_name = "time Quality Flag" ;
+		time_qc:standard_name = "time status_flag" ;
+		time_qc:valid_max = 9b ;
+		time_qc:valid_min = 0b ;
+
 </pre></dd>
 
 <dt><b>lat</b></dt>
@@ -840,7 +866,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>integer</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
 <tr><th><b>Description</b></th><td>Unique identifier for the profile.  The numbering must begin at 1 and is incremented for each successive profile contained in the trajectory.  The ordering of the numbering does not necessarily correspond to the profile's temporal position in the trajectory.</td></tr>
 </table>
 </dd>
@@ -848,7 +874,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     int profile_id ;
-		profile_id:_FillValue = -1 ;
+		profile_id:_FillValue = -999. ;
 		profile_id:comment = "Sequential profile number within the trajectory.  This value is unique in each file that is part of a single trajectory/deployment." ;
 		profile_id:long_name = "Profile ID" ;
 		profile_id:valid_max = 2147483647 ;
@@ -861,7 +887,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
 <tr><th><b>Description</b></th><td>The time stamp at the mid-point of the profile.</td></tr>
 </table>
 </dd>
@@ -870,6 +896,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <pre>
     double profile_time ;
 		profile_time:_FillValue = -999. ;
+                profile_time:calendar = "gregorian" ;
 		profile_time:comment = "Timestamp corresponding to the mid-point of the profile" ;
 		profile_time:long_name = "Profile Center Time" ;
 		profile_time:observation_type = "calculated" ;
@@ -907,7 +934,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
 <tr><th><b>Description</b></th><td>The latitude at the mid-point of the profile.  Since the glider is underwater at this point, this value is interpolated with the interpolation method left up to the data provider.</td></tr>
 </table>
 </dd>
@@ -955,7 +982,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
 <tr><th><b>Description</b></th><td>The longitude at the mid-point of the profile.  Since the glider is underwater at this point, this value is interpolated with the interpolation method left up to the data provider.</td></tr>
 </table>
 </dd>
@@ -1003,7 +1030,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>-999.0</td>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
 <tr><th><b>Description</b></th><td>The time stamp of the calculated depth-averaged current for the profile.</td></tr>
 </table>
 </dd>
@@ -1049,7 +1076,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>-999.0</td>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
 <tr><th><b>Description</b></th><td>The latitude of the calculated depth-averaged current for the profile.</td></tr>
 </table>
 </dd>
@@ -1097,7 +1124,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>-999.0</td>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
 <tr><th><b>Description</b></th><td>The longitude of the calculated depth-averaged current for the profile.</td></tr>
 </table>
 </dd>
@@ -1145,7 +1172,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>-999.0</td>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
 <tr><th><b>Description</b></th><td>The eastward velocity component of the calculated depth-averaged current for the profile.</td></tr>
 </table>
 </dd>
@@ -1193,7 +1220,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>-999.0</td>
+<tr><th><b>_FillValue</b></th><td>-999.</td>
 <tr><th><b>Description</b></th><td>The northward velocity component of the calculated depth-averaged current for the profile.</td></tr>
 </table>
 </dd>
@@ -1246,9 +1273,9 @@ The following variables are dimensionless container variables used to store meta
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
-<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Data Type</b></th><td>int</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999</td>
 <tr><th><b>Description</b></th><td>Variable to store meta data about the glider platform that measured the profile.  All of the attributes of this variable, with the exception of <b>comment</b> are <b>REQUIRED</b>.  This variable contains a <b>wmo_id</b> attribute to store the <b>WMO ID</b> assigned to this glider by NDBC.  The <b>WMO ID</b> is also stored as a global file attribute to allow for aggregations of all deployments from the platform with that <b>WMO ID</b>.</td></tr>
 </table>
 </dd>
@@ -1269,9 +1296,9 @@ The following variables are dimensionless container variables used to store meta
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
-<tr><th><b>Data Type</b></th><td>double</td></tr>
+<tr><th><b>Data Type</b></th><td>int</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>Not Allowed</td>
+<tr><th><b>_FillValue</b></th><td>-999</td>
 <tr><th><b>Description</b></th><td>Variable to store meta data about the CTD.  The data provider should make an effort to include values for as many attributes as possible to create a complete meta data record, but are not required.</td></tr>
 </table>
 </dd>
