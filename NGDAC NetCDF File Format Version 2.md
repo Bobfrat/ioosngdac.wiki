@@ -866,7 +866,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Dimension</b></th><td>None</td></tr>
 <tr><th><b>Data Type</b></th><td>integer</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
-<tr><th><b>_FillValue</b></th><td>-999.</td>
+<tr><th><b>_FillValue</b></th><td>-999</td>
 <tr><th><b>Description</b></th><td>Unique identifier for the profile.  The numbering must begin at 1 and is incremented for each successive profile contained in the trajectory.  The ordering of the numbering does not necessarily correspond to the profile's temporal position in the trajectory.</td></tr>
 </table>
 </dd>
@@ -874,7 +874,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     int profile_id ;
-		profile_id:_FillValue = -999. ;
+		profile_id:_FillValue = -999 ;
 		profile_id:comment = "Sequential profile number within the trajectory.  This value is unique in each file that is part of a single trajectory/deployment." ;
 		profile_id:long_name = "Profile ID" ;
 		profile_id:valid_max = 2147483647 ;
