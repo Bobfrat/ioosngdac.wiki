@@ -4,7 +4,7 @@ This wiki is a collection of documents and resources describing the NetCDF file 
 
 + [Introduction](#introduction)
 + [Glider Background and Sampling Terminology](https://github.com/kerfoot/ioosngdac/wiki/Glider-Background-and-Sampling-Terminology)
-+ [NetCDF file format description](https://github.com/kerfoot/ioosngdac/wiki/NetCDF-File-Format-Description)
++ [NetCDF file format description](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2)
 + [NGDAC Architecture](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-Architecture)
 + [NGDAC NetCDF File Submission Process](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process)
 
