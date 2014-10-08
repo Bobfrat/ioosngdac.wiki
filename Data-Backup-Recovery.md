@@ -1,5 +1,5 @@
 # Data Backup
-The Glider DAC v.2 has an automated backup script, run weekly by cron.  The cronjob is run under the "Glider" User.  The backup is stored in a bucket on an Amazon EC2 Instance.  
+The Glider DAC v.2 has an automated backup script, run weekly by cron.  The cronjob is run under the "Glider" User.  The backup is stored in a bucket on Amazon S3.
 
 # Data Recovery
 To recover the Glider DAC data, the awscli module must be used.  To install, run:
