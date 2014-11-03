@@ -1286,16 +1286,16 @@ The following variables are dimensionless container variables used to store meta
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes and comments on values:
 <pre>
     int platform ;
 		platform:_FillValue = -999 ;
-		platform:comment = " " ;
-		platform:id = " " ;
+		platform:comment = "Slocum Glider ru29" ; # Change
+		platform:id = "ru29" ; # Change
 		platform:instrument = "instrument_ctd" ;
-		platform:long_name = " " ;
+		platform:long_name = "Rutgers University Slocum Glider ru29" ; # Change
 		platform:type = "platform" ;
-		platform:wmo_id = " " ;
+		platform:wmo_id = " " ; # WMO ID specific to this glider
 </pre></dd>
 
 <dt><b>instrument_ctd</b></dt>
@@ -1309,18 +1309,18 @@ The following variables are dimensionless container variables used to store meta
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes and comments on values:
 <pre>
     int instrument_ctd ;
 		instrument_ctd:_FillValue = -999 ;
-		instrument_ctd:calibration_date = " " ;
-		instrument_ctd:calibration_report = " " ;
-		instrument_ctd:comment = "pumped CTD" ;
-		instrument_ctd:factory_calibrated = " " ;
+		instrument_ctd:calibration_date = " " ; # Change to date formatted as YYYY-mm-ddTHH:MM:SSZ
+		instrument_ctd:calibration_report = " " ; # Change to report url/location if available
+		instrument_ctd:comment = "pumped CTD" ; # pumped or unpumped
+		instrument_ctd:factory_calibrated = " " ; # Change to date formatted as YYYY-mm-ddTHH:MM:SSZ
 		instrument_ctd:long_name = "Seabird Glider Payload CTD" ;
-		instrument_ctd:make_model = "Seabird GPCTD" ;
+		instrument_ctd:make_model = "Seabird GPCTD" ; # CTD make and model
 		instrument_ctd:platform = "platform" ;
-		instrument_ctd:serial_number = " " ;
+		instrument_ctd:serial_number = " " ; # Provide serial number if available
 		instrument_ctd:type = "platform" ;
 </pre></dd>
 
