@@ -121,7 +121,7 @@ URL for person who collected the data.
 
 <dt><b>date_created</b>:</dt>
 <dd>
-Creation date of the file.  Use an <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> format for date and time.
+Creation date of the file.  Use the <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>:2004 Extended date time format.
 </dd>
 <dd>
 <b>Example</b>: "1977-05-08T20:00:00Z"
@@ -129,15 +129,17 @@ Creation date of the file.  Use an <a href="http://en.wikipedia.org/wiki/ISO_860
 
 <dt><b>date_issued</b>:</dt>
 <dd>
-The date on which this data was formally issued.  Use an <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> format for date and time.
+The date on which this data was formally issued.  Use the <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>:2004 Extended date time format.
 </dd>
 <dd>
-<b>Example</b>: "1977-05-09T00:00:00Z"
+<b>Example</b>: "1992-06-25T20:00:00Z"
 </dd>
 
 <dt><b>date_modified</b>:</dt>
 <dd>
-Modification date of the file, if any.  Use an <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> format for date and time.
+Modification date of the file, if any.  Use the <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>:2004 Extended date time format.
+
+<b>Example</b>: "1978-06-04T20:00:00Z"
 </dd>
 
 <dt><b>format_version</b>:</dt>
@@ -150,7 +152,10 @@ NetCDF file format version.
 
 <dt><b>history</b>:</dt>
 <dd>
-Specify program(s) used to create the file as well as changes made to the file.
+This is String with one or more lines, each of which has
+the <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>:2004 Extended date time and the
+name and command line parameters of the program used to
+create or change the data and/or other information about the change.
 </dd>
 <dd>
 <b>Example</b>: "2014-07-21T00:00:00Z: /bin/writeIoosNc.py"
@@ -279,7 +284,7 @@ The input data sources regardless of the method of production method used.
 Version of CF standard names used for variables.  <a href="http://cfconventions.org/standard-names.html">Current standard name table</a> 
 </dd>
 <dd>
-CF-1.6
+CFStandardNameTable-v27
 </dd>
 
 <dt><b>summary</b>:</dt>
@@ -307,7 +312,7 @@ Where <b>glider</b> is the name of the glider and <b>YYYYmmddTHHMM</b> is the de
 String specifying the <a href="http://www.wmo.int/pages/prog/amp/mmop/wmo-number-rules.html">WMO ID</a> used to identify this platform.  Must be specified as a string attribute.  Each <a href="http://www.wmo.int/pages/prog/amp/mmop/wmo-number-rules.html">WMO ID</a> is unique to an individual glider deployed in a specific location and must be requested from the <b>NGDAC</b> administrator.
 </dd>
 <dd>
-<b>Example</b>: 4801518
+<b>Example</b>: "4801518"
 </dd>
 
 </dl>
