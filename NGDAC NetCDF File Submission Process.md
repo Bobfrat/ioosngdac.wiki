@@ -88,7 +88,7 @@ New NetCDF files should be uploaded to the directory [created above](#deployment
 
 `$USERNAME/upload/GLIDER-YYYYMMDDThhmm`
 
-Please remember to use the [proper](https://github.com/kerfoot/ioosngdac/wiki/NetCDF-File-Format-Description#file-naming-conventions) file naming convention.
+Please remember to use the [proper](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#file-naming-conventions) file naming convention.
 
 The resulting deployment directory structure will look something like this:
 
