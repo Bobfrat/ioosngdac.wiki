@@ -284,7 +284,7 @@ The input data sources regardless of the method of production method used.
 Version of CF standard names used for variables.  <a href="http://cfconventions.org/standard-names.html">Current standard name table</a> 
 </dd>
 <dd>
-CFStandardNameTable-v27
+CF Standard Name Table v27
 </dd>
 
 <dt><b>summary</b>:</dt>
