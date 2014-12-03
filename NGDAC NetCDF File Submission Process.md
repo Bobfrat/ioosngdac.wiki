@@ -4,14 +4,7 @@ This page provides a detailed description of the end-to-end process of becoming 
 
 Following a __thorough__ reading, all additional questions/concerns/suggestions should be directed to:
 
-    John Kerfoot
-    Data Analyst/Systems Programmer
-    Coastal Ocean Observation Lab
-    Rutgers University
-    71 Dudley Road
-    New Brunswick, NJ 08901, USA
-    kerfoot@marine.rutgers.edu
-    (848) 932-3344
+    ioos.glider.data@noaa.gov
 
 #Contents#
 
