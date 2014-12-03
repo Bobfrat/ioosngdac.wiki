@@ -27,6 +27,7 @@ More thought into this section...ran out of steam
 
 # Use Cases and Audiences
 Thoughts on the various audiences to consider:
+
 1. New data providers: where do we send them?  Is it sufficient to send them only to the topmost wiki page?  I assume the answer is <https://github.com/ioos/ioosngdac/> and if so then we should update the README to provide a little introduction and orientation to the new user.  
 1. Data Provider: I want to check the status of the deployments that I think should be on the DAC.  Where do I go?  <http://gliders.ioos.us/>? <http://catalog.ioos.us/gliders>?, <http://www.ioos.noaa.gov/observing/observing_assets/glider_asset_map.html>? Glider DAC [ERDDAP](http://data.ioos.us/gliders/erddap/info/index.html?page=1&itemsPerPage=1000)?  Glider DAC [THREDDS](http://data.ioos.us/gliders/thredds/catalog.html)? Glider DAC metadata WAF <http://data.ioos.us/gliders/metadata-erddap/> or <http://data.ioos.us/gliders/metadata-thredds/>?
   1. ACTION: Create some sort of landing page for <http://data.ioos.us/gliders/> and <http://data.ioos.us>.  It can be temporary and basic but we don't want to leave people on an island.  If I reach a site like <http://data.ioos.us/gliders/>, my natural inclination is to traverse up the directory tree to see what is one level higher.  Consider the material on <gliders.ioos.us> and <catalog.ioos.us/gliders> as fodder for the possible merger.  Some whiteboarding is in order here I think.
