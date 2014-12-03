@@ -2,7 +2,10 @@ Assessing the current state of glider DAC documentation and coming up with a str
 
 Currently we have the following URLs that contain some piece of the glider story.  What is current/accurate/relevant?  What is missing? What is out of date and in need of updating?  What is redundant or unnecessary and should be deleted?
 
+# Data Flow and Distribution
 1. Glider DAC landing page (<http://gliders.ioos.us>)- Purpose: Be the landing page for data providers to a) register deployments and b) check on the status of data files  (What else?  Is there more purpose to this page?)
+
+# Technical Docs and Github Repos
 1. Glider DAC Github Repo (<https://github.com/ioos/glider-dac>) - Purpose: maintain the code that creates/manages the <http://gliders.ioos.us> page.  Questions: Is this all?  Does this code also handle the entire back end data manipulation, FTP management, Error checking, compliance checking (TBD), THREDDS and ERDDAP management and catalog creation?  Where does this code fit in with the following diagram?
 
 ![DAC ARchitecture](https://raw.githubusercontent.com/kerfoot/ioosngdac/master/doco/IOOS-DAC-architecture.png)
@@ -11,12 +14,25 @@ Currently we have the following URLs that contain some piece of the glider story
 1. Other glider catalogs (https://github.com/ioos/glider_dac_thredds_catalog>) - Purpose: Unclear. README suggests that it is the repo of catalogs for the v1.0 DAC TDS.  Last updated 7 days ago by kwilcox (????)
   1. ACTION: Clarify the purpose of the above 2 repos, and merge/delete.  If there is a reason not to delete one then at least update the README to be accurate and more descriptive.  For example, the README on glider_dac_thredds_catalog still points to <https://github.com/IOOSProfilingGliders/Real-Time-File-Format/wiki>.
 
+# Maps and Data Server Topmost Catalogs
+More thought into this section...ran out of steam
+
+1. THREDDS v1.0
+1. THREDDS v2.0
+1. ERDDAP v2.0
+1. WAF with 2.0 ERDDAP metadata
+1. WAF with 2.0 THREDDS metadata
+1. Glider Asset Map on IOOS web site
+1. Glider map on catalog
+
+# Use Cases and Audiences
 Thoughts on the various audiences to consider:
 1. New data providers: where do we send them?  Is it sufficient to send them only to the topmost wiki page?  I assume the answer is <https://github.com/ioos/ioosngdac/> and if so then we should update the README to provide a little introduction and orientation to the new user.  
 1. Data Provider: I want to check the status of the deployments that I think should be on the DAC.  Where do I go?  <http://gliders.ioos.us/>? <http://catalog.ioos.us/gliders>?, <http://www.ioos.noaa.gov/observing/observing_assets/glider_asset_map.html>? Glider DAC [ERDDAP](http://data.ioos.us/gliders/erddap/info/index.html?page=1&itemsPerPage=1000)?  Glider DAC [THREDDS](http://data.ioos.us/gliders/thredds/catalog.html)? Glider DAC metadata WAF <http://data.ioos.us/gliders/metadata-erddap/> or <http://data.ioos.us/gliders/metadata-thredds/>?
   1. ACTION: Create some sort of landing page for <http://data.ioos.us/gliders/> and <http://data.ioos.us>.  It can be temporary and basic but we don't want to leave people on an island.  If I reach a site like <http://data.ioos.us/gliders/>, my natural inclination is to traverse up the directory tree to see what is one level higher.  Consider the material on <gliders.ioos.us> and <catalog.ioos.us/gliders> as fodder for the possible merger.  Some whiteboarding is in order here I think.
 1. Data Provider: Are my data on the GTS?  I realize there is no perfect answer.  What is our best answer?  [OSMC](http://osmc.noaa.gov/Monitor/OSMC/OSMC.html)? NDBC [Glider Page](http://www.ndbc.noaa.gov/gliders.php)?  
 
+# Straw Man Recommendations
 Given all of this, the following is a straw man for discussion.  I'm seeing a gradual merger of data management functions with catalog functions but I haven't thought it through completely. PLEASE NOTE: I'm not wed to the words below, I'm just trying to get a sense of the information we have, what we need, and how it might be organized.  Please contribute better ideas!
 
 ```
