@@ -6,7 +6,7 @@ This page defines glider and sampling terminology used throughout the rest of th
 
 + [Glider Types](#glider-types)
 + [Sampling Pattern Terminology](#sampling-pattern-terminology)
-+ [NetCDF File Format Description](https://github.com/kerfoot/ioosngdac/wiki/NetCDF-File-Format-Description)
++ [NetCDF File Format Description](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2)
 
 ##Glider Types##
 As of this writing, there are 3 major buoyancy driven glider types that are currently utilized by IOOS Regional Associations:
