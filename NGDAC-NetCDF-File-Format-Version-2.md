@@ -336,9 +336,9 @@ The following is a list and description of all variables and corresponding varia
 + __accuracy__
 + __precision__
 + __resolution__
-+ __platform:wmo_id__
-+ __platform:id__
-+ __platform:long_name__
++ __platform_meta:wmo_id__
++ __platform_meta:id__
++ __platform_meta:long_name__
 + All __instrument_ctd__ attributes except __instrument_ctd:platform__
 
 
@@ -1275,7 +1275,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 The following variables are dimensionless container variables used to store meta data about the glider and instrumentation.
 
 <dl>
-<dt><b>platform</b></dt>
+<dt><b>platform_meta</b></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1288,14 +1288,14 @@ The following variables are dimensionless container variables used to store meta
 <dd>
 <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes and comments on values:
 <pre>
-    int platform ;
-		platform:_FillValue = -999 ;
-		platform:comment = "Slocum Glider ru29" ; # Change
-		platform:id = "ru29" ; # Change
-		platform:instrument = "instrument_ctd" ;
-		platform:long_name = "Rutgers University Slocum Glider ru29" ; # Change
-		platform:type = "platform" ;
-		platform:wmo_id = " " ; # WMO ID specific to this glider
+    int platform_meta ;
+		platform_meta:_FillValue = -999 ;
+		platform_meta:comment = "Slocum Glider ru29" ; # Change
+		platform_meta:id = "ru29" ; # Change
+		platform_meta:instrument = "instrument_ctd" ;
+		platform_meta:long_name = "Rutgers University Slocum Glider ru29" ; # Change
+		platform_meta:type = "platform" ;
+		platform_meta:wmo_id = " " ; # WMO ID specific to this glider
 </pre></dd>
 
 <dt><b>instrument_ctd</b></dt>
