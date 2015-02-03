@@ -11,6 +11,7 @@ Following a __thorough__ reading, all additional questions/concerns/suggestions 
 + [Data Provider Registration](#data-provider-registration)
 + [New Deployment Registration](#new-deployment-registration)
 + [Submission of NetCDF Files](#submission-of-netcdf-files)
++ [Deployment Status and Dataset Archiving](#deployment-status-and-dataset-archiving)
 
 ##Data Provider Registration##
 
@@ -61,7 +62,7 @@ Once the request is received, it will be forwarded to the [National Data Buoy Ce
 
 ###Deployment Creation###
 
-We've created a [web page](http://gliders.ioos.us) to simplify this task.  Once you've logged in using your data provider credentials (top right of the page), click the __Your__ __Missions__ link.  This will take you to the deployment registration form.  You must specify a unique deployment name using the following convention:
+We've created a [web page](http://54.91.88.156/) to simplify this task.  Once you've logged in using your data provider credentials (top right of the page), click the __Your__ __Missions__ link.  This will take you to the deployment registration form.  You must specify a unique deployment name using the following convention:
 
 <b>GLIDER-YYYYmmddTHHMM</b>
 
@@ -98,3 +99,7 @@ A generic [ftp script](https://github.com/kerfoot/ioosngdac/blob/master/util/ncF
 __You must specify your credentials in the $USER and $PASS variables contained in the script__.  
 
 Please email John Kerfoot (IMCS/Rutgers University) with any questions regarding the script.
+
+##Deployment Status and Dataset Archiving##
+
+Once a glider deployment is <b>completed</b>, the dataset is added to the [National Ocean Data Center's](http://www.nodc.noaa.gov/) national ocean archive.  <b>It is the responsibility of the individual data provider to mark the deployment as completed before it will be archived NODC</b>.  A deployment is marked as complete by checking the <b>Completed</b> checkbox on the individual deployment creation page.  Once this box has been checked, an [md5 checksum](http://en.wikipedia.org/wiki/MD5) is generated on the trajectory NetCDF file and the dataset is added to the <NODC> archive.
