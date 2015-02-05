@@ -23,7 +23,7 @@ The __NGDAC__ accepts a [simple NetCDF file](https://github.com/kerfoot/ioosngda
 
 Transmission of the data sets via the [Global Telecommunication System](http://www.wmo.int/pages/prog/www/TEM/GTS/index_en.html) is made possible by the [National Data Buoy Center](http://www.ndbc.noaa.gov/), which accesses the data sets from the __ERDDAP__ and/or __THREDDS__ end-points. After performing some internal quality checks, the profiles are encoded into [BUFR](http://en.wikipedia.org/wiki/BUFR) format and released on the [Global Telecommunication System](http://www.wmo.int/pages/prog/www/TEM/GTS/index_en.html), making them available for assimilation by regional and global scale ocean forecasting models.
 
-We recommend a thorough reading of the above documentation before beginning the data submission process.  Additional questions and information requests should be directed to:
+Please read the documentation <b>thoroughly</b> before beginning the data submission process.  Additional questions and information requests should be directed to:
 
     ioos.glider.data@noaa.gov
 
