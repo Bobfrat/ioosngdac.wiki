@@ -25,12 +25,5 @@ Transmission of the data sets via the [Global Telecommunication System](http://w
 
 We recommend a thorough reading of the above documentation before beginning the data submission process.  Additional questions and information requests should be directed to:
 
-    John Kerfoot
-    Data Analyst/Systems Programmer
-    Coastal Ocean Observation Lab
-    Rutgers University
-    71 Dudley Road
-    New Brunswick, NJ 08901, USA
-    kerfoot@marine.rutgers.edu
-    (848) 932-3344
+    ioos.glider.data@noaa.gov
 
