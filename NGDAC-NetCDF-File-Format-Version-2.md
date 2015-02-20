@@ -389,8 +389,8 @@ The __trajectory__ variable stores a character array that identifies the deploym
 
 The following variables are dimensioned along the time axis.
 
+#####<i>time</i>#####
 <dl>
-<dt><b>time</b></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -412,10 +412,13 @@ The following variables are dimensioned along the time axis.
 		time:standard_name = "time" ;
 		time:units = "seconds since 1970-01-01T00:00:00Z" ;
 </pre></dd>
+</dl>
 
 <b>IMPORTANT: The CF specification does not allow coordinate variables to contain missing/_FillValue values.</b> 
 
-<dt><b>time_qc</b></dt>
+#####<i>time_qc</i>#####
+<dl>
+<dt></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -438,8 +441,11 @@ The following variables are dimensioned along the time axis.
 		time_qc:valid_min = 0b ;
 
 </pre></dd>
+</dl>
 
-<dt><b>lat</b></dt>
+#####<i>lat</i>#####
+<dl>
+<dt></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -466,8 +472,11 @@ The following variables are dimensioned along the time axis.
 		lat:valid_max = 90. ;
 		lat:valid_min = -90. ;
 </pre></dd>
+</dl>
 
-<dt><b>lat_qc</b></dt>
+#####<i>lat_qc</i>#####
+<dl>
+<dt></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -489,8 +498,10 @@ The following variables are dimensioned along the time axis.
 		lat_qc:valid_max = 9b ;
 		lat_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>lon</b></dt>
+#####<i>lon</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -517,8 +528,10 @@ The following variables are dimensioned along the time axis.
 		lon:valid_max = 180. ;
 		lon:valid_min = -180. ;
 </pre></dd>
+</dl>
 
-<dt><b>lon_qc</b></dt>
+#####<i>lon_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -540,8 +553,10 @@ The following variables are dimensioned along the time axis.
 		lon_qc:valid_max = 9b ;
 		lon_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>pressure</b></dt>
+#####<i>pressure</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -572,8 +587,11 @@ The following variables are dimensioned along the time axis.
 		pressure:valid_max = 2000 ;
 		pressure:valid_min = 0 ;
 </pre></dd>
+</dl>
 
-<dt><b>pressure_qc</b></dt>
+#####<i>pressure_qc</i>#####
+<dl>
+<dt></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -595,8 +613,10 @@ The following variables are dimensioned along the time axis.
 		pressure_qc:valid_max = 9b ;
 		pressure_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>depth</b></dt>
+#####<i>depth</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -627,8 +647,10 @@ The following variables are dimensioned along the time axis.
 		depth:valid_max = 2000 ;
 		depth:valid_min = 0 ;
 </pre></dd>
+</dl>
 
-<dt><b>depth_qc</b></dt>
+#####<i>depth_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -650,8 +672,10 @@ The following variables are dimensioned along the time axis.
 		depth_qc:valid_max = 9b ;
 		depth_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>temperature</b></dt>
+#####<i>temperature</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -679,8 +703,10 @@ The following variables are dimensioned along the time axis.
 		temperature:valid_max = 40. ;
 		temperature:valid_min = -5. ;
 </pre></dd>
+</dl>
 
-<dt><b>temperature_qc</b></dt>
+#####<i>temperature_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -702,8 +728,10 @@ The following variables are dimensioned along the time axis.
 		temperature_qc:valid_max = 9b ;
 		temperature_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>conductivity</b></dt>
+#####<i>conductivity</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -731,8 +759,10 @@ The following variables are dimensioned along the time axis.
 		conductivity:valid_max = 10. ;
 		conductivity:valid_min = 0. ;
 </pre></dd>
+</dl>
 
-<dt><b>conductivity_qc</b></dt>
+#####<i>conductivity_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -754,8 +784,10 @@ The following variables are dimensioned along the time axis.
 		conductivity_qc:valid_max = 9b ;
 		conductivity_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>salinity</b></dt>
+#####<i>salinity</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -783,8 +815,10 @@ The following variables are dimensioned along the time axis.
 		salinity:valid_max = 40. ;
 		salinity:valid_min = 0. ;
 </pre></dd>
+</dl>
 
-<dt><b>salinity_qc</b></dt>
+#####<i>salinity_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -806,8 +840,10 @@ The following variables are dimensioned along the time axis.
 		salinity_qc:valid_max = 9b ;
 		salinity_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>density</b></dt>
+#####<i>density</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -835,8 +871,10 @@ The following variables are dimensioned along the time axis.
 		density:valid_max = 1040. ;
 		density:valid_min = 1015. ;
 </pre></dd>
+</dl>
 
-<dt><b>density_qc</b></dt>
+#####<i>density_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
@@ -858,15 +896,14 @@ The following variables are dimensioned along the time axis.
 		density_qc:valid_max = 9b ;
 		density_qc:valid_min = 0b ;
 </pre></dd>
-
 </dl>
 
 ###Dimensionless Profile Variables###
 
 The following variables are dimensionless and are used by the NGDAC to provide access to individual profiles from within the aggregated data sets.  The __NGDAC__ uses these variables to create a __profile__ dimension in the aggregated data sets to provide access to the data on a profile-by-profile basis.
 
+#####<i>profile_id</i>#####
 <dl>
-<dt><b>profile_id</b></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -886,8 +923,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		profile_id:valid_max = 2147483647 ;
 		profile_id:valid_min = 1 ;
 </pre></dd>
+</dl>
 
-<dt><b>profile_time</b></dt>
+#####<i>trajectory</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -910,8 +949,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		profile_time:standard_name = "time" ;
 		profile_time:units = "seconds since 1970-01-01T00:00:00Z" ;
 </pre></dd>
+</dl>
 
-<dt><b>profile_time_qc</b></dt>
+#####<i>profile_time_qc</i>#####
+<d1>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -933,8 +974,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		profile_time_qc:valid_max = 9b ;
 		profile_time_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>profile_lat</b></dt>
+#####<i>profile_lat</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -958,8 +1001,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		profile_lat:valid_max = 90. ;
 		profile_lat:valid_min = -90. ;
 </pre></dd>
+</dl>
 
-<dt><b>profile_lat_qc</b></dt>
+#####<i>profile_lat_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -981,8 +1026,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		profile_lat_qc:valid_max = 9b ;
 		profile_lat_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>profile_lon</b></dt>
+#####<i>profile_lon</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1006,8 +1053,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		profile_lon:valid_max = 180. ;
 		profile_lon:valid_min = -180. ;
 </pre></dd>
+</dl>
 
-<dt><b>profile_lon_qc</b></dt>
+#####<i>profile_lon_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1029,8 +1078,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		profile_lon_qc:valid_max = 9b ;
 		profile_lon_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>time_uv</b></dt>
+#####<i>time_uv</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1052,8 +1103,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		time_uv:standard_name = "time" ;
 		time_uv:units = "seconds since 1970-01-01T00:00:00Z" ;
 </pre></dd>
+</dl>
 
-<dt><b>time_uv_qc</b></dt>
+#####<i>time_uv_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1075,8 +1128,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		time_uv_qc:valid_max = 9b ;
 		time_uv_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>lat_uv</b></dt>
+#####<i>lat_uv</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1100,8 +1155,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		lat_uv:valid_max = 90. ;
 		lat_uv:valid_min = -90. ;
 </pre></dd>
+</dl>
 
-<dt><b>lat_uv_qc</b></dt>
+#####<i>lat_uv_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1123,8 +1180,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		lat_uv_qc:valid_max = 9b ;
 		lat_uv_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>lon_uv</b></dt>
+#####<i>lon_uv</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1148,8 +1207,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		lon_uv:valid_max = 180. ;
 		lon_uv:valid_min = -180. ;
 </pre></dd>
+</dl>
 
-<dt><b>lon_uv_qc</b></dt>
+#####<i>lon_uv_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1171,8 +1232,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		lon_uv_qc:valid_max = 9b ;
 		lon_uv_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>u</b></dt>
+#####<i>u</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1196,8 +1259,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		u:valid_max = 10. ;
 		u:valid_min = -10. ;
 </pre></dd>
+</dl>
 
-<dt><b>u_qc</b></dt>
+#####<i>u_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1219,8 +1284,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		u_qc:valid_max = 9b ;
 		u_qc:valid_min = 0b ;
 </pre></dd>
+</dl>
 
-<dt><b>v</b></dt>
+#####<i>v</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1244,8 +1311,10 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		v:valid_max = 10. ;
 		v:valid_min = -10. ;
 </pre></dd>
+</dl>
 
-<dt><b>v_qc</b></dt>
+#####<i>v_qc</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1267,15 +1336,14 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 		v_qc:valid_max = 9b ;
 		v_qc:valid_min = 0b ;
 </pre></dd>
-
 </dl>
 
 ###Dimensionless Container Variables###
 
 The following variables are dimensionless container variables used to store meta data about the glider and instrumentation.
 
+#####<i>platform</i>#####
 <dl>
-<dt><b>platform</b></dt>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
@@ -1297,8 +1365,10 @@ The following variables are dimensionless container variables used to store meta
 		platform:type = "platform" ;
 		platform:wmo_id = " " ; # WMO ID specific to this glider
 </pre></dd>
+</dl>
 
-<dt><b>instrument_ctd</b></dt>
+#####<i>instrument_ctd</i>#####
+<dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>None</td></tr>
