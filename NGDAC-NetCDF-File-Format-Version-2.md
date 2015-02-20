@@ -5,6 +5,8 @@
 + [File Naming Conventions](#file-naming-conventions)
 + [Global Attributes](#global-attributes)
 + [Variables](#variables)
+    - [trajectory](#trajectory)
+    - [time](#time)
 
 ##Introduction##
 
