@@ -24,7 +24,7 @@ The following is a list of links for data providers and web applications develop
 - [ERDDAP Data Set Access](#erddap-data-set-access)
 - [THREDDS Data Set Access](#thredds-data-set-access)
 - [IOOS Gliders and the DAC](#ioos-gliders-and-the-dac)
-- [IOOS Catalog Map](ioos-catalog-map)
+- [IOOS Catalog Map](#ioos-catalog-map)
 
 ###Deployment Registration###
 
