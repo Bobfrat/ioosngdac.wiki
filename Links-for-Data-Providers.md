@@ -1,6 +1,6 @@
 > [Wiki](https://github.com/kerfoot/ioosngdac/wiki) ▸ **Data Provider Links**
 
-The following is a list of links for data providers and web applications developers that provide the means to create new deployments, upload conforming [DAC NetCDF files], view data set status and programmatically interface with the DAC via a RESTful API.
+The following is a list of links for data providers and web applications developers that provide the means to create new deployments, upload conforming [DAC NetCDF files](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2), view data set status and programmatically interface with the DAC via a RESTful API.
 
 #Contents#
 - [Links](#links)
