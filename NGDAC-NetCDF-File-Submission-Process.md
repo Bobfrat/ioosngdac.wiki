@@ -11,35 +11,23 @@ Following a __thorough__ reading, all additional questions/concerns/suggestions 
 + [Data Provider Registration](#data-provider-registration)
 + [New Deployment Registration](#new-deployment-registration)
 + [Submission of NetCDF Files](#submission-of-netcdf-files)
-+ [Deployment Status and Dataset Archiving](#deployment-status-and-dataset-archiving)
++ [Dataset Status](#dataset-status)
++ [Dataset Archiving](#dataset-archiving)
 
 ##Data Provider Registration##
 
-You must register as a data provider and receive a user account in order to contribute data sets to the <b>U.S. IOOS National Glider Data Assembly Center</b>.  The following contact information:
+You must register as a data provider and receive a user account in order to contribute data sets to the <b>U.S. IOOS National Glider Data Assembly Center</b>.  The following contact information is required:
 
 + Contact name
 + Contact organization
 + Email address
 + Telephone number
  
-must be sent to either:
+and all user account requests should be emailed to:
 
-<b>
-John Kerfoot  
-Institute of Marine & Coastal Sciences  
-Rutgers University    
-(848) 932-3344
-</b>
+    ioos.glider.data@noaa.gov
 
-or
-
-<b>
-Luke Campbell  
-Applied Science Associates   
-(401) 789-6224
-</b>
-
-Once this information is received, a user account will be created for the specified data provider.  <b>This request typically takes ~24 hours to be fulfilled</b>.
+Once this information is received, a user account will be created for the specified data provider.  <b>New user accounts are typically created the same day they are received</b>.
 
 ##New Deployment Registration##
 
@@ -50,7 +38,9 @@ New deployment registration is a __2-step__ process:
 
 ###Requesting a WMO ID###
 
-In order for the datasets to be released to the [Global Telecommunication System](http://www.wmo.int/pages/prog/www/TEM/index_en.html), the glider must be assigned a <b>WMO ID</b>.  All <b>WMO ID</b> requests should be forwarded to the contacts listed [above](#data-provider-registration).
+In order for the datasets to be released to the [Global Telecommunication System](http://www.wmo.int/pages/prog/www/TEM/index_en.html), the glider must be assigned a <b>WMO ID</b>.  All <b>WMO ID</b> requests should be sent to:
+
+    ioos.glider.data@noaa.gov
 
 The following information must be provided for each request:
 + Data provider
@@ -60,33 +50,62 @@ The following information must be provided for each request:
 
 Once the request is received, it will be forwarded to the [National Data Buoy Center](http://www.ndbc.noaa.gov/) and the assigned <b>WMO ID</b> will be sent to the requestor/data provider.
 
+<b>IMPORTANT</b>: WMO ids are assigned based on the [WMO region](http://en.wikipedia.org/wiki/Location_identifier#WMO_station_identifiers) in which the glider is deployed.  Once assigned, the WMO id may be used on successive deployments of the same glider provided it is deployed in the same WMO region.  <b>You do not need to acquire a different WMO id each time the glider is deployed, provided it's deployed in the same WMO region.</b>
+
 ###Deployment Creation###
 
-We've created a [web page](http://54.91.88.156/) to simplify this task.  Once you've logged in using your data provider credentials (top right of the page), click the __Your__ __Missions__ link.  This will take you to the deployment registration form.  You must specify a unique deployment name using the following convention:
+We've created a [web page](http://data.ioos.us/providers) allowing registered data providers to create glider deployments <b>prior</b> to uploaded NetCDF files.  Once you've logged in using your data provider credentials (top right of the page), click the __Your__ __Missions__ link.  This will take you to the deployment registration form.  You must specify a unique deployment name using the following convention:
 
 <b>GLIDER-YYYYmmddTHHMM</b>
 
-Enter the WMO id assigned to this glider for the new deployment in the form element.  Click __Register__ __Deployment__ to create the deployment.  This creates a directory, using the specified deployment name, on the ftp server.  This is the directory that the NetCDF files must be uploaded to via ftp.
+Where <b>GLIDER</b> is the actual name of the glider and <b>YYYYmmddTHHMM</b> is the timestamp specifying the start of the deployment.  This is also the value that should be assigned to the [trajectory](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#trajectory) variable in each NetCDF file that is submitted to the DAC.
 
-After the deployment has been registered, you can click on the deployment name to take you to the deployment metadata page.  Information on the deployment (i.e.: __operator__ __name__ and __deployment__ __start__ __date__ and __location__) should be filled in.  Once the deployment has been completed (glider recovered), click the __Completed__ check box to denote that the data is ready for archiving by [NODC](http://www.nodc.noaa.gov).
+Enter the <b>WMO id</b> assigned to this glider for the new deployment in the form element.  Click __Register__ __Deployment__ to create the deployment.  This creates a directory, using the specified deployment name, on the ftp server.  This is the directory that the NetCDF files must be uploaded to via ftp.
+
+After the deployment has been registered, you can click on the deployment name to take you to the deployment metadata page and specify the __operator__.  Once the deployment has been completed (i.e.: the glider has been recovered or the deployment has been completed), click the __Completed__ check box to denote that the data is ready for archiving by [NODC](http://www.nodc.noaa.gov).
 
 ##Submission of NetCDF Files##
 
-The data provider user account provides ftp push access to the user's home directory:
+The data provider user account provides ftp push access to the user's home directory.  Here's an example of the ftp login process and the resulting directory structure:
 
-`$USERNAME/upload`
+    $ ftp data.ioos.us
+    Connected to data.ioos.us (54.204.42.247).
+    220 Welcome to the IOOS Glider DAC FTP Server
+    Name (data.ioos.us:kerfoot): rutgers
+    331 Please specify the password.
+    Password:
+    230 Login successful.
+    Remote system type is UNIX.
+    Using binary mode to transfer files.
+    ftp> passive
+    Passive mode off.
+    ftp> pwd
+    257 "/"
+    ftp> dir
+    200 PORT command successful. Consider using PASV.
+    150 Here comes the directory listing.
+    drwxr-xr-x    2 ftp      ftp         77824 Dec 08 16:40 ru01-20140104T1621
+    drwxr-xr-x    2 ftp      ftp          4096 Dec 08 16:41 ru01-20140120T1444
+    drwxr-xr-x    2 ftp      ftp         57344 Dec 08 16:41 ru01-20140123T1250
+    drwxr-xr-x    2 ftp      ftp         65536 Dec 08 16:41 ru01-20140217T1244
+    drwxr-xr-x    2 ftp      ftp         36864 Jan 15 16:07 ru05-20150105T1600
+    drwxr-xr-x    2 ftp      ftp         65536 Feb 02 13:41 ru05-20150115T1443
+    
+    226 Directory send OK.
 
-where *$USERNAME* is the user name for the account.
+New NetCDF files should be uploaded to the directory [created above](#deployment-creation).  For example, to upload files to the ru05-20150115T1443 deployment as follows:
 
-New NetCDF files should be uploaded to the directory [created above](#deployment-creation).
-
-`$USERNAME/upload/GLIDER-YYYYMMDDThhmm`
-
+    ftp> cd ru05-20150115T1443
+    250 Directory successfully changed.
+    ftp> lcd LOCAL_DIRECTORY
+    Local directory now LOCAL_DIRECTORY
+    ftp> mput *.nc
+    
 Please remember to use the [proper](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#file-naming-conventions) file naming convention.
 
 The resulting deployment directory structure will look something like this:
 
-    USERNAME/upload/GLIDER-YYYYMMDDThhmm
+    /ru05-20150115T1443
         profile1.nc
         profile2.nc
         profile3.nc
@@ -98,8 +117,14 @@ A generic [ftp script](https://github.com/kerfoot/ioosngdac/blob/master/util/ncF
 
 __You must specify your credentials in the $USER and $PASS variables contained in the script__.  
 
-Please email John Kerfoot (IMCS/Rutgers University) with any questions regarding the script.
+##Dataset Status###
 
-##Deployment Status and Dataset Archiving##
+Once one or more files have been successfully uploaded for the specified deployment, the [aggregation](https://github.com/ioos/ioosngdac/wiki/NGDAC-Architecture#data-assembly-center-architecture) process begins.  As there are multiple file syncing and aggregation processes going on, it will take some time for the data access end points on both the [ERDDAP](http://data.ioos.us/gliders/erddap/tabledap/index.html) and [THREDDS](http://data.ioos.us/gliders/thredds/catalog.html) servers to be created and populated.  The end-to-end processing pathway <b>currently takes 1 - 2 hrs</b>.  We are actively working on ways to decrease this time frame.
+
+We've built a [dataset status](http://data.ioos.us/status/) page to provide administrators and users with the ability to track datasets through the end-to-end process.  The [home page](http://data.ioos.us/status/) displays a list of all data sets for which either/both the [ERDDAP](http://data.ioos.us/gliders/erddap/tabledap/index.html) and [THREDDS](http://data.ioos.us/gliders/thredds/catalog.html) are not yet available.  Please check this page before emailing the DAC administrators regarding data set availability.
+
+##Dataset Archiving##
 
 Once a glider deployment is <b>completed</b>, the dataset is added to the [National Ocean Data Center's](http://www.nodc.noaa.gov/) national ocean archive.  <b>It is the responsibility of the individual data provider to mark the deployment as completed before it will be archived NODC</b>.  A deployment is marked as complete by checking the <b>Completed</b> checkbox on the individual deployment creation page.  Once this box has been checked, an [md5 checksum](http://en.wikipedia.org/wiki/MD5) is generated on the trajectory NetCDF file and the dataset is added to the <NODC> archive.
+
+<b>The details of the NODC archiving process are still under development, so datasets are not currently archived by NODC.  We are working with NODC on this</b>.
