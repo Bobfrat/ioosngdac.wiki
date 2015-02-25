@@ -3,9 +3,19 @@
 The following is a list of links for data providers and web applications developers that provide the means to create new deployments, upload conforming [DAC NetCDF files](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2), view data set status and programmatically interface with the DAC via a RESTful API.
 
 #Contents#
-- [Links](#links)
+
 - [Utilities and Resources for Data Providers](#utilities-and-resources-for-data-providers)
+- [Links](#links)
 - [Interacting with the DAC](#link-use-and-descriptions)
+
+##Utilities and Resources for Data Providers##
+The following is a list of useful scripts and utilities for registered and prospective data providers
+
+- [Simple DAC NetCDF File Validator](https://github.com/kerfoot/nc-validate)
+    This python script compares a list of one or more NetCDF files to a known conforming [DAC NetCDF file](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2) and prints the results to STDOUT and STDERR.  If your files validate against this script they will be accepted by the DAC.  It is <b>highly recommended</b> that you use this script to help you check your [DAC NetCDF files](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2) before submitting them as it will significantly decrease your development time.
+- [FTP script](https://github.com/ioos/ioosngdac/blob/master/util/ncFtp2ngdac.pl) for automating the uploaded of [conforming](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2) NetCDF files to the DAC ftp server.  The script is written in Perl and requires the following non-core modules:
+    + [Readonly](http://search.cpan.org/~roode/Readonly-1.03/Readonly.pm)
+    + [Net::FTP](http://search.cpan.org/~shay/libnet-1.25/Net/FTP.pm)
 
 ##Links##
 The following is a list of links that will take you directly to the specified resource.
@@ -18,15 +28,6 @@ The following is a list of links that will take you directly to the specified re
 - __THREDDS Data Set Access__: http://data.ioos.us/gliders/thredds/catalog.html
 - __IOOS Gliders and the DAC__: http://catalog.ioos.us/gliders
 - __IOOS Catalog Map__: http://catalog.ioos.us/map/Glider_DAC
-
-##Utilities and Resources for Data Providers##
-The following is a list of useful scripts and utilities for registered and prospective data providers
-
-- [Simple DAC NetCDF File Validator](https://github.com/kerfoot/nc-validate)
-    This python script compares a list of one or more NetCDF files to a known conforming [DAC NetCDF file](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2) and prints the results to STDOUT and STDERR.  If your files validate against this script they will be accepted by the DAC.  It is <b>highly recommended</b> that you use this script to help you check your [DAC NetCDF files](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2) before submitting them as it will significantly decrease your development time.
-- [FTP script](https://github.com/ioos/ioosngdac/blob/master/util/ncFtp2ngdac.pl) for automating the uploaded of [conforming](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2) NetCDF files to the DAC ftp server.  The script is written in Perl and requires the following non-core modules:
-    + [Readonly](http://search.cpan.org/~roode/Readonly-1.03/Readonly.pm)
-    + [Net::FTP](http://search.cpan.org/~shay/libnet-1.25/Net/FTP.pm)
 
 ##Link Use and Descriptions##
 - [Deployment Registration](#deployment-registration)
