@@ -10,14 +10,14 @@ The following is a list of links for data providers and web applications develop
 ##Links##
 The following is a list of links that will take you directly to the specified resource.
 
-- [Deployment Registration](http://data.ioos.us/providers)
-- [NetCDF FTP server](ftp://data.ioos.us/)
-- [Data Set Status](http://data.ioos.us/status)
-- [DAC RESTful API](http://data.ioos.us/providers/api/deployment)
-- [ERDDAP Data Set Access](http://data.ioos.us/gliders/erddap/tabledap/index.html)
-- [THREDDS Data Set Access](http://data.ioos.us/gliders/thredds/catalog.html)
-- [IOOS Gliders and the DAC](http://catalog.ioos.us/gliders)
-- [IOOS Catalog Map](http://catalog.ioos.us/map/Glider_DAC)
+- __Deployment Registration__: http://data.ioos.us/providers
+- __NetCDF FTP server__: ftp://data.ioos.us/
+- __Data Set Status__: http://data.ioos.us/status
+- __DAC RESTful API__: http://data.ioos.us/providers/api/deployment
+- __ERDDAP Data Set Access__: http://data.ioos.us/gliders/erddap/tabledap/index.html
+- __THREDDS Data Set Access__: http://data.ioos.us/gliders/thredds/catalog.html
+- __IOOS Gliders and the DAC__: http://catalog.ioos.us/gliders
+- __IOOS Catalog Map__: http://catalog.ioos.us/map/Glider_DAC
 
 ##Utilities and Resources for Data Providers##
 The following is a list of useful scripts and utilities for registered and prospective data providers
