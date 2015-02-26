@@ -6,6 +6,8 @@ Following a __thorough__ reading, all additional questions/concerns/suggestions 
 
     ioos.glider.data@noaa.gov
 
+A consolidated list of the links referenced below can be found [here](https://github.com/ioos/ioosngdac/wiki/Links-for-Data-Providers#links).
+
 #Contents#
 
 + [Data Provider Registration](#data-provider-registration)
@@ -53,19 +55,29 @@ Once the request is received, it will be forwarded to the [National Data Buoy Ce
 
 ###Deployment Creation###
 
-We've created a [web page](http://data.ioos.us/providers) allowing registered data providers to create glider deployments <b>prior</b> to uploaded NetCDF files.  Once you've logged in using your data provider credentials (top right of the page), click the __Your__ __Missions__ link.  This will take you to the deployment registration form.  You must specify a unique deployment name using the following convention:
+Deployments are registered and managed via a [web page](http://data.ioos.us/providers). Each deployment must be registered by the data provider <b>before</b> any NetCDF files are uploaded.  The deployment registration process is as follows:
 
-<b>GLIDER-YYYYmmddTHHMM</b>
+1. Log in using your data provider credentials.
+2. Click the __Your__ __Missions__ link.  A deployment registration form will be displayed.
+3. Specify a unique deployment name using the following convention:
+    <b>GLIDER-YYYYmmddTHHMM</b>
 
-Where <b>GLIDER</b> is the actual name of the glider and <b>YYYYmmddTHHMM</b> is the timestamp specifying the start of the deployment.  This is also the value that should be assigned to the [trajectory](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#trajectory) variable in each NetCDF file that is submitted to the DAC.
+    Where <b>GLIDER</b> is the actual name of the glider and <b>YYYYmmddTHHMM</b> is the timestamp specifying  the start of the deployment.  This is also the value that should be assigned to the [trajectory](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#trajectory) variable in each NetCDF file that is submitted to the DAC.  Enter the <b>WMO id</b> assigned to this glider for the new deployment in the form element. 
 
-Enter the <b>WMO id</b> assigned to this glider for the new deployment in the form element.  Click __Register__ __Deployment__ to create the deployment.  This creates a directory, using the specified deployment name, on the ftp server.  This is the directory that the NetCDF files must be uploaded to via ftp.
+    <b>IMPORTANT</b>:
+    This WMO id must also be referenced as a [global](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#description--examples-of-required-global-attributes) attribute as well as an attribute of the file's [platform](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#platform) variable in each NetCDF file uploaded to the <b>NGDAC</b>. 
 
-After the deployment has been registered, you can click on the deployment name to take you to the deployment metadata page and specify the __operator__.  Once the deployment has been completed (i.e.: the glider has been recovered or the deployment has been completed), click the __Completed__ check box to denote that the data is ready for archiving by [NODC](http://www.nodc.noaa.gov).
+4. Click __Register__ __Deployment__ to create the deployment.  This creates a directory, using the specified deployment name, on the ftp server.  This is the directory that the NetCDF files must be uploaded to via ftp.
+
+5. After the deployment has been registered, click on the deployment name to take you to the deployment metadata page and specify the __operator__.  Once the deployment has been completed (i.e.: the glider has been recovered or the deployment has been completed), click the __Completed__ check box to denote that the data is ready for archiving by [NODC](http://www.nodc.noaa.gov).
 
 ##Submission of NetCDF Files##
 
-The data provider user account provides ftp push access to the user's home directory.  Here's an example of the ftp login process and the resulting directory structure:
+The data provider user account provides ftp push access to the directories created under the user's home directory.  The ftp url is:
+
+    ftp://data.ioos.us
+
+Here's an example of the ftp login process and the resulting directory structure:
 
     $ ftp data.ioos.us
     Connected to data.ioos.us (54.204.42.247).
@@ -92,7 +104,7 @@ The data provider user account provides ftp push access to the user's home direc
     
     226 Directory send OK.
 
-New NetCDF files should be uploaded to the directory [created above](#deployment-creation).  For example, to upload files to the ru05-20150115T1443 deployment as follows:
+New NetCDF files should be uploaded to the directory [created above](#deployment-creation).  For example, uploading files to the ru05-20150115T1443 deployment is done as follows:
 
     ftp> cd ru05-20150115T1443
     250 Directory successfully changed.
