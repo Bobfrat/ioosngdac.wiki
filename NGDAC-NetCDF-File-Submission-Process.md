@@ -16,7 +16,7 @@ Following a __thorough__ reading, all additional questions/concerns/suggestions 
 
 ##Data Provider Registration##
 
-You must register as a data provider and receive a user account in order to contribute data sets to the <b>U.S. IOOS National Glider Data Assembly Center</b>.  The following contact information is required:
+You must register as a data provider and receive a user account in order to contribute data sets to the <b>IOOS Glider Data Assembly Center</b>.  The following contact information is required:
 
 + Contact name
 + Contact organization
