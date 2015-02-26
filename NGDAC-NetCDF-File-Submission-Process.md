@@ -27,7 +27,7 @@ and all user account requests should be emailed to:
 
     ioos.glider.data@noaa.gov
 
-Once this information is received, a user account will be created for the specified data provider.  <b>New user accounts are typically created the same day they are received</b>.
+<b>New user accounts are typically created the same day they are received</b>.
 
 ##New Deployment Registration##
 
