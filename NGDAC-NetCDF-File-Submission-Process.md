@@ -31,10 +31,9 @@ and all user account requests should be emailed to:
 
 ##New Deployment Registration##
 
-Data providers can register deployments after the user account has been created.  New deployment registration is a __2-step__ process:
+Data providers can register deployments after the user account has been created.  New deployment registration is a 1 or 2 step process, depending on whether the deployment is current or historical.  If the deployment is current or in the future and you would like the data to be released on the <b>Global Telecommunication System (GTS)</b>, you must request a [WMO id](http://www.wmo.int/pages/prog/amp/mmop/buoy-ids.html) id for the glider.  This ID must be referenced as a [global](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#description--examples-of-required-global-attributes) attribute as well as an attribute of the file's [platform](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#platform) variable in each NetCDF file uploaded to the <b>NGDAC</b>.
 
-1. Acquire a [WMO id](http://www.wmo.int/pages/prog/amp/mmop/buoy-ids.html) id for the glider.
-2. Register the deployment with the <b>NGDAC</b>.
+The next step is to register the deployment with the <b>NGDAC</b>.
 
 ###Requesting a WMO ID###
 
