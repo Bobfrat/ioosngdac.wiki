@@ -31,7 +31,7 @@ and all user account requests should be emailed to:
 
 ##New Deployment Registration##
 
-New deployment registration is a __2-step__ process:
+Data providers can register deployments after the user account has been created.  New deployment registration is a __2-step__ process:
 
 1. Acquire a [WMO id](http://www.wmo.int/pages/prog/amp/mmop/buoy-ids.html) id for the glider.
 2. Register the deployment with the <b>NGDAC</b>.
