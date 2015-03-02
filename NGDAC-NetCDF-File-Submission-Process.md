@@ -69,6 +69,8 @@ Deployments are registered and managed via a [web page](http://data.ioos.us/prov
 
 4. Click __Register__ __Deployment__ to create the deployment.  This creates a directory, using the specified deployment name, on the ftp server.  This is the directory that the NetCDF files must be uploaded to via ftp.
 
+    <b>IMPORTANT: New deployments cannot be created by logging into the ftp server.  All new deployments must be created via the process described above.</b>
+
 5. After the deployment has been registered, click on the deployment name to take you to the deployment metadata page and specify the __operator__.  Once the deployment has been completed (i.e.: the glider has been recovered or the deployment has been completed), click the __Completed__ check box to denote that the data is ready for archiving by [NODC](http://www.nodc.noaa.gov).
 
 ##Submission of NetCDF Files##
