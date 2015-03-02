@@ -81,7 +81,7 @@ The data provider user account provides ftp push access to the directories creat
 
 Here's an example of the ftp login process and the resulting directory structure:
 
-    $ ftp data.ioos.us
+    $ ftp -i data.ioos.us
     Connected to data.ioos.us (54.204.42.247).
     220 Welcome to the IOOS Glider DAC FTP Server
     Name (data.ioos.us:kerfoot): rutgers
