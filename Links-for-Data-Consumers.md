@@ -7,6 +7,7 @@ The following is a list of links for data consumers and web applications develop
 - [Links](#data-access-links)
 - [Dataset Availability](#availability)
 - [DAC APIs](#apis)
+- [IOOS Resources](#ioos-resources)
 - [Interacting with the DAC](#discussion-and-examples)
 
 ##Data Access Links##
@@ -22,6 +23,13 @@ Access to the datasets submitted to the DAC is provided via [ERDDAP](http://coas
 ##APIs##
 
 - __DAC RESTful API__: http://data.ioos.us/providers/api/deployment
+
+##IOOS Resources##
+
+The following is a list of links to [U.S. IOOS]() projects related to the <b>DAC</b>:
+
+- __IOOS Gliders and the DAC__: http://catalog.ioos.us/gliders
+- __IOOS Catalog Map__: http://catalog.ioos.us/map/Glider_DAC
 
 ##Discussion and Examples##
 
