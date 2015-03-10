@@ -79,11 +79,6 @@ The data provider user account provides ftp push access to the directories creat
 
     ftp://data.ioos.us
 
-<b>IMPORTANT: Passive mode must be switched off immediately after logging in or you will be disconnected from the server on any subsequent command.  You can disable passive mode by typing the following after you log in:</b>
-
-    ftp> passive
-    Passive mode off.
-
 Here's an example of the ftp login process and the resulting directory structure:
 
     $ ftp -i data.ioos.us
@@ -95,8 +90,6 @@ Here's an example of the ftp login process and the resulting directory structure
     230 Login successful.
     Remote system type is UNIX.
     Using binary mode to transfer files.
-    ftp> passive
-    Passive mode off.
     ftp> pwd
     257 "/"
     ftp> dir
