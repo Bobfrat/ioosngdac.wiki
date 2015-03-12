@@ -426,13 +426,15 @@ The __trajectory__ variable stores a character array that identifies the deploym
 The following variables are dimensioned along the time axis.
 
 #####<i>time</i>#####
+
+<b>IMPORTANT: The CF specification does not allow coordinate variables to contain missing/_FillValue values.</b> 
+
 <dl>
 <dd>
 <table>
 <tr><th><b>Dimension</b></th><td>time</td></tr>
 <tr><th><b>Data Type</b></th><td>double</td></tr>
 <tr><th><b>Value Type</b></th><td>array</td></tr>
-<tr><th><b>_FillValue</b></th><td>-999.</td>
 <tr><th><b>Description</b></th><td>An array containing the time stamp corresponding to the acquisition of the sensor data for the profile.</td></tr>
 </table>
 </dd>
@@ -440,7 +442,6 @@ The following variables are dimensioned along the time axis.
 <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
 <pre>
     double time(time) ;
-		time:_FillValue = -999. ;
 		time:ancillary_variables = "time_qc" ;
 		time:calendar = "gregorian" ;
 		time:long_name = "Time" ;
@@ -449,8 +450,6 @@ The following variables are dimensioned along the time axis.
 		time:units = "seconds since 1970-01-01T00:00:00Z" ;
 </pre></dd>
 </dl>
-
-<b>IMPORTANT: The CF specification does not allow coordinate variables to contain missing/_FillValue values.</b> 
 
 #####<i>time_qc</i>#####
 <dl>
