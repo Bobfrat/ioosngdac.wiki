@@ -398,7 +398,7 @@ The aggregated data sets created by the __NGDAC__ contain the following addition
 
 ###Trajectory Variables###
 
-The __trajectory__ variable stores a character array that identifies the deployment during which the data was gathered.  This variable is used by the DAC to aggregate all individual NetCDF profiles containing the same trajectory value into a single trajectory profile data set.  This value should be a character array that uniquely identifies the deployment and each individual NetCDF file from the deployment data set should have the same value.
+The __trajectory__ variable stores a character array that identifies the deployment during which the data was gathered.  This variable is used by the DAC to aggregate all individual NetCDF profiles containing the same trajectory value into a single trajectory profile data set.  This value should be a character array that uniquely identifies the deployment.  Each individual NetCDF file from the deployment data set must have the same value.
 
 #####<i>trajectory</i>#####
 <dl>
