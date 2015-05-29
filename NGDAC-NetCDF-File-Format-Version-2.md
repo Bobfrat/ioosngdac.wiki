@@ -55,19 +55,19 @@ Once the files have been uploaded by the individual glider operators, they are a
 
 ##File Naming Conventions##
 
-The following list specifies the 2 file types which will be accepted by the <b>U.S> IOOS National Glider Data Assembly Center</b> and the required naming conventions for each:
+The following list specifies the 2 file types which will be accepted by the <b>U.S IOOS National Glider Data Assembly Center</b> and the required naming conventions for each:
 <ul>
-<li><strong>glider_yyyymmddTHHMMSS_rt.nc</strong>: Data gathered in real-time or near real-time.  These files typically contain a subset of the full-resolution data provided in the delayed mode NetCDF files.</li>
-<li><strong>glider_yyyymmddTHHMMSS_delayed.nc</strong>: Delayed-mode data set typically submitted after the glider is recovered. <b>**Delayed mode data may include a quality assessment but this is not required currently**</b></li>
+<li><strong>glider_yyyymmddTHHMMSSZ_rt.nc</strong>: Data gathered in real-time or near real-time.  These files typically contain a subset of the full-resolution data provided in the delayed mode NetCDF files.</li>
+<li><strong>glider_yyyymmddTHHMMSSZ_delayed.nc</strong>: Delayed-mode data set typically submitted after the glider is recovered. <b>**Delayed mode data may include a quality assessment but this is not required currently**</b></li>
 </ul>
 
 where
 <dl>
-<dt><strong>glider</strong></dt>
+<dt><b>glider</b></dt>
 <dd> Identifying name or type abbreviation for the glider</dd>
-<dt><strong>yyyymmddTHHMMSS</strong></dt>
-<dd> <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> formatted date representing the start time of the data acquisition</dd>
-<dt><strong>'rt' or 'delayed'</strong></dt>
+<dt><b>yyyymmddTHHMMSSZ</b></dt>
+<dd> <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> formatted date representing the start time of the data acquisition, followed by <b>Z</b> to denote UTC time, not a local time zone.</dd>
+<dt><b>'rt' or 'delayed'</b></dt>
 <dd> string specifying real-time (during deployment) or delayed mode (post-recovery) data acquisition</dd>
 </dl>
 
