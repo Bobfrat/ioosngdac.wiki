@@ -20,10 +20,10 @@ The following is a list of useful scripts and utilities for registered and prosp
 ##Links##
 The following is a list of links that will take you directly to the specified resource.
 
-- __Deployment Registration__: http://data.ioos.us/providers
+- __Deployment Registration__: http://data.ioos.us/gliders/providers
 - __NetCDF FTP server__: ftp://data.ioos.us/
-- __Data Set Status__: http://data.ioos.us/status
-- __DAC RESTful API__: http://data.ioos.us/providers/api/deployment
+- __Data Set Status__: http://data.ioos.us/gliders/status
+- __DAC RESTful API__: http://data.ioos.us/gliders/providers/api/deployment
 - __ERDDAP Data Set Access__: http://data.ioos.us/gliders/erddap/tabledap/index.html
 - __THREDDS Data Set Access__: http://data.ioos.us/gliders/thredds/catalog.html
 - __IOOS Gliders and the DAC__: http://catalog.ioos.us/gliders
