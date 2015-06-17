@@ -55,7 +55,7 @@ Once the request is received, it will be forwarded to the [National Data Buoy Ce
 
 ###Deployment Creation###
 
-Deployments are registered and managed via a [web page](http://data.ioos.us/providers). Each deployment must be registered by the data provider <b>before</b> any NetCDF files are uploaded.  The deployment registration process is as follows:
+Deployments are registered and managed via a [web page](http://data.ioos.us/gliders/providers). Each deployment must be registered by the data provider <b>before</b> any NetCDF files are uploaded.  The deployment registration process is as follows:
 
 1. Log in using your data provider credentials.
 2. Click the __Your__ __Missions__ link.  A deployment registration form will be displayed.
@@ -132,7 +132,7 @@ __You must specify your credentials in the $USER and $PASS variables contained i
 
 Once one or more files have been successfully uploaded for the specified deployment, the [aggregation](https://github.com/ioos/ioosngdac/wiki/NGDAC-Architecture#data-assembly-center-architecture) process begins.  As there are multiple file syncing and aggregation processes going on, it will take some time for the data access end points on both the [ERDDAP](http://data.ioos.us/gliders/erddap/tabledap/index.html) and [THREDDS](http://data.ioos.us/gliders/thredds/catalog.html) servers to be created and populated.  The end-to-end processing pathway <b>currently takes 1 - 2 hrs</b>.  We are actively working on ways to decrease this time frame.
 
-We've built a [dataset status](http://data.ioos.us/status/) page to provide administrators and users with the ability to track datasets through the end-to-end process.  The [home page](http://data.ioos.us/status/) displays a list of all data sets for which either/both the [ERDDAP](http://data.ioos.us/gliders/erddap/tabledap/index.html) and [THREDDS](http://data.ioos.us/gliders/thredds/catalog.html) are not yet available.  Please check this page before emailing the DAC administrators regarding data set availability.
+We've built a [dataset status](http://data.ioos.us/gliders/status/) page to provide administrators and users with the ability to track datasets through the end-to-end process.  The [home page](http://data.ioos.us/gliders/status/) displays a list of all data sets for which either/both the [ERDDAP](http://data.ioos.us/gliders/erddap/tabledap/index.html) and [THREDDS](http://data.ioos.us/gliders/thredds/catalog.html) are not yet available.  Please check this page before emailing the DAC administrators regarding data set availability.
 
 ##Dataset Archiving##
 
