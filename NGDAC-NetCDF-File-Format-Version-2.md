@@ -325,10 +325,16 @@ CF Standard Name Table v27
 
 <dt><b>summary</b>:</dt>
 <dd>
-Provide a useful summary or abstract for the data in the file.
+Provide a useful summary or abstract for the data in the file.  This summary is used as the primary piece of information describing the data set for discovery and archiving purposes.  As such, careful thought should be put into constructing the summary.  
 </dd>
 <dd>
-<b>Example</b>: "Slocum glider dataset gathered as part of the TEMPESTS (The Experiment to Measure and Predict East coast STorm Strength), funded by NOAA through CINAR (Cooperative Institute for the North Atlantic Region)."
+<b>Example</b>: "Slocum glider dataset gathered as part of the TEMPESTS (The Experiment to Measure and Predict East coast STorm Strength), funded by NOAA through CINAR (Cooperative Institute for the North Atlantic Region).  This dataset contains physical oceanographic measurements of temperature, conductivity, salinity, density and estimates of depth-average currents."
+</dd>
+<dd>
+Regardless of the summary added by the data provider, the following summary is added to this attribute prior to archiving by NCEI:
+<p>
+<b>Addendum:</b> The Integrated Ocean Observing System's National Glider Data Assembly Center receives sets of individual NetCDF     files comprising an individual glider deployment from data operators and providers around the world. These files are checked for compliance and then aggregated into a single data set representing the entire deployment and made available via ERRDAP and THREDDS end points, making the data sets available to the public. Currently, the data sets provide measurements of physical oceanographic properties (temperature, salinity, conductivity and density). Future plans, currently under development, include providing access to biological and chemical properties. Once the deployment has been completed, as specified by the glider operator or data provider, the data set is marked for archiving, at which point it is added to the National Centers for Environmental Information (NCEI, formerly NODC) data archive to create a permanent archive of the data set.
+</p>
 </dd>
 
 <dt><b>title</b>:</dt>
