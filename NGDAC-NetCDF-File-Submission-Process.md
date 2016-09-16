@@ -58,7 +58,7 @@ Once the request is received, it will be forwarded to the [National Data Buoy Ce
 Deployments are registered and managed via a [web page](http://data.ioos.us/gliders/providers). Each deployment must be registered by the data provider <b>before</b> any NetCDF files are uploaded.  The deployment registration process is as follows:
 
 1. Log in using your data provider credentials.
-2. Click the __Your__ __Missions__ link.  A deployment registration form will be displayed.
+2. Click the __Your Deployments__ link.  A deployment registration form will be displayed.
 3. Specify a unique deployment name using the following convention:
     <b>GLIDER-YYYYmmddTHHMM</b>
 
@@ -67,7 +67,7 @@ Deployments are registered and managed via a [web page](http://data.ioos.us/glid
     <b>IMPORTANT</b>:
     This WMO id must also be referenced as a [global](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#description--examples-of-required-global-attributes) attribute as well as an attribute of the file's [platform](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#platform) variable in each NetCDF file uploaded to the <b>NGDAC</b>. 
 
-4. Click __Register__ __Deployment__ to create the deployment.  This creates a directory, using the specified deployment name, on the ftp server.  This is the directory that the NetCDF files must be uploaded to via ftp.
+4. Click __New Deployment__ to create the deployment.  This creates a directory on the IOOS Glider DAC FTP server using the specified deployment name.  This is the directory that the NetCDF files must be uploaded to.
 
     <b>IMPORTANT: New deployments cannot be created by logging into the ftp server.  All new deployments must be created via the process described above.</b>
 
