@@ -1,6 +1,6 @@
 > [Wiki](https://github.com/kerfoot/ioosngdac/wiki) ▸ **NetCDF File Format Description**
 
-#Contents#
+# Contents
 + [Introduction](#introduction)
 + [File Naming Conventions](#file-naming-conventions)
 + [Global Attributes](#global-attributes)
@@ -42,7 +42,7 @@
     - [platform](#platform)
     - [instrument_ctd](#instrument_ctd)
 
-##Introduction##
+## Introduction
 
 This page provides and in-depth description of the NetCDF file format specification (__IOOS_Glider_NetCDF_v2.0.nc__) used by the __U.S. IOOS National Glider Data Assembly Center__ to archive and distribute real-time and delayed-mode glider data sets.  A thorough reading is __strongly__ recommended prior to beginning the [submission](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process) process.  <b>Examples</b> of the file specification are available as <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/kerfoot/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
 
@@ -53,7 +53,7 @@ The NetCDF file specification detailed below serves 2 primary purposes:
  
 Once the files have been uploaded by the individual glider operators, they are aggregated into a single data set (via [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html)) representing the entire __deployment/trajectory__.  These __deployment/trajectory__ datasets are publicly accessible via [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html) and [THREDDS](http://www.unidata.ucar.edu/software/thredds/current/tds/TDS.html) end-points.  The files submitted by glider operators are archived by the <b>NGDAC</b>, but are <b>not</b> available for public access in their original form.  The <b>NGDAC</b> uses a private [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html) server to aggregate the individual files into a single file representing the <b>trajectory</b>, in which all original metadata and sampling resolution is preserved.
 
-##File Naming Conventions##
+## File Naming Conventions
 
 The following list specifies the 2 file types which will be accepted by the <b>U.S IOOS National Glider Data Assembly Center</b> and the required naming conventions for each:
 <ul>
@@ -73,7 +73,7 @@ where
 
 Ideally, the <strong>glider_yyyymmddTHHMMSS_rt.nc</strong> files will be provided by the individual operators during the deployment and the <strong>glider_yyyymmddTHHMMSS_delayed.nc</strong> files will be provided after the glider has been recovered and the full data set processed.  It is expected, where applicable, that all files will contain the appropriate <strong>VARIABLE_qc</strong> variables to convey some level of quality assurance for the data.  A discussion of these variables and their relationship to the sensor variables is found [below](#variables).
 
-##Global Attributes##
+## Global Attributes
 
 The following is the list of required global attributes that must be included in each NetCDF file submitted to the __NGDAC__.  This list was created from a variety of sources with the goal of providing a complete metadata record of the data set.  More information on these sources can be found at the following locations:
 * <strong>CF1.6</strong> Section 2.6 of the current (v1.6) Climate and Forecast [conventions](http://cf-pcmdi.llnl.gov/documents/cf-conventions/1.6/cf-conventions.html#description-of-file-contents)
@@ -82,7 +82,7 @@ The following is the list of required global attributes that must be included in
 * <strong>IMOS/ANFOG</strong> IMOS Data Management manual version [3.1](http://imos.org.au/fileadmin/user_upload/shared/ANFOG/ANFOG_data_management3_1.pdf)
 * <strong>IOOS</strong> Internal discussion within the IOOS Glider Data Team.
 
-###Caveats###
+### Caveats
 
 There are a few __important__ points to mention with regards to global attributes:
 
@@ -92,7 +92,7 @@ There are a few __important__ points to mention with regards to global attribute
 4. You may or may not notice the absence of a number of global attributes, particularly related to temporal and spatial extent (i.e.: __geospatial_lat_min__, __geospatial_vertical_min__, __time_coverage_start__, etc.), from this list.  The __NGDAC__ will add these global attributes and assign appropriate values to them prior to making the aggregated data sets available to the public.
 5. The name and a description of each attribute are listed below.  An example is given where the selection of an appropriate value may be unclear.  Please use the specified __Value__ listed under the attribute name for the following attributes: __Conventions__, __Metadata_Conventions__, __format_version__, __standard_name_vocabulary__.
 
-###Description & Examples of Required Global Attributes###
+### Description & Examples of Required Global Attributes
 
 <dl>
 <dt><b>Conventions</b>:</dt>
