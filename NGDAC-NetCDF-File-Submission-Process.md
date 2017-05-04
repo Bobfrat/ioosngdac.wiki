@@ -8,7 +8,7 @@ Following a __thorough__ reading, all additional questions/concerns/suggestions 
 
 A consolidated list of the links referenced below can be found [here](https://github.com/ioos/ioosngdac/wiki/Links-for-Data-Providers#links).
 
-#Contents#
+# Contents
 
 + [Data Provider Registration](#data-provider-registration)
 + [New Deployment Registration](#new-deployment-registration)
@@ -16,7 +16,7 @@ A consolidated list of the links referenced below can be found [here](https://gi
 + [Dataset Status](#dataset-status)
 + [Dataset Archiving](#dataset-archiving)
 
-##Data Provider Registration##
+## Data Provider Registration
 
 You must register as a data provider and receive a user account in order to contribute data sets to the <b>IOOS Glider Data Assembly Center</b>.  The following contact information is required:
 
@@ -31,13 +31,13 @@ and all user account requests should be emailed to:
 
 <b>New user accounts are typically created the same day they are received</b>.
 
-##New Deployment Registration##
+## New Deployment Registration
 
 Data providers can register deployments after the user account has been created.  New deployment registration is a 1 or 2 step process, depending on whether the deployment is current or historical.  If the deployment is current or in the future and you would like the data to be released on the <b>Global Telecommunication System (GTS)</b>, you must request a [WMO id](http://www.wmo.int/pages/prog/amp/mmop/buoy-ids.html) id for the glider.  This ID must be referenced as a [global](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#description--examples-of-required-global-attributes) attribute as well as an attribute of the file's [platform](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2#platform) variable in each NetCDF file uploaded to the <b>NGDAC</b>.
 
 The next step is to register the deployment with the <b>NGDAC</b>.
 
-###Requesting a WMO ID###
+### Requesting a WMO ID
 
 In order for the datasets to be released to the [Global Telecommunication System](http://www.wmo.int/pages/prog/www/TEM/index_en.html), the glider must be assigned a <b>WMO ID</b>.  All <b>WMO ID</b> requests should be sent to:
 
@@ -53,7 +53,7 @@ Once the request is received, it will be forwarded to the [National Data Buoy Ce
 
 <b>IMPORTANT</b>: WMO ids are assigned based on the [WMO region](http://en.wikipedia.org/wiki/Location_identifier#WMO_station_identifiers) in which the glider is deployed.  Once assigned, the WMO id may be used on successive deployments of the same glider provided it is deployed in the same WMO region.  <b>You do not need to acquire a different WMO id each time the glider is deployed, provided it's deployed in the same WMO region.</b>
 
-###Deployment Creation###
+### Deployment Creation
 
 Deployments are registered and managed via a [web page](http://data.ioos.us/gliders/providers). Each deployment must be registered by the data provider <b>before</b> any NetCDF files are uploaded.  The deployment registration process is as follows:
 
@@ -73,7 +73,7 @@ Deployments are registered and managed via a [web page](http://data.ioos.us/glid
 
 5. After the deployment has been registered, click on the deployment name to take you to the deployment metadata page and specify the __operator__.  Once the deployment has been completed (i.e.: the glider has been recovered or the deployment has been completed), click the __Completed__ check box to denote that the data is ready for archiving by [NODC](http://www.nodc.noaa.gov).
 
-##Submission of NetCDF Files##
+## Submission of NetCDF Files
 
 The data provider user account provides ftp push access to the directories created under the user's home directory.  The ftp url is:
 
@@ -128,13 +128,13 @@ A generic [ftp script](https://github.com/kerfoot/ioosngdac/blob/master/util/ncF
 
 __You must specify your credentials in the $USER and $PASS variables contained in the script__.  
 
-##Dataset Status###
+## Dataset Status
 
 Once one or more files have been successfully uploaded for the specified deployment, the [aggregation](https://github.com/ioos/ioosngdac/wiki/NGDAC-Architecture#data-assembly-center-architecture) process begins.  As there are multiple file syncing and aggregation processes going on, it will take some time for the data access end points on both the [ERDDAP](http://data.ioos.us/gliders/erddap/tabledap/index.html) and [THREDDS](http://data.ioos.us/gliders/thredds/catalog.html) servers to be created and populated.  The end-to-end processing pathway <b>currently takes 1 - 2 hrs</b>.  We are actively working on ways to decrease this time frame.
 
 We've built a [dataset status](http://data.ioos.us/gliders/status/) page to provide administrators and users with the ability to track datasets through the end-to-end process.  The [home page](http://data.ioos.us/gliders/status/) displays a list of all data sets for which either/both the [ERDDAP](http://data.ioos.us/gliders/erddap/tabledap/index.html) and [THREDDS](http://data.ioos.us/gliders/thredds/catalog.html) are not yet available.  Please check this page before emailing the DAC administrators regarding data set availability.
 
-##Dataset Archiving##
+## Dataset Archiving
 
 Once a glider deployment is <b>completed</b>, the dataset is added to the [National Ocean Data Center's](http://www.nodc.noaa.gov/) national ocean archive.  <b>It is the responsibility of the individual data provider to mark the deployment as completed before it will be archived NODC</b>.  A deployment is marked as complete by checking the <b>Completed</b> checkbox on the individual deployment creation page.  Once this box has been checked, an [md5 checksum](http://en.wikipedia.org/wiki/MD5) is generated on the trajectory NetCDF file and the dataset is added to the <NODC> archive.
 
