@@ -2,19 +2,19 @@
 
 This page defines glider and sampling terminology used throughout the rest of the wiki.
 
-##Contents##
+## Contents
 
 + [Glider Types](#glider-types)
 + [Sampling Pattern Terminology](#sampling-pattern-terminology)
 + [NetCDF File Format Description](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2)
 
-##Glider Types##
+## Glider Types
 As of this writing, there are 3 major buoyancy driven glider types that are currently utilized by IOOS Regional Associations:
 + [Seaglider](http://www.apl.washington.edu/projects/seaglider/summary.html): originally designed and built through a collaboration with the University of Washington's [Applied Physics Lab](http://www.apl.washington.edu/) and [School of Oceanography](http://www.ocean.washington.edu/).  The Seaglider is now manufactured by [Kongsberg Maritime](http://www.km.kongsberg.com/ks/web/nokbg0240.nsf/AllWeb/EC2FF8B58CA491A4C1257B870048C78C?OpenDocument).
 + [Spray](http://spray.ucsd.edu/pub/rel/info/spray_description.php): originally designed by [Scripps Institution of Oceanography](https://scripps.ucsd.edu/) and [Woods Hole Oceangraphic Institution](http://www.whoi.edu/) with funding provided by the [Office of Naval Research](http://www.onr.navy.mil/), the Spray glider is now manufactured by [Bluefin Robotics](http://www.bluefinrobotics.com/products/spray-glider/).
 + [Slocum](http://www.webbresearch.com/slocumglider.aspx): designed and built by [Teledyne Webb Research Corporation](http://www.webbresearch.com/).
 
-##Sampling Pattern Terminology##
+## Sampling Pattern Terminology
 
 The schematic and definitions below define the sampling terminology of a profiling glider.  While all of the terms defined below are commonly used in the glider community, the 2 fundamental terms used by the __NGDAC__ to organize data are the __profile__ and __trajectory__.  The __NGDAC__ receives glider data as individual, sequentially numbered __profiles__ and aggregates files from the same __trajectory__ into a single data set representing the deployment.
 
