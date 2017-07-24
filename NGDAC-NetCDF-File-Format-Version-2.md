@@ -358,7 +358,7 @@ String specifying the <a href="http://www.wmo.int/pages/prog/amp/mmop/wmo-number
 </dd>
 
 </dl>
-##Variables##
+## Variables
 
 The NetCDF file specification contains 3 core variable types which relate to how the individual NetCDF files are aggregated by the __NGDAC__:
 
@@ -386,7 +386,7 @@ The following is a list and description of all variables and corresponding varia
 
 <b>Examples</b> of the file specification are available as <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/kerfoot/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
 
-###Dimensions###
+### Dimensions
 
 NetCDF files submitted by the individual glider operators contain 2 dimension variables:
 
@@ -402,11 +402,11 @@ The aggregated data sets created by the __NGDAC__ contain the following addition
 + __obs__
 + __wmo_id_strlen__
 
-###Trajectory Variables###
+### Trajectory Variables
 
 The __trajectory__ variable stores a character array that identifies the deployment during which the data was gathered.  This variable is used by the DAC to aggregate all individual NetCDF profiles containing the same trajectory value into a single trajectory profile data set.  This value should be a character array that uniquely identifies the deployment.  Each individual NetCDF file from the deployment data set must have the same value.
 
-#####<i>trajectory</i>#####
+##### <i>trajectory</i>
 <dl>
 <dd>
 <table>
