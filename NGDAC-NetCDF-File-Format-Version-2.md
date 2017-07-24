@@ -431,7 +431,7 @@ The __trajectory__ variable stores a character array that identifies the deploym
 
 The following variables are dimensioned along the time axis.
 
-#####<i>time</i>#####
+##### <i>time</i>
 
 <b>IMPORTANT: The CF specification does not allow coordinate variables to contain missing/_FillValue values.</b> 
 
@@ -457,7 +457,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>time_qc</i>#####
+##### <i>time_qc</i>
 <dl>
 <dt></dt>
 <dd>
@@ -484,7 +484,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>lat</i>#####
+##### <i>lat</i>
 <dl>
 <dt></dt>
 <dd>
@@ -515,7 +515,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>lat_qc</i>#####
+##### <i>lat_qc</i>
 <dl>
 <dt></dt>
 <dd>
@@ -541,7 +541,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>lon</i>#####
+##### <i>lon</i>
 <dl>
 <dd>
 <table>
@@ -571,7 +571,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>lon_qc</i>#####
+##### <i>lon_qc</i>
 <dl>
 <dd>
 <table>
@@ -596,7 +596,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>pressure</i>#####
+##### <i>pressure</i>
 <dl>
 <dd>
 <table>
@@ -630,7 +630,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>pressure_qc</i>#####
+##### <i>pressure_qc</i>
 <dl>
 <dt></dt>
 <dd>
@@ -656,7 +656,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>depth</i>#####
+##### <i>depth</i>
 <dl>
 <dd>
 <table>
@@ -690,7 +690,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>depth_qc</i>#####
+##### <i>depth_qc</i>
 <dl>
 <dd>
 <table>
@@ -715,7 +715,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>temperature</i>#####
+##### <i>temperature</i>
 <dl>
 <dd>
 <table>
@@ -746,7 +746,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>temperature_qc</i>#####
+##### <i>temperature_qc</i>
 <dl>
 <dd>
 <table>
@@ -771,7 +771,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>conductivity</i>#####
+##### <i>conductivity</i>
 <dl>
 <dd>
 <table>
@@ -802,7 +802,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>conductivity_qc</i>#####
+##### <i>conductivity_qc</i>
 <dl>
 <dd>
 <table>
@@ -827,7 +827,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>salinity</i>#####
+##### <i>salinity</i>
 <dl>
 <dd>
 <table>
@@ -858,7 +858,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>salinity_qc</i>#####
+##### <i>salinity_qc</i>
 <dl>
 <dd>
 <table>
@@ -883,7 +883,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>density</i>#####
+##### <i>density</i>
 <dl>
 <dd>
 <table>
@@ -914,7 +914,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-#####<i>density_qc</i>#####
+##### <i>density_qc</i>
 <dl>
 <dd>
 <table>
@@ -943,7 +943,7 @@ The following variables are dimensioned along the time axis.
 
 The following variables are dimensionless and are used by the NGDAC to provide access to individual profiles from within the aggregated data sets.  The __NGDAC__ uses these variables to create a __profile__ dimension in the aggregated data sets to provide access to the data on a profile-by-profile basis.
 
-#####<i>profile_id</i>#####
+##### <i>profile_id</i>
 <dl>
 <dd>
 <table>
@@ -966,7 +966,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>profile_time</i>#####
+##### <i>profile_time</i>
 <dl>
 <dd>
 <table>
@@ -992,7 +992,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>profile_time_qc</i>#####
+##### <i>profile_time_qc</i>
 <d1>
 <dd>
 <table>
