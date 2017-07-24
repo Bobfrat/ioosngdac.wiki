@@ -358,6 +358,7 @@ String specifying the <a href="http://www.wmo.int/pages/prog/amp/mmop/wmo-number
 </dd>
 
 </dl>
+
 ## Variables
 
 The NetCDF file specification contains 3 core variable types which relate to how the individual NetCDF files are aggregated by the __NGDAC__:
@@ -427,7 +428,7 @@ The __trajectory__ variable stores a character array that identifies the deploym
 </pre></dd>
 </dl>
 
-###Time-Series Variables###
+### Time-Series Variables
 
 The following variables are dimensioned along the time axis.
 
@@ -1017,7 +1018,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>profile_lat</i>#####
+##### <i>profile_lat</i>
 <dl>
 <dd>
 <table>
@@ -1044,7 +1045,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>profile_lat_qc</i>#####
+##### <i>profile_lat_qc</i>
 <dl>
 <dd>
 <table>
@@ -1069,7 +1070,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>profile_lon</i>#####
+##### <i>profile_lon</i>
 <dl>
 <dd>
 <table>
@@ -1096,7 +1097,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>profile_lon_qc</i>#####
+##### <i>profile_lon_qc</i>
 <dl>
 <dd>
 <table>
@@ -1121,7 +1122,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>time_uv</i>#####
+##### <i>time_uv</i>
 <dl>
 <dd>
 <table>
@@ -1146,7 +1147,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>time_uv_qc</i>#####
+##### <i>time_uv_qc</i>
 <dl>
 <dd>
 <table>
@@ -1171,7 +1172,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>lat_uv</i>#####
+##### <i>lat_uv</i>
 <dl>
 <dd>
 <table>
@@ -1198,7 +1199,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>lat_uv_qc</i>#####
+##### <i>lat_uv_qc</i>
 <dl>
 <dd>
 <table>
@@ -1223,7 +1224,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>lon_uv</i>#####
+##### <i>lon_uv</i>
 <dl>
 <dd>
 <table>
@@ -1250,7 +1251,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>lon_uv_qc</i>#####
+##### <i>lon_uv_qc</i>
 <dl>
 <dd>
 <table>
@@ -1275,7 +1276,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>u</i>#####
+##### <i>u</i>
 <dl>
 <dd>
 <table>
@@ -1302,7 +1303,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>u_qc</i>#####
+##### <i>u_qc</i>
 <dl>
 <dd>
 <table>
@@ -1327,7 +1328,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>v</i>#####
+##### <i>v</i>
 <dl>
 <dd>
 <table>
@@ -1354,7 +1355,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-#####<i>v_qc</i>#####
+##### <i>v_qc</i>
 <dl>
 <dd>
 <table>
@@ -1383,7 +1384,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 
 The following variables are dimensionless container variables used to store meta data about the glider and instrumentation.
 
-#####<i>platform</i>#####
+##### <i>platform</i>
 <dl>
 <dd>
 <table>
@@ -1408,7 +1409,7 @@ The following variables are dimensionless container variables used to store meta
 </pre></dd>
 </dl>
 
-#####<i>instrument_ctd</i>#####
+##### <i>instrument_ctd</i>
 <dl>
 <dd>
 <table>
