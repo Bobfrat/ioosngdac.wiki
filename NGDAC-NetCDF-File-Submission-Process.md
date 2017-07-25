@@ -4,7 +4,7 @@ This page provides a detailed description of the end-to-end process of becoming 
 
 Following a __thorough__ reading, all additional questions/concerns/suggestions should be directed to:
 
-    ioos.glider.data@noaa.gov
+    ioos.glider.data.providers@noaa.gov
 
 A consolidated list of the links referenced below can be found [here](https://github.com/ioos/ioosngdac/wiki/Links-for-Data-Providers#links).
 
