@@ -1,6 +1,6 @@
 This wiki is a collection of documents and resources describing the NetCDF file specification, data provider registration and data set submission processes for contributing real-time and delayed-mode glider data sets to the U.S. IOOS <b>N</b>ational <b>G</b>lider <b>D</b>ata <b>A</b>ssembly <b>C</b>enter (__NGDAC__).
 
-#Contents#
+# Contents
 
 + [Introduction](#introduction)
 + [Glider Background and Sampling Terminology](https://github.com/kerfoot/ioosngdac/wiki/Glider-Background-and-Sampling-Terminology)
@@ -10,7 +10,7 @@ This wiki is a collection of documents and resources describing the NetCDF file 
 + [NGDAC NetCDF File Submission Process](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process)
 + [Backup and Recovery] (https://github.com/ioos/ioosngdac/wiki/Data-Backup-Recovery)
 
-##Introduction##
+## Introduction
 
 The goals of the <b>U.S. IOOS National Glider Data Assembly Center</b>:
 
