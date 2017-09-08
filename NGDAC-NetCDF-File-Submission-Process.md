@@ -27,7 +27,7 @@ You must register as a data provider and receive a user account in order to cont
  
 and all user account requests should be emailed to:
 
-    ioos.glider.data@noaa.gov
+    glider.dac.support@noaa.gov
 
 <b>New user accounts are typically created the same day they are received</b>.
 
