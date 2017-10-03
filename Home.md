@@ -8,7 +8,7 @@ This wiki is a collection of documents and resources describing the NetCDF file 
 + [Links for Data Providers](https://github.com/ioos/ioosngdac/wiki/Links-for-Data-Providers)
 + [NGDAC Architecture](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-Architecture)
 + [NGDAC NetCDF File Submission Process](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process)
-+ [Backup and Recovery] (https://github.com/ioos/ioosngdac/wiki/Data-Backup-Recovery)
++ [Backup and Recovery](https://github.com/ioos/ioosngdac/wiki/Data-Backup-Recovery)
 
 ## Introduction
 
