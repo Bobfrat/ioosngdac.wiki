@@ -2,13 +2,13 @@
 
 The following is a list of links for data providers and web applications developers that provide the means to create new deployments, upload conforming [DAC NetCDF files](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Format-Version-2), view data set status and programmatically interface with the DAC via a RESTful API.
 
-#Contents#
+# Contents
 
 - [Utilities and Resources for Data Providers](#utilities-and-resources-for-data-providers)
 - [Links](#links)
 - [Interacting with the DAC](#link-use-and-descriptions)
 
-##Utilities and Resources for Data Providers##
+## Utilities and Resources for Data Providers
 The following is a list of useful scripts and utilities for registered and prospective data providers
 
 - [Simple DAC NetCDF File Validator](https://github.com/kerfoot/nc-validate)
@@ -18,7 +18,7 @@ The following is a list of useful scripts and utilities for registered and prosp
     + [Readonly](http://search.cpan.org/~roode/Readonly-1.03/Readonly.pm)
     + [Net::FTP](http://search.cpan.org/~shay/libnet-1.25/Net/FTP.pm)
 
-##Links##
+## Links
 The following is a list of links that will take you directly to the specified resource.
 
 - __Deployment Registration__: http://data.ioos.us/gliders/providers
@@ -30,7 +30,7 @@ The following is a list of links that will take you directly to the specified re
 - __IOOS Gliders and the DAC__: http://catalog.ioos.us/gliders
 - __IOOS Catalog Map__: http://catalog.ioos.us/map/Glider_DAC
 
-##Link Use and Descriptions##
+## Link Use and Descriptions
 - [Deployment Registration](#deployment-registration)
 - [NetCDF FTP server](#netcdf-ftp-server)
 - [Data Set Status](#data-set-status)
@@ -40,16 +40,16 @@ The following is a list of links that will take you directly to the specified re
 - [IOOS Gliders and the DAC](#ioos-gliders-and-the-dac)
 - [IOOS Catalog Map](#ioos-catalog-map)
 
-###Deployment Registration###
+### Deployment Registration
 
-###NetCDF-ftp-server###
+### NetCDF-ftp-server
 
-###Data Set Status###
+### Data Set Status
 
-###ERDDAP Data Set Access###
+### ERDDAP Data Set Access
 
-###THREDDS Data Set Access###
+### THREDDS Data Set Access
 
-###IOOS Gliders and the DAC###
+### IOOS Gliders and the DAC
 
-###IOOS Catalog Map###
+### IOOS Catalog Map
