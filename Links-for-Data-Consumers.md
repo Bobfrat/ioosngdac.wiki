@@ -2,7 +2,7 @@
 
 The following is a list of links for data consumers and web applications developers that provide access to the submitted datasets, view data set status and programmatically interface with the DAC via a RESTful API.
 
-#Contents#
+# Contents
 
 - [Links](#data-access-links)
 - [Dataset Availability](#availability)
@@ -10,27 +10,27 @@ The following is a list of links for data consumers and web applications develop
 - [IOOS Resources](#ioos-resources)
 - [Interacting with the DAC](#discussion-and-examples)
 
-##Data Access Links##
+## Data Access Links
 Access to the datasets submitted to the DAC is provided via [ERDDAP](http://coastwatch.pfeg.noaa.gov/erddap/information.html) and [THREDDS](http://www.unidata.ucar.edu/software/thredds/current/tds/).  The access points are:
 
 - __ERDDAP Data Set Access__: http://data.ioos.us/gliders/erddap/tabledap/index.html
 - __THREDDS Data Set Access__: http://data.ioos.us/gliders/thredds/catalog.html
 
-##Dataset Availability##
+## Dataset Availability
 
-- __Data Set Status__: http://data.ioos.us/status
+- __Data Set Status__: https://gliders.ioos.us/status
 
-##APIs##
+## APIs
 
-- __DAC RESTful API__: http://data.ioos.us/providers/api/deployment
+- __DAC RESTful API__: https://data.ioos.us/gliders/providers/api/deployment
 
-##IOOS Resources##
+## IOOS Resources
 
 The following is a list of links to [U.S. IOOS]() projects related to the <b>DAC</b>:
 
-- __IOOS Gliders and the DAC__: http://catalog.ioos.us/gliders
-- __IOOS Catalog Map__: http://catalog.ioos.us/map/Glider_DAC
+- __IOOS Gliders and the DAC__: https://gliders.ioos.us/data
+- __IOOS Catalog Map__: https://gliders.ioos.us/map
 
-##Discussion and Examples##
+## Discussion and Examples
 
 Coming soon...
