@@ -29,6 +29,8 @@
     - [profile_lat_qc](#profile_lat_qc)
     - [profile_lon](#profile_lon)
     - [profile_lon_qc](#profile_lon_qc)
+    - [salinity](#salinity)
+    - [salinity_qc](#salinity_qc)
     - [time_uv](#time_uv)
     - [time_uv_qc](#time_uv_qc)
     - [lat_uv](#lat_uv)
