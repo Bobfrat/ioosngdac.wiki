@@ -260,13 +260,15 @@ Backward URL of institution.
 <dd>
 Glider type.
 </dd>
+Current accepted types are:
 <dd>
-<b>Example</b>: "Seaglider"
+<b>"Seaglider"</b>
 <br />
-<b>Example</b>: "Spray Glider"
+<b>"Spray Glider"</b>
 <br />
-<b>Example</b>: "Slocum Glider"
+<b>"Slocum Glider"</b>
 </dd>
+No other values will be accepted for this attribute.
 
 <dt><b>processing_level</b>:</dt>
 <dd>
