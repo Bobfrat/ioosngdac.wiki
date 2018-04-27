@@ -264,9 +264,9 @@ Current accepted types are:
 <dd>
 <b>"Seaglider"</b>
 <br />
-<b>"Spray Glider"</b>
+<b>"Spray"</b>
 <br />
-<b>"Slocum Glider"</b>
+<b>"Slocum"</b>
 </dd>
 No other values will be accepted for this attribute.
 
