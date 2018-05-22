@@ -31,7 +31,7 @@ The following is a list of links that will take you directly to the specified re
 - __IOOS Catalog Map__: https://gliders.ioos.us/map/
 
 ## Link Use and Descriptions
-- [Deployment Registration](#deployment-registration)
+- [Deployment Registration](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process#data-provider-registration)
 - [NetCDF FTP server](#netcdf-ftp-server)
 - [Data Set Status](#data-set-status)
 - [DAC RESTful API](#dac-restful-api)
@@ -39,8 +39,6 @@ The following is a list of links that will take you directly to the specified re
 - [THREDDS Data Set Access](#thredds-data-set-access)
 - [IOOS Gliders and the DAC](#ioos-gliders-and-the-dac)
 - [IOOS Catalog Map](#ioos-catalog-map)
-
-### Deployment Registration
 
 ### NetCDF-ftp-server
 
