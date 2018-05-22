@@ -32,22 +32,9 @@ The following is a list of links that will take you directly to the specified re
 
 ## Link Use and Descriptions
 - [Deployment Registration](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process#data-provider-registration)
-- [NetCDF FTP server](#netcdf-ftp-server)
-- [Data Set Status](#data-set-status)
+- [NetCDF FTP server](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process#submission-of-netcdf-files)
+- [Data Set Status](https://github.com/ioos/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process#dataset-status)
 - [DAC RESTful API](#dac-restful-api)
-- [ERDDAP Data Set Access](#erddap-data-set-access)
-- [THREDDS Data Set Access](#thredds-data-set-access)
-- [IOOS Gliders and the DAC](#ioos-gliders-and-the-dac)
-- [IOOS Catalog Map](#ioos-catalog-map)
-
-### NetCDF-ftp-server
-
-### Data Set Status
-
-### ERDDAP Data Set Access
-
-### THREDDS Data Set Access
-
-### IOOS Gliders and the DAC
-
-### IOOS Catalog Map
+- [ERDDAP Data Set Access](https://data.ioos.us/gliders/erddap/tabledap/index.html?page=1&itemsPerPage=1000)
+- [THREDDS Data Set Access](https://data.ioos.us/gliders/thredds/catalog/deployments/catalog.html)
+- [IOOS Catalog Map](https://gliders.ioos.us/map/)
