@@ -41,7 +41,7 @@ The next step is to register the deployment with the <b>NGDAC</b>.
 
 In order for the datasets to be released to the [Global Telecommunication System](http://www.wmo.int/pages/prog/www/TEM/index_en.html), the glider must be assigned a <b>WMO ID</b>.  All <b>WMO ID</b> requests should be sent to:
 
-    ioos.glider.data@noaa.gov
+    glider.dac.support@noaa.gov
 
 The following information must be provided for each request:
 + Data provider
