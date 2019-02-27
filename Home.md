@@ -26,5 +26,5 @@ Transmission of the data sets via the [Global Telecommunication System](http://w
 
 Please read the documentation <b>thoroughly</b> before beginning the data submission process.  Additional questions and information requests should be directed to:
 
-    ioos.glider.data@noaa.gov
+    glider.dac.support@noaa.gov
 
