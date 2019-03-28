@@ -238,11 +238,12 @@ A URL for the publisher of the data.
 Country of the person or organization that distributes the data.
 </dd>
 
+</dl>
 
 
+### Description & Examples of Recommended Global Attributes
 
-
-
+<dl>
 <dt><b>contributor_name</b>:</dt>
 <dd>
 A comma separated list of contributors to this data set.
@@ -378,12 +379,6 @@ The input data sources regardless of the method of production method used.
 <b>Example</b>: "Observational data from a profiling glider."
 </dd>
 
-</dl>
-
-
-### Description & Examples of Recommended Global Attributes
-
-<dl>
 <dt><b>acknowledgement</b>:</dt>
 <dd>
 String used to properly acknowledge use of the data.
