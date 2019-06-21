@@ -46,7 +46,7 @@
 
 ## Introduction
 
-This page provides and in-depth description of the NetCDF file format specification (__IOOS_Glider_NetCDF_v2.0.nc__) used by the __U.S. IOOS National Glider Data Assembly Center__ to archive and distribute real-time and delayed-mode glider data sets.  A thorough reading is __strongly__ recommended prior to beginning the [submission](https://github.com/kerfoot/ioosngdac/wiki/NGDAC-NetCDF-File-Submission-Process) process.  <b>Examples</b> of the file specification are available as <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/kerfoot/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
+This page provides an in-depth description of the NetCDF file format specification (__IOOS_Glider_NetCDF_v2.0.nc__) used by the __U.S. IOOS National Glider Data Assembly Center__ to archive and distribute real-time and delayed-mode glider data sets.  A thorough reading is __strongly__ recommended prior to beginning the [submission](https://ioos.github.io/ioosngdac/ngdac-netcdf-file-submission-process.html) process.  <b>Examples</b> of the file specification are available as <a target="_blank" href="https://github.com/ioos/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/ioos/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/ioos/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/ioos/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
 
 The NetCDF file specification detailed below serves 2 primary purposes:
 + Provide a complete metadata record for all glider data submitted to the __NGDAC__ that can be harvested and stored by existing catalogs and registries. 
@@ -78,26 +78,25 @@ Ideally, the <strong>glider_yyyymmddTHHMMSS_rt.nc</strong> files will be provide
 ## Global Attributes
 
 The following is the list of required global attributes that must be included in each NetCDF file submitted to the __NGDAC__.  This list was created from a variety of sources with the goal of providing a complete metadata record of the data set.  More information on these sources can be found at the following locations:
-* <strong>CF1.6</strong> Section 2.6 of the current (v1.6) Climate and Forecast [conventions](http://cf-pcmdi.llnl.gov/documents/cf-conventions/1.6/cf-conventions.html#description-of-file-contents)
+* <strong>CF</strong> Section 2.6 of the Climate and Forecast [conventions](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/cf-conventions.html#_attributes)
 * <strong>ACDD</strong> Attribute Conventions for Dataset Discovery [Home page](http://wiki.esipfed.org/index.php?title=Category:Attribute_Conventions_Dataset_Discovery) and [Current Standard](http://wiki.esipfed.org/index.php/Attribute_Convention_for_Data_Discovery_%28ACDD%29) 
-* <strong>NODC</strong> Guidance from NOAA's National Oceanographic Data Center on netCDF templates to promote good stewardship and archiving.  [NODC Templates](http://www.nodc.noaa.gov/data/formats/netcdf/) and [global attribute suggestions](http://www.nodc.noaa.gov/data/formats/netcdf/#guidancetable).
+* <strong>NCEI</strong> Guidance from NOAA's National Centers for Environmental Information on netCDF templates to promote good stewardship and archiving.  [NCEI Templates](https://www.nodc.noaa.gov/data/formats/netcdf/v2.0/).
 * <strong>IMOS/ANFOG</strong> IMOS Data Management manual version [3.1](http://imos.org.au/fileadmin/user_upload/shared/ANFOG/ANFOG_data_management3_1.pdf)
-* <strong>IOOS</strong> Internal discussion within the IOOS Glider Data Team.
+* <strong>IOOS</strong> IOOS Metadata Profile [v1.2](https://ioos.github.io/ioos-metadata/ioos-metadata-profile-v1-2.html)
 
 ### Caveats
 
 There are a few __important__ points to mention with regards to global attributes:
 
-1. All attributes listed below are __REQUIRED__ and should have meaningful values assigned to them.  In the event that a meaningful value cannot be assigned, set the value to a single whitespace character enclosed in double quotes.  For example, if the data set has not been modified, you should set the __date_modified__ attribute value to __" "__.
+1. All attributes listed below should have meaningful values assigned to them.  In the event that a meaningful value cannot be assigned, set the value to a single whitespace character enclosed in double quotes.  For example, if the data set has not been modified, you should set the __date_modified__ attribute value to __" "__.
 2. For attributes with timestamp values (i.e.: __date_created__, __date_modified__, __date_issued__), use the <a href="http://en.wikipedia.org/wiki/ISO_8601#General_principles">ISO 8601:2004 'extended' format</a>.  This format has the general form: __YYYY-MM-DDThh:mm:ssZ__.
 3. All global attributes must be string attributes.  
 4. You may or may not notice the absence of a number of global attributes, particularly related to temporal and spatial extent (i.e.: __geospatial_lat_min__, __geospatial_vertical_min__, __time_coverage_start__, etc.), from this list.  The __NGDAC__ will add these global attributes and assign appropriate values to them prior to making the aggregated data sets available to the public.
 5. The name and a description of each attribute are listed below.  An example is given where the selection of an appropriate value may be unclear.  Please use the specified __Value__ listed under the attribute name for the following attributes: __Conventions__, __Metadata_Conventions__, __format_version__, __standard_name_vocabulary__.
 
-### Description & Examples of Required Global Attributes
 
+### Description & Examples of __REQUIRED__ Global Attributes
 <dl>
-
 <dt><b>title</b>:</dt>
 <dd>
 We recommend using the <b>trajectory</b> variable string name, which must have the following format:
@@ -120,7 +119,7 @@ Provide a useful summary or abstract for the data in the file.  This summary is 
 <dd>
 Regardless of the summary added by the data provider, the following summary is added to this attribute prior to archiving by NCEI:
 <p>
-<b>Addendum:</b> The Integrated Ocean Observing System's National Glider Data Assembly Center receives sets of individual NetCDF     files comprising an individual glider deployment from data operators and providers around the world. These files are checked for compliance and then aggregated into a single data set representing the entire deployment and made available via ERRDAP and THREDDS end points, making the data sets available to the public. Currently, the data sets provide measurements of physical oceanographic properties (temperature, salinity, conductivity and density). Future plans, currently under development, include providing access to biological and chemical properties. Once the deployment has been completed, as specified by the glider operator or data provider, the data set is marked for archiving, at which point it is added to the National Centers for Environmental Information (NCEI, formerly NODC) data archive to create a permanent archive of the data set.
+<b>Addendum:</b> The Integrated Ocean Observing System's National Glider Data Assembly Center receives sets of individual NetCDF files comprising an individual glider deployment from data operators and providers around the world. These files are checked for compliance and then aggregated into a single data set representing the entire deployment and made available via ERRDAP and THREDDS end points, making the data sets available to the public. Currently, the data sets provide measurements of physical oceanographic properties (temperature, salinity, conductivity and density). Future plans, currently under development, include providing access to biological and chemical properties. Once the deployment has been completed, as specified by the glider operator or data provider, the data set is marked for archiving, at which point it is added to the National Centers for Environmental Information (NCEI, formerly NODC) data archive to create a permanent archive of the data set.
 </p>
 </dd>
 
@@ -146,7 +145,7 @@ Note this was previously known as <b>wmo_id</b>. String specifying the <a href="
 
 <dt><b>Conventions</b>:</dt>
 <dd>
-Unidata NetCDF group's <a href="https://geo-ide.noaa.gov/wiki/index.php?title=NetCDF_Attribute_Convention_for_Dataset_Discovery">Attribute Conventions for Dataset Discovery</a>.  These conventions identify and define a list of NetCDF global attributes recommended for describing a NetCDF dataset to discovery systems such as Digital Libraries. Software tools will use these attributes for extracting metadata from datasets, and exporting to Dublin Core, DIF, ADN, FGDC, ISO 19115 etc. metadata formats.
+Unidata NetCDF group's <a href="http://wiki.esipfed.org/index.php?title=Category:Attribute_Conventions_Dataset_Discovery">Attribute Conventions for Dataset Discovery</a>.  These conventions identify and define a list of NetCDF global attributes recommended for describing a NetCDF dataset to discovery systems such as Digital Libraries. Software tools will use these attributes for extracting metadata from datasets, and exporting to Dublin Core, DIF, ADN, FGDC, ISO 19115 etc. metadata formats.
 </dd>
 <dd>
 <b>Value</b>: "CF-1.6, ACDD-1.3"
@@ -165,7 +164,7 @@ A comma separated list of keywords coming from the <b>keywords_vocabulary</b>.
 Version of CF standard names used for variables.  <a href="http://cfconventions.org/standard-names.html">Current standard name table</a> 
 </dd>
 <dd>
-CF Standard Name Table v27
+CF Standard Name Table v67
 </dd>
 
 <dt><b>naming_authority</b>:</dt>
@@ -241,7 +240,7 @@ Country of the person or organization that distributes the data.
 </dl>
 
 
-### Description & Examples of Recommended Global Attributes
+### Description & Examples of __RECOMMENDED__ Global Attributes
 
 <dl>
 <dt><b>contributor_name</b>:</dt>
@@ -258,6 +257,30 @@ A comma separated list of the roles of those specified using the <b>contributor_
 </dd>
 <dd>
 <b>Example</b>: "Principal Investigator, Principal Investigator, Data Manager"
+</dd>
+
+<dt><b>contributor_email</b></dt>
+<dd>
+A comma separated list of the emails of those specified using the <b>contributor_name</b> attribute.
+</dd>
+<dd>
+<b>Example</b>: "Jerry.Garcia@gratefuldead.com, Bob.Weir@gratefuldead.com, Bill.Graham@gratefuldead.com"
+</dd>
+
+<dt><b>contributor_role_vocabulary</b></dt>
+<dd>
+The URL of the controlled vocabulary used for the contributor_role attribute. The default is “http://vocab.nerc.ac.uk/collection/G04/current/”
+</dd>
+<dd>
+<b>Example</b>: "http://vocab.nerc.ac.uk/collection/G04/current/"
+</dd>
+
+<dt><b>contributor_url</b></dt>
+<dd>
+The URL of the individuals or institutions that contributed to the creation of this data. Multiple URLs should be given in CSV format, and presented in the same order and number as the names in contributor_names.
+</dd>
+<dd>
+<b>Example</b>: "https://jerrygarcia.com/, https://bobweir.net/#!/, https://en.wikipedia.org/wiki/Bill_Graham_(promoter)"
 </dd>
 
 <dt><b>date_created</b>:</dt>
@@ -393,35 +416,8 @@ Free-form field used to provide additional information on the data set
 </dd>
 </dl>
 
-## Variables
 
-The NetCDF file specification contains 3 core variable types which relate to how the individual NetCDF files are aggregated by the __NGDAC__:
-
-+ [time-series](#time-series-variables): dimensioned along the time axis to provide access to the data as time-series.
-+ [profile](#dimensionless-profile-variables): dimensionless variables that provide access to data on a profile-by-profile basis
-+ [container](#dimensionless-container-variables): dimensionless variables used to capture meta data regarding the platform and instrumentation on board the glider.
-
-Most of the __time-series__ variables and many of the __profile__ variables have corresponding data quality variables, which are referenced via the __ancillary_variables__ variable attribute.  The dimensions of these variables are the same as the variables they convey quality information about.
-
-While no CF standard names exist for these flags, CF conventions allow the use of a [standard_name modifier](http://cfconventions.org/Data/cf-convetions/cf-conventions-1.7/build/cf-conventions.html#standard-name-modifiers) to be appended to the corresponding variable's standard name to create the standard name for the quality control flag.  For example, the __temperature__ variable has a corresponding data quality variable (__temperature_qc__).  The __standard_name__ attribute contains the CF standard name of the variable it references with __status_flag__ appeneded, i.e.: __temperature__ __status_flag__
-
-The following is a list and description of all variables and corresponding variable attributes that are __REQUIRED__ for the file to be accepted by the __NGDAC__.  An CDL description of each variable is located below the formal description.  Examples of the various attributes have been provided for reference, but each data provider is encouraged to modify these values if they feel it is necessary, particularly for the following attributes:
-
-+ __comment__
-+ __valid_min__
-+ __valid_max__
-+ __accuracy__
-+ __precision__
-+ __resolution__
-+ __platform:wmo_id__
-+ __platform:id__
-+ __platform:long_name__
-+ All __instrument_ctd__ attributes except __instrument_ctd:platform__
-
-
-<b>Examples</b> of the file specification are available as <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/kerfoot/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
-
-### Dimensions
+## Dimensions
 
 NetCDF files submitted by the individual glider operators contain 2 dimension variables:
 
@@ -436,6 +432,38 @@ The aggregated data sets created by the __NGDAC__ contain the following addition
 + __profile__
 + __obs__
 + __wmo_id_strlen__
+
+## Variables
+
+The NetCDF file specification contains 3 core variable types which relate to how the individual NetCDF files are aggregated by the __NGDAC__:
+
++ [time-series](#time-series-variables): dimensioned along the time axis to provide access to the data as time-series.
++ [profile](#dimensionless-profile-variables): dimensionless variables that provide access to data on a profile-by-profile basis
++ [container](#dimensionless-container-variables): dimensionless variables used to capture meta data regarding the platform and instrumentation on board the glider.
+
+Most of the __time-series__ variables and many of the __profile__ variables have corresponding data quality variables, which are referenced via the __ancillary_variables__ variable attribute.  The dimensions of these variables are the same as the variables they convey quality information about.
+
+While no CF standard names exist for these flags, CF conventions allow the use of a [standard_name modifier](http://cfconventions.org/Data/cf-convetions/cf-conventions-1.7/build/cf-conventions.html#standard-name-modifiers) to be appended to the corresponding variable's standard name to create the standard name for the quality control flag.  For example, the __temperature__ variable has a corresponding data quality variable (__temperature_qc__).  The __standard_name__ attribute contains the CF standard name of the variable it references with __status_flag__ appended, i.e.: __temperature__ __status_flag__
+
+The following is a list and description of all core variables and corresponding variable attributes.  A CDL description of each variable is located below the formal description.  Examples of the various attributes have been provided for reference, but each data provider is encouraged to modify these values if they feel it is necessary, particularly for the following attributes:
+
+that are __RECOMMENDED__ for the file to be accepted by the __NGDAC__
+
++ __comment__
++ __valid_min__
++ __valid_max__
++ __accuracy__
++ __precision__
++ __resolution__
++ __platform:wmo_id__
++ __platform:id__
++ __platform:long_name__
++ All __instrument_ctd__ attributes except __instrument_ctd:platform__
+
+Please note that while the __NGDAC__ doesn't require all of the variable attributes be present for submission it is highly ecouraged to provide as much of this metadata as possible. 
+
+
+<b>Examples</b> of the file specification are available as <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/kerfoot/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
 
 ### Trajectory Variables
 
@@ -974,7 +1002,7 @@ The following variables are dimensioned along the time axis.
 </pre></dd>
 </dl>
 
-###Dimensionless Profile Variables###
+### Dimensionless Profile Variables
 
 The following variables are dimensionless and are used by the NGDAC to provide access to individual profiles from within the aggregated data sets.  The __NGDAC__ uses these variables to create a __profile__ dimension in the aggregated data sets to provide access to the data on a profile-by-profile basis.
 
@@ -1414,7 +1442,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </pre></dd>
 </dl>
 
-###Dimensionless Container Variables###
+### Dimensionless Container Variables
 
 The following variables are dimensionless container variables used to store meta data about the glider and instrumentation.
 
