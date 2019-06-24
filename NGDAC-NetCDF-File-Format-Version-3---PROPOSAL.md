@@ -88,7 +88,8 @@ The following is the list of required global attributes that must be included in
 
 There are a few __important__ points to mention with regards to global attributes:
 
-1. All attributes listed below should have meaningful values assigned to them.  In the event that a meaningful value cannot be assigned, set the value to a single whitespace character enclosed in double quotes.  For example, if the data set has not been modified, you should set the __date_modified__ attribute value to __" "__.
+1. All attributes listed below should have meaningful, human-readable values assigned to them.  In the event that a meaningful value cannot be assigned, set the value to a single whitespace character enclosed in double quotes.  For example, if the data set has not been modified, you should set the __date_modified__ attribute value to __" "__.
+2. Files that do not at least contain the attributes listed as __REQUIRED__ will not be considered IOOS GliderDAC compliant and will be rejected
 2. For attributes with timestamp values (i.e.: __date_created__, __date_modified__, __date_issued__), use the <a href="http://en.wikipedia.org/wiki/ISO_8601#General_principles">ISO 8601:2004 'extended' format</a>.  This format has the general form: __YYYY-MM-DDThh:mm:ssZ__.
 3. All global attributes must be string attributes.  
 4. You may or may not notice the absence of a number of global attributes, particularly related to temporal and spatial extent (i.e.: __geospatial_lat_min__, __geospatial_vertical_min__, __time_coverage_start__, etc.), from this list.  The __NGDAC__ will add these global attributes and assign appropriate values to them prior to making the aggregated data sets available to the public.
@@ -424,7 +425,7 @@ NetCDF files submitted by the individual glider operators contain 2 dimension va
 + __time__: time when the individual sensor record was recorded.
 + __traj_strlen__: string specifying the trajectory name.
 
-According to [CF Conventions](http://cfconventions.org/Data/cf-convetions/cf-conventions-1.7/build/cf-conventions.html#idm43169986560), dimension variables are not allowed to have missing values (i.e.: _FillValue).
+According to [CF Conventions](http://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/cf-conventions.html#attribute-appendix), dimension variables are not allowed to have missing values (i.e.: _FillValue).
 
 The aggregated data sets created by the __NGDAC__ contain the following additional dimensions to increase the data access methods and are __NOT__ included in the individual profile NetCDF files submitted by the glider operators:
 
@@ -441,13 +442,13 @@ The NetCDF file specification contains 3 core variable types which relate to how
 + [profile](#dimensionless-profile-variables): dimensionless variables that provide access to data on a profile-by-profile basis
 + [container](#dimensionless-container-variables): dimensionless variables used to capture meta data regarding the platform and instrumentation on board the glider.
 
+Please note that in addition to these core required variables, the GliderDAC will accept any other variable (and its ancillary variable(s)) that has a valid CF Standard Name in the standard_name attribute.
+
 Most of the __time-series__ variables and many of the __profile__ variables have corresponding data quality variables, which are referenced via the __ancillary_variables__ variable attribute.  The dimensions of these variables are the same as the variables they convey quality information about.
 
 While no CF standard names exist for these flags, CF conventions allow the use of a [standard_name modifier](http://cfconventions.org/Data/cf-convetions/cf-conventions-1.7/build/cf-conventions.html#standard-name-modifiers) to be appended to the corresponding variable's standard name to create the standard name for the quality control flag.  For example, the __temperature__ variable has a corresponding data quality variable (__temperature_qc__).  The __standard_name__ attribute contains the CF standard name of the variable it references with __status_flag__ appended, i.e.: __temperature__ __status_flag__
 
 The following is a list and description of all core variables and corresponding variable attributes.  A CDL description of each variable is located below the formal description.  Examples of the various attributes have been provided for reference, but each data provider is encouraged to modify these values if they feel it is necessary, particularly for the following attributes:
-
-that are __RECOMMENDED__ for the file to be accepted by the __NGDAC__
 
 + __comment__
 + __valid_min__
@@ -457,11 +458,11 @@ that are __RECOMMENDED__ for the file to be accepted by the __NGDAC__
 + __resolution__
 + __platform:wmo_id__
 + __platform:id__
-+ __platform:long_name__
++ __platform:<b>long_name__</b>
 + All __instrument_ctd__ attributes except __instrument_ctd:platform__
 
-Please note that while the __NGDAC__ doesn't require all of the variable attributes be present for submission it is highly ecouraged to provide as much of this metadata as possible. 
 
+Please note that while the __NGDAC__ doesn't require all of the variable attributes be present for submission it is highly ecouraged to provide as much of this metadata as possible.  Required attributes are displayed in **bold** in the CDL examples below.
 
 <b>Examples</b> of the file specification are available as <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.nc">NetCDF</a>, <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.cdl">CDL</a> and <a target="_blank" href="https://github.com/kerfoot/ioosngdac/blob/master/nc/template/IOOS_Glider_NetCDF_v2.0.ncml">ncml</a> are available <a href="https://github.com/kerfoot/ioosngdac/tree/master/nc/template" target="_blank">here</a>.
 
@@ -481,12 +482,12 @@ The __trajectory__ variable stores a character array that identifies the deploym
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     char trajectory(traj_strlen) ;
-        trajectory:cf_role = "trajectory_id" ;
+        trajectory:<b>long_name</b> = "Trajectory/Deployment Name" ;
+        trajectory:<b>cf_role</b> = "trajectory_id" ;
         trajectory:comment = "A trajectory is a single deployment of a glider and may span multiple data files." ;
-        trajectory:long_name = "Trajectory/Deployment Name" ;
 </pre></dd>
 </dl>
 
@@ -508,15 +509,15 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double time(time) ;
+        time:<b>long_name</b> = "Time" ;
+        time:<b>standard_name</b> = "time" ;
+        time:<b>units</b> = "seconds since 1970-01-01T00:00:00Z" ;
         time:ancillary_variables = "time_qc" ;
         time:calendar = "gregorian" ;
-        time:long_name = "Time" ;
         time:observation_type = "measured" ;
-        time:standard_name = "time" ;
-        time:units = "seconds since 1970-01-01T00:00:00Z" ;
 </pre></dd>
 </dl>
 
@@ -533,14 +534,14 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte time_qc(time) ;
-        time_qc:_FillValue = -127b ;
-        time_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        time_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        time_qc:long_name = "time Quality Flag" ;
-        time_qc:standard_name = "time status_flag" ;
+        time_qc:<b>_FillValue</b> = -127b ;
+        time_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        time_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        time_qc:<b>long_name</b> = "time Quality Flag" ;
+        time_qc:<b>standard_name</b> = "time status_flag" ;
         time_qc:valid_max = 9b ;
         time_qc:valid_min = 0b ;
 
@@ -560,19 +561,19 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double lat(time) ;
-        lat:_FillValue = -999. ;
+        lat:<b>_FillValue</b> = -999. ;
+        lat:<b>long_name</b> = "Latitude" ;
+        lat:<b>standard_name</b> = "latitude" ;
+        lat:<b>units</b> = "degrees_north" ;
         lat:ancillary_variables = "lat_qc" ;
         lat:comment = "Values may be interpolated between measured GPS fixes" ;
         lat:coordinate_reference_frame = "urn:ogc:crs:EPSG::4326" ;
-        lat:long_name = "Latitude" ;
         lat:observation_type = "measured" ;
         lat:platform = "platform" ;
         lat:reference = "WGS84" ;
-        lat:standard_name = "latitude" ;
-        lat:units = "degrees_north" ;
         lat:valid_max = 90. ;
         lat:valid_min = -90. ;
 </pre></dd>
@@ -591,14 +592,14 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte latitude_qc(time) ;
-        lat_qc:_FillValue = -127b ;
-        lat_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        lat_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        lat_qc:long_name = "latitude Quality Flag" ;
-        lat_qc:standard_name = "latitude status_flag" ;
+        lat_qc:<b>_FillValue</b> = -127b ;
+        lat_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        lat_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        lat_qc:<b>long_name</b> = "latitude Quality Flag" ;
+        lat_qc:<b>standard_name</b> = "latitude status_flag" ;
         lat_qc:valid_max = 9b ;
         lat_qc:valid_min = 0b ;
 </pre></dd>
@@ -616,19 +617,19 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double lon(time) ;
-        lon:_FillValue = -999. ;
+        lon:<b>_FillValue</b> = -999. ;
+        lon:<b>long_name</b> = "Longitude" ;
+        lon:<b>standard_name</b> = "longitude" ;
+        lon:<b>units</b> = "degrees_east" ;
         lon:ancillary_variables = "lon_qc" ;
         lon:comment = "Values may be interpolated between measured GPS fixes" ;
         lon:coordinate_reference_frame = "urn:ogc:crs:EPSG::4326" ;
-        lon:long_name = "Longitude" ;
         lon:observation_type = "measured" ;
         lon:platform = "platform" ;
         lon:reference = "WGS84" ;
-        lon:standard_name = "longitude" ;
-        lon:units = "degrees_east" ;
         lon:valid_max = 180. ;
         lon:valid_min = -180. ;
 </pre></dd>
@@ -646,14 +647,14 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte lon_qc(time) ;
-        lon_qc:_FillValue = -127b ;
-        lon_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        lon_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        lon_qc:long_name = "longitude Quality Flag" ;
-        lon_qc:standard_name = "longitude status_flag" ;
+        lon_qc:<b>_FillValue</b> = -127b ;
+        lon_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        lon_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        lon_qc:<b>long_name</b> = "longitude Quality Flag" ;
+        lon_qc:<b>standard_name</b> = "longitude status_flag" ;
         lon_qc:valid_max = 9b ;
         lon_qc:valid_min = 0b ;
 </pre></dd>
@@ -671,23 +672,23 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double pressure(time) ;
-        pressure:_FillValue = -999. ;
+        pressure:<b>_FillValue</b> = -999. ;
+        pressure:<b>long_name</b> = "Pressure" ;
+        pressure:<b>standard_name</b> = "sea_water_pressure" ;
+        pressure:<b>units</b> = "dbar" ;
+        pressure:positive = "down" ;
         pressure:accuracy = " " ;
         pressure:ancillary_variables = "pressure_qc" ;
         pressure:comment = " " ;
         pressure:instrument = "instrument_ctd" ;
-        pressure:long_name = "Pressure" ;
         pressure:observation_type = "measured" ;
         pressure:platform = "platform" ;
-        pressure:positive = "down" ;
         pressure:precision = " " ;
         pressure:reference_datum = "sea-surface" ;
         pressure:resolution = " " ;
-        pressure:standard_name = "sea_water_pressure" ;
-        pressure:units = "dbar" ;
         pressure:valid_max = 2000 ;
         pressure:valid_min = 0 ;
 </pre></dd>
@@ -706,14 +707,14 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte pressure_qc(time) ;
-        pressure_qc:_FillValue = -127b ;
-        pressure_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        pressure_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        pressure_qc:long_name = "pressure Quality Flag" ;
-        pressure_qc:standard_name = "sea_water_pressure status_flag" ;
+        pressure_qc:<b>_FillValue</b> = -127b ;
+        pressure_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        pressure_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        pressure_qc:<b>long_name</b> = "pressure Quality Flag" ;
+        pressure_qc:<b>standard_name</b> = "sea_water_pressure status_flag" ;
         pressure_qc:valid_max = 9b ;
         pressure_qc:valid_min = 0b ;
 </pre></dd>
@@ -731,23 +732,23 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double depth(time) ;
-        depth:_FillValue = -999. ;
+        depth:<b>_FillValue</b> = -999. ;
+        depth:<b>long_name</b> = "Depth" ;
+        depth:<b>standard_name</b> = "depth" ;
+        depth:<b>units</b> = "m" ;
+        depth:positive = "down" ;
         depth:accuracy = " " ;
         depth:ancillary_variables = "depth_qc" ;
         depth:comment = " " ;
         depth:instrument = "instrument_ctd" ;
-        depth:long_name = "Depth" ;
         depth:observation_type = "calculated" ;
         depth:platform = "platform" ;
-        depth:positive = "down" ;
         depth:precision = " " ;
         depth:reference_datum = "sea-surface" ;
         depth:resolution = " " ;
-        depth:standard_name = "depth" ;
-        depth:units = "m" ;
         depth:valid_max = 2000 ;
         depth:valid_min = 0 ;
 </pre></dd>
@@ -765,14 +766,14 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte depth_qc(time) ;
-        depth_qc:_FillValue = -127b ;
-        depth_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        depth_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        depth_qc:long_name = "depth Quality Flag" ;
-        depth_qc:standard_name = "depth status_flag" ;
+        depth_qc:<b>_FillValue</b> = -127b ;
+        depth_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        depth_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        depth_qc:<b>long_name</b> = "depth Quality Flag" ;
+        depth_qc:<b>standard_name</b> = "depth status_flag" ;
         depth_qc:valid_max = 9b ;
         depth_qc:valid_min = 0b ;
 </pre></dd>
@@ -790,20 +791,20 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double temperature(time) ;
-        temperature:_FillValue = -999. ;
+        temperature:<b>_FillValue</b> = -999. ;
+        temperature:<b>long_name</b> = "Temperature" ;
+        temperature:<b>standard_name</b> = "sea_water_temperature" ;
+        temperature:<b>units</b> = "Celsius" ;
         temperature:accuracy = " " ;
         temperature:ancillary_variables = "temperature_qc" ;
         temperature:instrument = "instrument_ctd" ;
-        temperature:long_name = "Temperature" ;
         temperature:observation_type = "measured" ;
         temperature:platform = "platform" ;
         temperature:precision = " " ;
         temperature:resolution = " " ;
-        temperature:standard_name = "sea_water_temperature" ;
-        temperature:units = "Celsius" ;
         temperature:valid_max = 40. ;
         temperature:valid_min = -5. ;
 </pre></dd>
@@ -821,14 +822,14 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte temperature_qc(time) ;
-        temperature_qc:_FillValue = -127b ;
-        temperature_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        temperature_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        temperature_qc:long_name = "temperature Quality Flag" ;
-        temperature_qc:standard_name = "sea_water_temperature status_flag" ;
+        temperature_qc:<b>_FillValue</b> = -127b ;
+        temperature_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        temperature_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        temperature_qc:<b>long_name</b> = "temperature Quality Flag" ;
+        temperature_qc:<b>standard_name</b> = "sea_water_temperature status_flag" ;
         temperature_qc:valid_max = 9b ;
         temperature_qc:valid_min = 0b ;
 </pre></dd>
@@ -846,20 +847,20 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double conductivity(time) ;
-        conductivity:_FillValue = -999. ;
+        conductivity:<b>_FillValue</b> = -999. ;
+        conductivity:<b>long_name</b> = "Conductivity" ;
+        conductivity:<b>standard_name</b> = "sea_water_electrical_conductivity" ;
+        conductivity:<b>units</b> = "S m-1" ;
         conductivity:accuracy = " " ;
         conductivity:ancillary_variables = "conductivity_qc" ;
         conductivity:instrument = "instrument_ctd" ;
-        conductivity:long_name = "Conductivity" ;
         conductivity:observation_type = "measured" ;
         conductivity:platform = "platform" ;
         conductivity:precision = " " ;
         conductivity:resolution = " " ;
-        conductivity:standard_name = "sea_water_electrical_conductivity" ;
-        conductivity:units = "S m-1" ;
         conductivity:valid_max = 10. ;
         conductivity:valid_min = 0. ;
 </pre></dd>
@@ -877,14 +878,14 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte conductivity_qc(time) ;
-        conductivity_qc:_FillValue = -127b ;
-        conductivity_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        conductivity_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        conductivity_qc:long_name = "conductivity Quality Flag" ;
-        conductivity_qc:standard_name = "sea_water_electrical_conductivity status_flag" ;
+        conductivity_qc:<b>_FillValue</b> = -127b ;
+        conductivity_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        conductivity_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        conductivity_qc:<b>long_name</b> = "conductivity Quality Flag" ;
+        conductivity_qc:<b>standard_name</b> = "sea_water_electrical_conductivity status_flag" ;
         conductivity_qc:valid_max = 9b ;
         conductivity_qc:valid_min = 0b ;
 </pre></dd>
@@ -902,20 +903,20 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double salinity(time) ;
-        salinity:_FillValue = -999. ;
+        salinity:<b>_FillValue</b> = -999. ;
+        salinity:<b>long_name</b> = "Salinity" ;
+        salinity:<b>standard_name</b> = "sea_water_practical_salinity" ;
+        salinity:<b>units</b> = "1" ;
         salinity:accuracy = " " ;
         salinity:ancillary_variables = "salinity_qc" ;
         salinity:instrument = "instrument_ctd" ;
-        salinity:long_name = "Salinity" ;
         salinity:observation_type = "calculated" ;
         salinity:platform = "platform" ;
         salinity:precision = " " ;
         salinity:resolution = " " ;
-        salinity:standard_name = "sea_water_practical_salinity" ;
-        salinity:units = "1" ;
         salinity:valid_max = 40. ;
         salinity:valid_min = 0. ;
 </pre></dd>
@@ -933,14 +934,14 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte salinity_qc(time) ;
-        salinity_qc:_FillValue = -127b ;
-        salinity_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        salinity_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        salinity_qc:long_name = "salinity Quality Flag" ;
-        salinity_qc:standard_name = "sea_water_salinity status_flag" ;
+        salinity_qc:<b>_FillValue</b> = -127b ;
+        salinity_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        salinity_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        salinity_qc:<b>long_name</b> = "salinity Quality Flag" ;
+        salinity_qc:<b>standard_name</b> = "sea_water_salinity status_flag" ;
         salinity_qc:valid_max = 9b ;
         salinity_qc:valid_min = 0b ;
 </pre></dd>
@@ -958,20 +959,20 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double density(time) ;
-        density:_FillValue = -999. ;
+        density:<b>_FillValue</b> = -999. ;
+        density:<b>long_name</b> = "Density" ;
+        density:<b>standard_name</b> = "sea_water_density" ;
+        density:<b>units</b> = "kg m-3" ;
         density:accuracy = " " ;
         density:ancillary_variables = "density_qc" ;
         density:instrument = "instrument_ctd" ;
-        density:long_name = "Density" ;
         density:observation_type = "calculated" ;
         density:platform = "platform" ;
         density:precision = " " ;
         density:resolution = " " ;
-        density:standard_name = "sea_water_density" ;
-        density:units = "kg m-3" ;
         density:valid_max = 1040. ;
         density:valid_min = 1015. ;
 </pre></dd>
@@ -989,14 +990,14 @@ The following variables are dimensioned along the time axis.
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte density_qc(time) ;
-        density_qc:_FillValue = -127b ;
-        density_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        density_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        density_qc:long_name = "density Quality Flag" ;
-        density_qc:standard_name = "sea_water_density status_flag" ;
+        density_qc:<b>_FillValue</b> = -127b ;
+        density_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        density_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        density_qc:<b>long_name</b> = "density Quality Flag" ;
+        density_qc:<b>standard_name</b> = "sea_water_density status_flag" ;
         density_qc:valid_max = 9b ;
         density_qc:valid_min = 0b ;
 </pre></dd>
@@ -1018,12 +1019,12 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     int profile_id ;
-        profile_id:_FillValue = -999 ;
+        profile_id:<b>_FillValue</b> = -999 ;
+        profile_id:<b>long_name</b> = "Profile ID" ;
         profile_id:comment = "Sequential profile number within the trajectory.  This value is unique in each file that is part of a single trajectory/deployment." ;
-        profile_id:long_name = "Profile ID" ;
         profile_id:valid_max = 2147483647 ;
         profile_id:valid_min = 1 ;
 </pre></dd>
@@ -1041,17 +1042,17 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double profile_time ;
-        profile_time:_FillValue = -999. ;
-                profile_time:calendar = "gregorian" ;
+        profile_time:<b>_FillValue</b> = -999. ;
+        profile_time:<b>long_name</b> = "Profile Center Time" ;
+        profile_time:<b>standard_name</b> = "time" ;
+        profile_time:<b>units</b> = "seconds since 1970-01-01T00:00:00Z" ;
+        profile_time:calendar = "gregorian" ;
         profile_time:comment = "Timestamp corresponding to the mid-point of the profile" ;
-        profile_time:long_name = "Profile Center Time" ;
         profile_time:observation_type = "calculated" ;
         profile_time:platform = "platform" ;
-        profile_time:standard_name = "time" ;
-        profile_time:units = "seconds since 1970-01-01T00:00:00Z" ;
 </pre></dd>
 </dl>
 
@@ -1067,14 +1068,14 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte profile_time_qc ;
-        profile_time_qc:_FillValue = -127b ;
-        profile_time_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        profile_time_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        profile_time_qc:long_name = "profile_time Quality Flag" ;
-        profile_time_qc:standard_name = "time status_flag" ;
+        profile_time_qc:<b>_FillValue</b> = -127b ;
+        profile_time_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        profile_time_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        profile_time_qc:<b>long_name</b> = "profile_time Quality Flag" ;
+        profile_time_qc:<b>standard_name</b> = "time status_flag" ;
         profile_time_qc:valid_max = 9b ;
         profile_time_qc:valid_min = 0b ;
 </pre></dd>
@@ -1092,16 +1093,16 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double profile_lat ;
-        profile_lat:_FillValue = -999. ;
+        profile_lat:<b>_FillValue</b> = -999. ;
+        profile_lat:<b>long_name</b> = "Profile Center Latitude" ;
+        profile_lat:<b>standard_name</b> = "latitude" ;
+        profile_lat:<b>units</b> = "degrees_north" ;
         profile_lat:comment = "Value is interpolated to provide an estimate of the latitude at the mid-point of the profile" ;
-        profile_lat:long_name = "Profile Center Latitude" ;
         profile_lat:observation_type = "calculated" ;
         profile_lat:platform = "platform" ;
-        profile_lat:standard_name = "latitude" ;
-        profile_lat:units = "degrees_north" ;
         profile_lat:valid_max = 90. ;
         profile_lat:valid_min = -90. ;
 </pre></dd>
@@ -1119,14 +1120,14 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte profile_lat_qc ;
-        profile_lat_qc:_FillValue = -127b ;
-        profile_lat_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        profile_lat_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        profile_lat_qc:long_name = "profile_lat Quality Flag" ;
-        profile_lat_qc:standard_name = "latitude status_flag" ;
+        profile_lat_qc:<b>_FillValue</b> = -127b ;
+        profile_lat_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        profile_lat_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        profile_lat_qc:<b>long_name</b> = "profile_lat Quality Flag" ;
+        profile_lat_qc:<b>standard_name</b> = "latitude status_flag" ;
         profile_lat_qc:valid_max = 9b ;
         profile_lat_qc:valid_min = 0b ;
 </pre></dd>
@@ -1144,16 +1145,16 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double profile_lon ;
-        profile_lon:_FillValue = -999. ;
+        profile_lon:<b>_FillValue</b> = -999. ;
+        profile_lon:<b>long_name</b> = "Profile Center Longitude" ;
+        profile_lon:<b>standard_name</b> = "longitude" ;
+        profile_lon:<b>units</b> = "degrees_east" ;
         profile_lon:comment = "Value is interpolated to provide an estimate of the longitude at the mid-point of the profile" ;
-        profile_lon:long_name = "Profile Center Longitude" ;
         profile_lon:observation_type = "calculated" ;
         profile_lon:platform = "platform" ;
-        profile_lon:standard_name = "longitude" ;
-        profile_lon:units = "degrees_east" ;
         profile_lon:valid_max = 180. ;
         profile_lon:valid_min = -180. ;
 </pre></dd>
@@ -1171,14 +1172,14 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte profile_lon_qc ;
-        profile_lon_qc:_FillValue = -127b ;
-        profile_lon_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        profile_lon_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        profile_lon_qc:long_name = "profile_lon Quality Flag" ;
-        profile_lon_qc:standard_name = "longitude status_flag" ;
+        profile_lon_qc:<b>_FillValue</b> = -127b ;
+        profile_lon_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        profile_lon_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        profile_lon_qc:<b>long_name</b> = "profile_lon Quality Flag" ;
+        profile_lon_qc:<b>standard_name</b> = "longitude status_flag" ;
         profile_lon_qc:valid_max = 9b ;
         profile_lon_qc:valid_min = 0b ;
 </pre></dd>
@@ -1196,16 +1197,16 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double time_uv ;
-        time_uv:_FillValue = -999. ;
+        time_uv:<b>_FillValue</b> = -999. ;
+        time_uv:<b>long_name</b> = "Depth-Averaged Time" ;
+        time_uv:<b>standard_name</b> = "time" ;
+        time_uv:<b>units</b> = "seconds since 1970-01-01T00:00:00Z" ;
         time_uv:calendar = "gregorian" ;
         time_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
-        time_uv:long_name = "Depth-Averaged Time" ;
         time_uv:observation_type = "calculated" ;
-        time_uv:standard_name = "time" ;
-        time_uv:units = "seconds since 1970-01-01T00:00:00Z" ;
 </pre></dd>
 </dl>
 
@@ -1221,14 +1222,14 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte time_uv_qc ;
-        time_uv_qc:_FillValue = -127b ;
-        time_uv_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        time_uv_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        time_uv_qc:long_name = "time_uv Quality Flag" ;
-        time_uv_qc:standard_name = "time status_flag" ;
+        time_uv_qc:<b>_FillValue</b> = -127b ;
+        time_uv_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        time_uv_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        time_uv_qc:<b>long_name</b> = "time_uv Quality Flag" ;
+        time_uv_qc:<b>standard_name</b> = "time status_flag" ;
         time_uv_qc:valid_max = 9b ;
         time_uv_qc:valid_min = 0b ;
 </pre></dd>
@@ -1246,16 +1247,16 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double lat_uv ;
-        lat_uv:_FillValue = -999. ;
+        lat_uv:<b>_FillValue</b> = -999. ;
+        lat_uv:<b>long_name</b> = "Depth-Averaged Latitude" ;
+        lat_uv:<b>standard_name</b> = "latitude" ;
+        lat_uv:<b>units</b> = "degrees_north" ;
         lat_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
-        lat_uv:long_name = "Depth-Averaged Latitude" ;
         lat_uv:observation_type = "calculated" ;
         lat_uv:platform = "platform" ;
-        lat_uv:standard_name = "latitude" ;
-        lat_uv:units = "degrees_north" ;
         lat_uv:valid_max = 90. ;
         lat_uv:valid_min = -90. ;
 </pre></dd>
@@ -1273,14 +1274,14 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte lat_uv_qc ;
-        lat_uv_qc:_FillValue = -127b ;
-        lat_uv_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        lat_uv_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        lat_uv_qc:long_name = "lat_uv Quality Flag" ;
-        lat_uv_qc:standard_name = "latitude status_flag" ;
+        lat_uv_qc:<b>_FillValue</b> = -127b ;
+        lat_uv_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        lat_uv_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        lat_uv_qc:<b>long_name</b> = "lat_uv Quality Flag" ;
+        lat_uv_qc:<b>standard_name</b> = "latitude status_flag" ;
         lat_uv_qc:valid_max = 9b ;
         lat_uv_qc:valid_min = 0b ;
 </pre></dd>
@@ -1298,16 +1299,16 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double lon_uv ;
-        lon_uv:_FillValue = -999. ;
+        lon_uv:<b>_FillValue</b> = -999. ;
+        lon_uv:<b>long_name</b> = "Depth-Averaged Longitude" ;
+        lon_uv:<b>standard_name</b> = "longitude" ;
+        lon_uv:<b>units</b> = "degrees_east" ;
         lon_uv:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
-        lon_uv:long_name = "Depth-Averaged Longitude" ;
         lon_uv:observation_type = "calculated" ;
         lon_uv:platform = "platform" ;
-        lon_uv:standard_name = "longitude" ;
-        lon_uv:units = "degrees_east" ;
         lon_uv:valid_max = 180. ;
         lon_uv:valid_min = -180. ;
 </pre></dd>
@@ -1325,14 +1326,14 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte lon_uv_qc ;
-        lon_uv_qc:_FillValue = -127b ;
-        lon_uv_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        lon_uv_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        lon_uv_qc:long_name = "lon_uv Quality Flag" ;
-        lon_uv_qc:standard_name = "longitude status_flag" ;
+        lon_uv_qc:<b>_FillValue</b> = -127b ;
+        lon_uv_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        lon_uv_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        lon_uv_qc:<b>long_name</b> = "lon_uv Quality Flag" ;
+        lon_uv_qc:<b>standard_name</b> = "longitude status_flag" ;
         lon_uv_qc:valid_max = 9b ;
         lon_uv_qc:valid_min = 0b ;
 </pre></dd>
@@ -1350,16 +1351,16 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double u ;
-        u:_FillValue = -999. ;
+        u:<b>_FillValue</b> = -999. ;
+        u:<b>long_name</b> = "Depth-Averaged Eastward Sea Water Velocity" ;
+        u:<b>standard_name</b> = "eastward_sea_water_velocity" ;
+        u:<b>units</b> = "m s-1" ;
         u:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
-        u:long_name = "Depth-Averaged Eastward Sea Water Velocity" ;
         u:observation_type = "calculated" ;
         u:platform = "platform" ;
-        u:standard_name = "eastward_sea_water_velocity" ;
-        u:units = "m s-1" ;
         u:valid_max = 10. ;
         u:valid_min = -10. ;
 </pre></dd>
@@ -1377,14 +1378,14 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte u_qc ;
-        u_qc:_FillValue = -127b ;
-        u_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        u_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        u_qc:long_name = "u Quality Flag" ;
-        u_qc:standard_name = "eastward_sea_water_velocity status_flag" ;
+        u_qc:<b>_FillValue</b> = -127b ;
+        u_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        u_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        u_qc:<b>long_name</b> = "u Quality Flag" ;
+        u_qc:<b>standard_name</b> = "eastward_sea_water_velocity status_flag" ;
         u_qc:valid_max = 9b ;
         u_qc:valid_min = 0b ;
 </pre></dd>
@@ -1402,16 +1403,16 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     double v ;
-        v:_FillValue = -999. ;
+        v:<b>_FillValue</b> = -999. ;
+        v:<b>long_name</b> = "Depth-Averaged Northward Sea Water Velocity" ;
+        v:<b>standard_name</b> = "northward_sea_water_velocity" ;
+        v:<b>units</b> = "m s-1" ;
         v:comment = "The depth-averaged current is an estimate of the net current measured while the glider is underwater.  The value is calculated over the entire underwater segment, which may consist of 1 or more dives." ;
-        v:long_name = "Depth-Averaged Northward Sea Water Velocity" ;
         v:observation_type = "calculated" ;
         v:platform = "platform" ;
-        v:standard_name = "northward_sea_water_velocity" ;
-        v:units = "m s-1" ;
         v:valid_max = 10. ;
         v:valid_min = -10. ;
 </pre></dd>
@@ -1429,14 +1430,14 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b>:
 <pre>
     byte v_qc ;
-        v_qc:_FillValue = -127b ;
-        v_qc:flag_meanings = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
-        v_qc:flag_values = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
-        v_qc:long_name = "v Quality Flag" ;
-        v_qc:standard_name = "northward_sea_water_velocity status_flag" ;
+        v_qc:<b>_FillValue</b> = -127b ;
+        v_qc:<b>flag_meanings</b> = "no_qc_performed good_data probably_good_data bad_data_that_are_potentially_correctable bad_data value_changed not_used not_used interpolated_value missing_value" ;
+        v_qc:<b>flag_values</b> = 0b, 1b, 2b, 3b, 4b, 5b, 6b, 7b, 8b, 9b ;
+        v_qc:<b>long_name</b> = "v Quality Flag" ;
+        v_qc:<b>standard_name</b> = "northward_sea_water_velocity status_flag" ;
         v_qc:valid_max = 9b ;
         v_qc:valid_min = 0b ;
 </pre></dd>
@@ -1458,16 +1459,16 @@ The following variables are dimensionless container variables used to store meta
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes and comments on values:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b> and comments on values:
 <pre>
     int platform ;
-        platform:_FillValue = -999 ;
+        platform:<b>_FillValue</b> = -999 ;
+        platform:<b>long_name</b> = "Rutgers University Slocum Glider ru29" ; # Change
+        platform:wmo_id = " " ; # WMO ID specific to this glider
         platform:comment = "Slocum Glider ru29" ; # Change
         platform:id = "ru29" ; # Change
         platform:instrument = "instrument_ctd" ;
-        platform:long_name = "Rutgers University Slocum Glider ru29" ; # Change
         platform:type = "platform" ;
-        platform:wmo_id = " " ; # WMO ID specific to this glider
 </pre></dd>
 </dl>
 
@@ -1483,15 +1484,15 @@ The following variables are dimensionless container variables used to store meta
 </table>
 </dd>
 <dd>
-<a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes and comments on values:
+    <a href="https://www.unidata.ucar.edu/software/netcdf/docs/netcdf/Data-Model.html">CDL</a> example with <b>REQUIRED</b> attributes in <b>bold</b> and comments on values:
 <pre>
     int instrument_ctd ;
-        instrument_ctd:_FillValue = -999 ;
+        instrument_ctd:<b>_FillValue</b> = -999 ;
+        instrument_ctd:<b>long_name</b> = "Seabird Glider Payload CTD" ;
         instrument_ctd:calibration_date = " " ; # Change to date formatted as YYYY-mm-ddTHH:MM:SSZ
         instrument_ctd:calibration_report = " " ; # Change to report url/location if available
         instrument_ctd:comment = "pumped CTD" ; # pumped or unpumped
         instrument_ctd:factory_calibrated = " " ; # Change to date formatted as YYYY-mm-ddTHH:MM:SSZ
-        instrument_ctd:long_name = "Seabird Glider Payload CTD" ;
         instrument_ctd:make_model = "Seabird GPCTD" ; # CTD make and model
         instrument_ctd:platform = "platform" ;
         instrument_ctd:serial_number = " " ; # Provide serial number if available
