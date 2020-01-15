@@ -956,7 +956,7 @@ The following variables are dimensionless and are used by the NGDAC to provide a
 <tr><th><b>Data Type</b></th><td>integer</td></tr>
 <tr><th><b>Value Type</b></th><td>Scalar</td></tr>
 <tr><th><b>_FillValue</b></th><td>-999</td>
-<tr><th><b>Description</b></th><td>Unique identifier for the profile.  The numbering must begin at 1 and is incremented for each successive profile contained in the trajectory.  The ordering of the numbering does not necessarily correspond to the profile's temporal position in the trajectory.</td></tr>
+<tr><th><b>Description</b></th><td>Unique identifier for the profile.  The numbering can begin at 1 and be incremented for each successive profile contained in the trajectory or can contain the timestamp corresponding to the mid-point of the profile.</td></tr>
 </table>
 </dd>
 <dd>
